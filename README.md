@@ -14,8 +14,8 @@
 - **Öyrənmə Mühərriki və UX:** Ümumi və modul üzrə proqres barlı **Yol Xəritəsi (Roadmap)**, qeydlər, əlfəcinlər, **Aralıqlı Təkrar (Spaced Repetition)**, lüğət, cheat sheet kitabxanası, kod bloklarında **Kopyala** düyməsi, canlı CTF axtarış/filtri, `/reports` canlı Markdown önizləmə, qaranlıq/açıq tema və 360px mobil + desktop dəstəyi.
 - **Rollar və İdarəetmə (`RBAC`):** `student`, `instructor` (writeup təsdiqi və hesabat qiymətləndirməsi `/instructor`), `admin` (məcburi TOTP 2FA, istifadəçi/rol idarəsi, bloklama, yarış yaratma, məzmun importu, Orchestrator `/v1/capabilities` statusu, audit jurnalı `/admin`).
 - **Komandalar və CTF Yarışları:** `/teams` bölməsində komanda yaratma (SHA-256 hash-lı bir dəfəlik dəvət kodu), qoşulma və yarış siyahısı.
-- **Real Zəif Veb Hədəf Tətbiqi:** `labs/vulnerable-apps/cyberlab-web-vuln/app.py` (izolyasiyalı `127.0.0.1:8088` üzərində SQLi, IDOR/BOLA, Reflected XSS və daxili metadata SSRF).
-- **VM/KVM/QEMU & `noVNC` Dəstəyi:** `cyberlab/novnc-desktop:latest` obrazı, `apps/orchestrator/app/vm_runtime.py`, `labs/vm-templates/Vagrantfile.example` və `qemu-launch.sh` (`snapshot=on`, `restrict=on`).
+- **Real Zəif Veb Hədəf Tətbiqi:** `labs/vulnerable-apps/cyberlab-web-vuln/app.py` (`cyberlab/m20-redteam:latest` obrazında `/usr/local/bin/start-lab.sh` ilə avtomatik `127.0.0.1:8088` üzərində işə düşür — SQLi, IDOR/BOLA, Reflected XSS və daxili metadata SSRF).
+- **VM/KVM/QEMU & `noVNC` Dəstəyi:** `cyberlab/novnc-desktop:latest` obrazı, Nginx `/ws/lab-instances/{id}/novnc` WebSocket proxy yolu, `apps/orchestrator/app/vm_runtime.py`, `labs/vm-templates/Vagrantfile.example` və `qemu-launch.sh` (`snapshot=on`, `restrict=on`).
 
 ---
 
@@ -59,6 +59,8 @@ Nginx (Reverse Proxy, CSP, Security Headers, WS Proxy)
 ### 1. Əsas platformanı işə salın
 
 ```bash
+git clone https://github.com/n4dlr/cyberlab-az.git
+cd cyberlab-az
 cp .env.example .env
 docker compose up -d --build
 ```
@@ -175,6 +177,7 @@ make test-e2e       # Playwright E2E testləri (canlı Docker stack üzərində)
 | `tests/security/test_vulnerable_web_app.py` | **1 passed** (SQLi, IDOR, XSS, SSRF — `--network none`) |
 | `tests/security/` (PHASE 1–5) | **M00–M30 bütün 91 lab** izolyasiyalı Docker-də yoxlanılıb |
 | `tests/e2e/` (PHASE 1–5, Playwright) | **5/5 passed** (360px mobil + desktop) |
+| `cyberlab/m20-redteam:latest` auto-start | `GET http://127.0.0.1:8088/health` → `{"status": "ok"}` (`--network none`) |
 | `cyberlab/novnc-desktop:latest` smoke-test | `GET /vnc.html` → `200 OK` (`17810` bayt, `--network none`) |
 | Backup & Restore sınağı | `sql.gz` + `.sha256` təsdiqləndi, `lessons=91, modules=16, challenges=91` |
 | ApacheBench yük testi | `/` → `136.88 req/s` (`0` xəta, p95=`214ms`), `/login` → `521.34 req/s` (`0` xəta, p95=`23ms`) |
@@ -183,9 +186,7 @@ API OpenAPI spesifikasiyası canlı stack-də mövcuddur: `http://127.0.0.1:8080
 
 ---
 
-## Məlum Məhdudiyyətlər və Qeydlər
+## Təhlükəsizlik Qeydi (VM/AD Runtime)
 
-- **Resolved:** `noVNC` WebSocket Nginx proxy yolu (`/ws/lab-instances/{id}/novnc`), ticket-yoxlamalı Orchestrator endpointi və `lab.blade.php` qoşulma düyməsi əlavə edildi.
-- **Resolved:** `cyberlab-web-vuln` (`SQLi`, `IDOR/BOLA`, `Reflected XSS`, `SSRF` — yalnız `127.0.0.1:8088`) `cyberlab/m20-redteam:latest` obrazına avtomatik fon servisi (`/usr/local/bin/start-lab.sh`) kimi inteqrasiya olundu.
-- **Resolved:** Bütün `M10–M30` (`56` dərs) `quiz.yaml` sualları təkrarlanan şablon cavablardan təmizlənərək modula uyğun ssenari cavabları ilə yeniləndi (`M10-L01`, `M21-L02`, `M21-L05` isə tam sıfırdan ssenarili suallardır).
-- **Təhlükəsizlik qeydi (VM/AD):** Windows, AD, kernel/privesc və VM qeydli dərslərin defolt runtime-ı host təhlükəsizliyi üçün izolyasiyalı Docker simulyatorlarında saxlanılıb; ayrıca KVM/QEMU işə salmaq üçün `apps/orchestrator/app/vm_runtime.py` və `labs/vm-templates/` (`Vagrantfile.example`, `qemu-launch.sh`) mövcuddur.
+- Windows, AD, kernel/privesc və VM qeydli dərslərin defolt runtime-ı host təhlükəsizliyi üçün izolyasiyalı Docker simulyatorlarında saxlanılıb.
+- KVM/QEMU dəstəkli ayrıca hostda VM işə salmaq üçün [`apps/orchestrator/app/vm_runtime.py`](apps/orchestrator/app/vm_runtime.py) və [`labs/vm-templates/`](labs/vm-templates/) (`Vagrantfile.example`, `qemu-launch.sh`) mövcuddur.
