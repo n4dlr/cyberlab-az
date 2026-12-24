@@ -33,7 +33,7 @@ def test_phase2_live_lab_and_terminal_e2e() -> None:
 
             # M00-L01 dərsinə keç və Praktiki Labı Aç düyməsinə bas
             page.goto(f"{BASE_URL}/lessons/m00-l01-komputer-nece-isleyir", wait_until="networkidle")
-            page.click("a:has-text('Praktiki Labı Aç')")
+            page.click("a:has-text('Praktiki Labı Aç'):visible")
             page.wait_for_load_state("networkidle")
             assert "/labs/" in page.url
 

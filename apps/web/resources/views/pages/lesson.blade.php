@@ -15,35 +15,59 @@
 @else
     @php $current = $sections[$activeIndex]; @endphp
     <div class="grid grid-cols-1 lg:grid-cols-4 gap-5">
-        <aside class="surface rounded-xl p-4 lg:col-span-1">
-            <h2 class="font-bold text-sm mb-3">Bölmələr ({{ $sections->count() }})</h2>
-            <ol class="space-y-1.5 text-sm">
-                @foreach($sections as $idx => $sec)
-                    <li>
-                        <a href="{{ route('lessons.show', ['id' => $lesson->slug, 'section' => $idx]) }}"
-                           class="block px-2.5 py-1.5 rounded {{ $idx === $activeIndex ? 'btn-primary text-xs' : 'elevated text-xs' }}">
-                            {{ $idx + 1 }}. {{ ucfirst($sec['kind']) }}
-                            @if($sec['bookmarked']) ★ @endif
+        <aside class="lg:col-span-1">
+            {{-- Collapsible TOC drawer on mobile, open sidebar on desktop --}}
+            <details class="surface p-4 lg:hidden mb-4">
+                <summary class="font-bold text-sm cursor-pointer">☰ Bölmələr ({{ $sections->count() }})</summary>
+                <ol class="space-y-2 text-sm mt-3">
+                    @foreach($sections as $idx => $sec)
+                        <li>
+                            <a href="{{ route('lessons.show', ['id' => $lesson->slug, 'section' => $idx]) }}"
+                               class="block px-3 py-2 {{ $idx === $activeIndex ? 'btn-primary text-xs' : 'elevated text-xs' }}">
+                                {{ $idx + 1 }}. {{ ucfirst($sec['kind']) }}
+                                @if($sec['bookmarked']) ★ @endif
+                            </a>
+                        </li>
+                    @endforeach
+                </ol>
+                @if($lesson->labs->isNotEmpty())
+                    <a href="{{ route('labs.show', $lesson->labs->first()->id) }}" class="btn-primary w-full text-xs mt-3">Praktiki Labı Aç (Terminal)</a>
+                @endif
+                @if($lesson->quiz)
+                    <a href="{{ route('quizzes.show', $lesson->quiz->id) }}" class="btn-secondary w-full text-xs mt-2">Bölmə Testinə Keç (Quiz)</a>
+                @endif
+            </details>
+
+            <div class="hidden lg:block surface p-4 sticky top-20">
+                <h2 class="font-bold text-sm mb-3">Bölmələr ({{ $sections->count() }})</h2>
+                <ol class="space-y-2 text-sm">
+                    @foreach($sections as $idx => $sec)
+                        <li>
+                            <a href="{{ route('lessons.show', ['id' => $lesson->slug, 'section' => $idx]) }}"
+                               class="block px-3 py-2 {{ $idx === $activeIndex ? 'btn-primary text-xs' : 'elevated text-xs' }}">
+                                {{ $idx + 1 }}. {{ ucfirst($sec['kind']) }}
+                                @if($sec['bookmarked']) ★ @endif
+                            </a>
+                        </li>
+                    @endforeach
+                </ol>
+
+                @if($lesson->labs->isNotEmpty())
+                    <div class="mt-4 pt-4 border-t" style="border-color: var(--border-color);">
+                        <a href="{{ route('labs.show', $lesson->labs->first()->id) }}" class="btn-primary w-full text-xs">
+                            Praktiki Labı Aç (Terminal)
                         </a>
-                    </li>
-                @endforeach
-            </ol>
+                    </div>
+                @endif
 
-            @if($lesson->labs->isNotEmpty())
-                <div class="mt-4 pt-4 border-t" style="border-color: var(--border-color);">
-                    <a href="{{ route('labs.show', $lesson->labs->first()->id) }}" class="btn-primary w-full text-xs mb-2">
-                        Praktiki Labı Aç (Terminal)
-                    </a>
-                </div>
-            @endif
-
-            @if($lesson->quiz)
-                <div class="mt-3 pt-3 border-t" style="border-color: var(--border-color);">
-                    <a href="{{ route('quizzes.show', $lesson->quiz->id) }}" class="btn-secondary w-full text-xs">
-                        Bölmə Testinə Keç (Quiz)
-                    </a>
-                </div>
-            @endif
+                @if($lesson->quiz)
+                    <div class="mt-3 pt-3 border-t" style="border-color: var(--border-color);">
+                        <a href="{{ route('quizzes.show', $lesson->quiz->id) }}" class="btn-secondary w-full text-xs">
+                            Bölmə Testinə Keç (Quiz)
+                        </a>
+                    </div>
+                @endif
+            </div>
         </aside>
 
         <section class="lg:col-span-3 space-y-5">

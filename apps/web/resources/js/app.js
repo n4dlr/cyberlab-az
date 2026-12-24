@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.type = 'button';
         btn.textContent = 'Kopyala';
         btn.setAttribute('aria-label', 'Kodu kopyala');
-        btn.className = 'elevated text-[11px] font-sans px-2 py-1 rounded absolute top-2 right-2 opacity-80 hover:opacity-100 transition cursor-pointer';
+        btn.className = 'elevated text-[11px] font-sans px-2.5 py-1 absolute top-2 right-2 opacity-100 cursor-pointer';
         btn.addEventListener('click', async () => {
             const code = pre.querySelector('code')?.innerText ?? pre.innerText;
             try {
