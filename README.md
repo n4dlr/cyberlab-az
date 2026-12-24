@@ -1,54 +1,191 @@
 # CyberLab AZ — Kibertəhlükəsizlik Öyrənmə və CTF Platforması
 
-0 biliklə başlayan istifadəçini addım-addım Red və Blue Team üzrə peşəkar səviyyəyə çatdıran Azərbaycan dilində öyrənmə və izolyasiyalı laboratoriya platforması.
+0 biliklə başlayan istifadəçini addım-addım **Foundations → Blue Team → Red Team → Purple Team** səviyyəsinə çatdıran, Azərbaycan dilində (texniki terminlər ingiliscə mötərizədə) qurulmuş öyrənmə, izolyasiyalı laboratoriya və CTF platforması.
+
+> **Etik Xəbərdarlıq:** Bu platformadakı bütün praktiki tapşırıqlar, zəif tətbiqlər və simulyatorlar **yalnız izolyasiyalı laboratoriya daxilində** təhsil məqsədi ilə istifadə olunur. Real malware, real şəxs məlumatları və xarici hədəflərə icazəsiz hücum qəti qadağandır.
+
+---
+
+## Əsas Xüsusiyyətlər
+
+- **91 dərs / 16 modul (`M00–M30`):** İzah, gündəlik həyatdan bənzətmə, diaqram, əmr/çıxış, hücum–aşkarlama–müdafiə baxışı, 8+ suallıq test (`quiz.yaml`), cheat sheet, laboratoriya, `verify.py` və həlldən sonra açılan `solution.md`.
+- **İzolyasiyalı Laboratoriyalar (`Docker` + `xterm.js`):** Hər lab ayrıca `internal` Docker şəbəkəsində (`cap_drop: ALL`, `no-new-privileges`, CPU/RAM/PID limiti), brauzerdə HMAC-imzalı WebSocket `xterm.js` terminalı, `Start` / `Stop` / `Reset` / `Extend` (+30 dəq) / `Verify` düymələri və avtomatik TTL/orphan təmizləmə ilə işləyir.
+- **Dinamik HMAC CTF Sistemi:** Hər istifadəçi üçün unikal `CYBERLAB{...}` flagı (`hash_equals` ilə sabit-vaxt yoxlaması; bazada yalnız `flag_hmac` / `submitted_hash`), ipucu açma (XP endirimi ilə), writeup-lar, nişanlar (`Badges`) və `/leaderboard`.
+- **Öyrənmə Mühərriki və UX:** Ümumi və modul üzrə proqres barlı **Yol Xəritəsi (Roadmap)**, qeydlər, əlfəcinlər, **Aralıqlı Təkrar (Spaced Repetition)**, lüğət, cheat sheet kitabxanası, kod bloklarında **Kopyala** düyməsi, canlı CTF axtarış/filtri, `/reports` canlı Markdown önizləmə, qaranlıq/açıq tema və 360px mobil + desktop dəstəyi.
+- **Rollar və İdarəetmə (`RBAC`):** `student`, `instructor` (writeup təsdiqi və hesabat qiymətləndirməsi `/instructor`), `admin` (məcburi TOTP 2FA, istifadəçi/rol idarəsi, bloklama, yarış yaratma, məzmun importu, Orchestrator `/v1/capabilities` statusu, audit jurnalı `/admin`).
+- **Komandalar və CTF Yarışları:** `/teams` bölməsində komanda yaratma (SHA-256 hash-lı bir dəfəlik dəvət kodu), qoşulma və yarış siyahısı.
+- **Real Zəif Veb Hədəf Tətbiqi:** `labs/vulnerable-apps/cyberlab-web-vuln/app.py` (izolyasiyalı `127.0.0.1:8088` üzərində SQLi, IDOR/BOLA, Reflected XSS və daxili metadata SSRF).
+- **VM/KVM/QEMU & `noVNC` Dəstəyi:** `cyberlab/novnc-desktop:latest` obrazı, `apps/orchestrator/app/vm_runtime.py`, `labs/vm-templates/Vagrantfile.example` və `qemu-launch.sh` (`snapshot=on`, `restrict=on`).
+
+---
+
+## Arxitektura
+
+```text
+Brauzer (360px mobil / desktop, Light & Dark)
+   │
+   ▼  (127.0.0.1:8080 — HTTP / WebSocket)
+Nginx (Reverse Proxy, CSP, Security Headers, WS Proxy)
+   ├──► web (Laravel 13, PHP 8.3-FPM) ──► postgres (PostgreSQL 17)
+   │         │                       └──► redis (Redis 8, cache/queue)
+   │         ├──► worker (Queue)
+   │         └──► scheduler (TTL reaper: labs:reap)
+   │
+   └──► orchestrator (Python 3.12, FastAPI, Allowlist)
+              │
+              ▼  (internal docker_proxy_net)
+        docker-socket-proxy (PRIVILEGED=0)
+              │
+              ▼
+        İzolyasiyalı Lab Konteynerləri (internal: true, cap_drop: ALL, non-root student)
+```
+
+---
 
 ## Texnologiya Yığını
-- **Web Backend:** Laravel 13 (PHP 8.3+), PostgreSQL 17, Redis 8, Queue Worker, Scheduler
-- **Frontend:** Blade + Tailwind CSS (Vite ilə lokal yığılır), Light/Dark tema, 360px mobil + desktop
-- **Orchestrator:** Python 3.12 + FastAPI (allowlist əsaslı lab idarəetməsi)
-- **Reverse Proxy:** Nginx (yalnız `127.0.0.1` üzərində bind edilir, CSP/security headers)
+
+| Qat | Texnologiyalar |
+|---|---|
+| **Backend (`apps/web`)** | Laravel 13 (PHP 8.3+), PostgreSQL 17, Redis 8, Queue Worker, Scheduler |
+| **Frontend** | Blade, Tailwind CSS v4, Vite, `@xterm/xterm` + `@xterm/addon-fit` |
+| **Orchestrator (`apps/orchestrator`)** | Python 3.12, FastAPI, Docker SDK (`tecnativa/docker-socket-proxy`), VM/QEMU helper |
+| **Reverse Proxy & Infra** | Nginx 1.27, Docker Compose, optional TLS/VPN prod overlay |
+| **Testlər** | PHPUnit (`artisan test`), Pytest, Playwright (Chromium) |
+
+---
 
 ## Sürətli Başlatma (`docker compose up -d`)
+
+### 1. Əsas platformanı işə salın
 
 ```bash
 cp .env.example .env
 docker compose up -d --build
 ```
 
-Platforma lokal olaraq bu ünvanda açılır: `http://127.0.0.1:8080`
+Platforma lokal olaraq bu ünvanda açılır: **`http://127.0.0.1:8080`**
 
-> İlk dəfə açıldıqda konteyner PostgreSQL migrasiyalarını icra edir və `content/` qovluğundakı dərsləri (`M00-L01` .. `M30-L06`, ümumi 91 dərs + `glossary.yaml`) avtomatik import edir.
+> İlk açılışda `web` konteyneri PostgreSQL migrasiyalarını icra edir və `content/` qovluğundakı bütün dərsləri (`M00–M30`, **91 dərs**, **16 modul**, `glossary.yaml`) avtomatik import edir.
 
-### Faydalı `Makefile` Əmrləri
+### 2. Lab Docker obrazlarını build edin (istifadə etməzdən əvvəl)
 
 ```bash
-make up             # .env yaradır və bütün servisləri işə salır
-make import-content # content/ qovluğundakı dərsləri yenidən import edir
-make test-web       # Laravel Unit və Feature testləri
-make test-orch      # FastAPI Orchestrator pytest testləri
-make test-security  # Bölmə 6 təhlükəsizlik və M00 izolyasiyalı Docker lab testləri
-make test-e2e       # Playwright E2E testləri (canlı Docker stack üzərində)
+docker build -t cyberlab/m00-base:latest       labs/base-images/m00-base
+docker build -t cyberlab/m01-linux:latest      labs/base-images/m01-linux
+docker build -t cyberlab/m02-network:latest    labs/base-images/m02-network
+docker build -t cyberlab/m03-windows-sim:latest labs/base-images/m03-windows-sim
+docker build -t cyberlab/m04-dev:latest        labs/base-images/m04-dev
+docker build -t cyberlab/m05-security:latest   labs/base-images/m05-security
+docker build -t cyberlab/m10-blueteam:latest   labs/base-images/m10-blueteam
+docker build -t cyberlab/m20-redteam:latest    labs/base-images/m20-redteam
+docker build -t cyberlab/novnc-desktop:latest  labs/base-images/novnc-desktop
 ```
+
+### 3. Production / VPN TLS Overlay (istəyə bağlı)
+
+```bash
+docker compose -f docker-compose.yml -f infra/compose/docker-compose.prod.yml up -d
+```
+
+TLS nümunə konfiqurasiyası: [`infra/nginx/tls.conf.example`](infra/nginx/tls.conf.example)
+
+---
+
+## Kurikulum (`M00–M30`, 91 Dərs / 16 Modul)
+
+| Phase | Modullar | Dərs sayı | Mövzular |
+|---|---|---|---|
+| **PHASE 1** | `M00` | 4 | Kompüter, say sistemləri, boot/firmware, virtualizasiya |
+| **PHASE 2** | `M01–M05` | 31 | Linux (6), Şəbəkə (8), Windows (5), Proqramlaşdırma & veb (7), Təhlükəsizlik əsasları (5) |
+| **PHASE 3** | `M10–M14` | 25 | SOC & log analizi (6), Aşkarlama mühəndisliyi (5), IR & forensika (6), Malware/Intel/Hunting (5), Hardening (3) |
+| **PHASE 4** | `M20–M23` | 25 | Kəşfiyyat/enumeration (3), Veb hücumları (8), Sistem/şəbəkə hücumları (6), AD/pivot/cloud/mobile/hesabat (8) |
+| **PHASE 5** | `M30` | 6 | Purple team, təhlükəsizlik arxitekturası, DevSecOps, standartlar/hüquq, yekun capstone, karyera |
+| **Cəmi** | **16 modul** | **91 dərs** | **91 quiz, 91 lab, 91 CTF challenge** |
+
+---
 
 ## Qovluq Strukturu
 
-- `apps/web/` — Laravel 13 veb tətbiqi
-- `apps/orchestrator/` — Python FastAPI lab orchestrator servisi
-- `content/<lesson-id>/` — Dərs, test, cheat sheet, lab, `verify.py` və `solution.md` faylları
-- `labs/base-images/` — İzolyasiyalı lab Docker obrazları (`cyberlab/m00-base`, `m01-linux`, `m02-network`, `m03-windows-sim`, `m04-dev`, `m05-security`, `m10-blueteam`, `m20-redteam`)
-- `infra/` — Nginx, PHP və backup konfiqurasiyaları
-- `tests/security/` — Bölmə 6 təhlükəsizlik və lab izolyasiya testləri
-- `tests/e2e/` — Playwright brauzer E2E testləri
+```text
+apps/
+  web/                # Laravel 13 veb tətbiqi (Blade, Tailwind, Vite, xterm.js)
+  orchestrator/       # Python FastAPI Orchestrator (Docker lifecycle, WS terminal, VM caps)
+content/
+  glossary.yaml       # Terminlər lüğəti (20 termin)
+  <lesson-id>/        # lesson.md, quiz.yaml, cheatsheet.md, lab.yaml, lab_setup.sh, verify.py, solution.md
+labs/
+  base-images/        # m00..m20 və novnc-desktop Dockerfile-ları
+  vulnerable-apps/    # cyberlab-web-vuln (SQLi, IDOR, XSS, SSRF)
+  vm-templates/       # Vagrantfile.example, qemu-launch.sh
+infra/
+  compose/            # php.ini, docker-compose.prod.yml
+  nginx/              # Dockerfile, default.conf, tls.conf.example
+  backup/             # backup.sh, restore.sh (SHA-256 checksum ilə)
+tests/
+  e2e/                # Playwright brauzer E2E testləri (PHASE 1–5)
+  security/           # Compose, lab izolyasiya və real vuln app testləri
+  load/               # run_load_test.sh (ApacheBench)
+docs/                 # threat-model.md
+PROGRESS.md           # İcra planı və tamamlanma qeydləri
+DECISIONS.md          # Arxitektura qərarları
+Makefile              # Sürətli idarəetmə əmrləri
+docker-compose.yml    # Əsas Compose faylı
+```
 
-## Cari Vəziyyət (Bütün 5 PHASE Tamamlanıb)
-- **PHASE 1** (Skelet, Compose, CI, 34 DB cədvəli, Argon2id Auth, RBAC, Admin məcburi TOTP 2FA, Etik qaydalar, Məzmun importu, Roadmap/Dərs/Test/Təkrar/Lüğət/Cheat Sheet/Profil/Admin UX, `M00` = 4 dərs) tamamlandı.
-- **PHASE 2** (FastAPI Orchestrator `docker-socket-proxy` üzərindən tam Docker lifecycle, `internal` şəbəkə, `cap_drop ALL`, `no-new-privileges`, CPU/RAM/PID limitləri, TTL/orphan reaper, `xterm.js` HMAC-imzalı WebSocket terminal, `M01–M05` = 31 dərs) tamamlandı.
-- **PHASE 3** (Per-user HMAC `CYBERLAB{...}` Flag sistemi, İpucu açma və XP endirimi, Writeup-lar, Nişanlar, Leaderboard `/leaderboard`, Müəllim paneli `/instructor`, `cyberlab/m10-blueteam:latest`, `M10–M14` = 25 Blue Team dərsi) tamamlandı.
-- **PHASE 4** (Hesabat redaktoru `/reports`, `POST /reports`, müəllim qiymətləndirməsi, `cyberlab/m20-redteam:latest`, `M20–M23` = 25 Red Team dərsi) tamamlandı.
-- **PHASE 5** (Komandalar və CTF yarışları `/teams`, `POST /teams`, `POST /teams/join`, `infra/backup/backup.sh` & `restore.sh`, `M30` = 6 Purple/Capstone dərsi — **ümumi 91 dərs, 16 modul**) tamamlandı.
-- **Məhdudiyyətlərin həlli və əlavə imkanlar:**
-  - **`noVNC` qrafik masaüstü obrazı:** `cyberlab/novnc-desktop:latest` (`xvfb`, `openbox`, `x11vnc`, `websockify`, `novnc`) build edildi və `--network none --cap-drop ALL --security-opt no-new-privileges:true` altında yoxlanıldı (`GET /vnc.html` → `200 OK`, `17810` bayt).
-  - **VM/KVM/QEMU dəstəyi:** `apps/orchestrator/app/vm_runtime.py`, `GET /v1/capabilities`, `labs/vm-templates/Vagrantfile.example` və `labs/vm-templates/qemu-launch.sh` (`snapshot=on`, `restrict=on` internetsiz şəbəkə) əlavə edildi. Hostda `/dev/kvm`, `qemu-system-x86_64` və `virsh` mövcuddur; dərslərin defolt Docker simulyatorları da təhlükəsizlik üçün saxlanılıb.
-  - **Canlı Backup & Restore:** `infra/backup/backup.sh` ilə alınan `sql.gz` və `.sha256` yoxlanılıb müvəqqəti `cyberlab_restore_check` bazasına bərpa edildi (`lessons=91`, `modules=16`, `challenges=91`).
-  - **Yük testi (`tests/load/run_load_test.sh`):** ApacheBench (`ab`) ilə `/` → `136.88 req/s` (`0` xəta, p50=`123ms`, p95=`214ms`), `/login` → `521.34 req/s` (`0` xəta, p50=`17ms`, p95=`23ms`).
-  - **Production / VPN TLS overlay:** `infra/compose/docker-compose.prod.yml` və `infra/nginx/tls.conf.example` əlavə edildi (defolt olaraq lokal `127.0.0.1:8080` saxlanılır).
+---
+
+## Faydalı Əmrlər (`Makefile`, Backup & Yük Testi)
+
+```bash
+make up             # .env yaradır və bütün servisləri build edib işə salır
+make down           # Servisləri dayandırır
+make logs           # Logları canlı izləyir
+make import-content # content/ qovluğundakı dərsləri yenidən import edir
+make test-web       # Laravel Unit və Feature testləri
+make test-orch      # FastAPI Orchestrator pytest testləri
+make test-security  # Təhlükəsizlik və izolyasiyalı Docker lab testləri
+make test-e2e       # Playwright E2E testləri (canlı Docker stack üzərində)
+
+# PostgreSQL Backup & Restore (SHA-256 yoxlamalı)
+./infra/backup/backup.sh ./backups
+./infra/backup/restore.sh ./backups/cyberlab_pg_<timestamp>.sql.gz
+
+# HTTP Yük testi (ApacheBench)
+./tests/load/run_load_test.sh http://127.0.0.1:8080
+```
+
+---
+
+## Təhlükəsizlik Nəzarətləri
+
+- **Şəbəkə izolyasiyası:** Hər lab instansiyası ayrıca `internal: true` Docker şəbəkəsində; internet, host və platforma DB-si əlçatmazdır.
+- **Konteyner sərtləşdirməsi:** `privileged`, host network/PID və lab daxilində `docker.sock` qadağandır; `cap_drop: ALL`, `no-new-privileges: true`, CPU/RAM/PID limitləri və qeyri-root `student` istifadəçisi məcburidir.
+- **Socket təhlükəsizliyi:** `orchestrator` Docker API ilə yalnız `tecnativa/docker-socket-proxy` (`PRIVILEGED: 0`, daxili `docker_proxy_net`) üzərindən danışır; yalnız allowlist-dəki obrazlar qəbul edilir.
+- **Web və Auth təhlükəsizliyi:** Argon2id parol hash-i, CSRF, CSP və təhlükəsizlik başlıqları, rate limiting, admin üçün məcburi TOTP 2FA, ilk girişdə etik qaydalar qəbulu, HMAC-imzalı dinamik flaglar (loglarda və DB-də açıq flag saxlanılmır).
+- **Lokal defolt:** Platforma ilkin olaraq yalnız `127.0.0.1:8080` üzərində bind olunur.
+
+---
+
+## Son Yoxlama Nəticələri
+
+| Yoxlama | Nəticə |
+|---|---|
+| `cd apps/web && php artisan test` | **20/20 passed** (`441 assertions`) |
+| `orchestrator` pytest | **10/10 passed** (allowlist, lifecycle, WS ticket, VM runtime) |
+| `tests/security/test_vulnerable_web_app.py` | **1 passed** (SQLi, IDOR, XSS, SSRF — `--network none`) |
+| `tests/security/` (PHASE 1–5) | **M00–M30 bütün 91 lab** izolyasiyalı Docker-də yoxlanılıb |
+| `tests/e2e/` (PHASE 1–5, Playwright) | **5/5 passed** (360px mobil + desktop) |
+| `cyberlab/novnc-desktop:latest` smoke-test | `GET /vnc.html` → `200 OK` (`17810` bayt, `--network none`) |
+| Backup & Restore sınağı | `sql.gz` + `.sha256` təsdiqləndi, `lessons=91, modules=16, challenges=91` |
+| ApacheBench yük testi | `/` → `136.88 req/s` (`0` xəta, p95=`214ms`), `/login` → `521.34 req/s` (`0` xəta, p95=`23ms`) |
+
+API OpenAPI spesifikasiyası canlı stack-də mövcuddur: `http://127.0.0.1:8080/api/openapi.json`
+
+---
+
+## Məlum Məhdudiyyətlər
+
+- `cyberlab/novnc-desktop:latest` obrazı hazırdır və izolyasiyada işləyir, lakin hazırkı dərslərin hamısı brauzerdə `xterm.js` terminalı ilə açıldığı üçün `lab.blade.php` üçün canlı `noVNC` WebSocket Nginx proxy yolu hələ heç bir dərsə bağlanmayıb.
+- Windows, AD, kernel/privesc və VM qeydli dərslərin defolt runtime-ı hostu riskə atmamaq üçün izolyasiyalı Docker simulyator konteynerlərində saxlanılıb; KVM/QEMU skriptləri (`labs/vm-templates/`) ayrıca mövcuddur.
+- Real ssenari test sualları `M10-L01`, `M21-L02` və `M21-L05` üçün yenilənib; digər modulların sualları eyni şablonla mərhələli şəkildə yenilənə bilər.
+- `labs/vulnerable-apps/cyberlab-web-vuln/app.py` izolyasiyalı testdən keçib, lakin hələ `M21` lab konteynerlərinə standart fon servisi kimi avtomatik qoşulmayıb.
