@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CertificateController;
 use App\Http\Controllers\CtfController;
 use App\Http\Controllers\InstructorController;
 use App\Http\Controllers\LabController;
@@ -60,6 +61,7 @@ Route::middleware(['auth.platform', '2fa.admin', 'ethics', 'throttle:api'])->gro
     Route::get('/glossary', [LearningController::class, 'glossary'])->name('glossary');
     Route::get('/cheatsheets', [LearningController::class, 'cheatsheets'])->name('cheatsheets');
     Route::get('/profile', [LearningController::class, 'profile'])->name('profile');
+    Route::get('/certificate', [CertificateController::class, 'show'])->name('certificate.show');
     Route::post('/profile/preferences', [AuthController::class, 'updatePreferences'])->name('profile.preferences');
 
     Route::get('/quizzes/{id}', [QuizReviewController::class, 'showQuiz'])->name('quizzes.show');

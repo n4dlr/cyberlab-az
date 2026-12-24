@@ -14,7 +14,8 @@
 - **Öyrənmə Mühərriki və UX:** Ümumi və modul üzrə proqres barlı **Yol Xəritəsi (Roadmap)**, qeydlər, əlfəcinlər, **Aralıqlı Təkrar (Spaced Repetition)**, lüğət, cheat sheet kitabxanası, kod bloklarında **Kopyala** düyməsi, canlı CTF axtarış/filtri, `/reports` canlı Markdown önizləmə, qaranlıq/açıq tema və 360px mobil + desktop dəstəyi.
 - **Rollar və İdarəetmə (`RBAC`):** `student`, `instructor` (writeup təsdiqi və hesabat qiymətləndirməsi `/instructor`), `admin` (məcburi TOTP 2FA, istifadəçi/rol idarəsi, bloklama, yarış yaratma, məzmun importu, Orchestrator `/v1/capabilities` statusu, audit jurnalı `/admin`).
 - **Komandalar və CTF Yarışları:** `/teams` bölməsində komanda yaratma (SHA-256 hash-lı bir dəfəlik dəvət kodu), qoşulma və yarış siyahısı.
-- **Real Zəif Veb Hədəf Tətbiqi:** `labs/vulnerable-apps/cyberlab-web-vuln/app.py` (`cyberlab/m20-redteam:latest` obrazında `/usr/local/bin/start-lab.sh` ilə avtomatik `127.0.0.1:8088` üzərində işə düşür — SQLi, IDOR/BOLA, Reflected XSS və daxili metadata SSRF).
+- **Real Zəif Veb Hədəf Tətbiqi:** `labs/vulnerable-apps/cyberlab-web-vuln/app.py` (`cyberlab/m20-redteam:latest` obrazında `/usr/local/bin/start-lab.sh` ilə avtomatik `127.0.0.1:8088` üzərində işə düşür — SQLi, IDOR/BOLA, Reflected XSS və daxili metadata SSRF; `M21-L02` və `M21-L05` labları birbaşa bu canlı endpointlərə qoşulub).
+- **Sertifikat və Monitorinq:** `/certificate` (HMAC təsdiq kodlu, PDF kimi çap edilə bilən tamamlama sertifikatı) və Orchestrator `/metrics` (Prometheus formatında liveness/allowlist/KVM metrikləri).
 - **VM/KVM/QEMU & `noVNC` Dəstəyi:** `cyberlab/novnc-desktop:latest` obrazı, Nginx `/ws/lab-instances/{id}/novnc` WebSocket proxy yolu, `apps/orchestrator/app/vm_runtime.py`, `labs/vm-templates/Vagrantfile.example` və `qemu-launch.sh` (`snapshot=on`, `restrict=on`).
 
 ---
@@ -190,3 +191,7 @@ API OpenAPI spesifikasiyası canlı stack-də mövcuddur: `http://127.0.0.1:8080
 
 - Windows, AD, kernel/privesc və VM qeydli dərslərin defolt runtime-ı host təhlükəsizliyi üçün izolyasiyalı Docker simulyatorlarında saxlanılıb.
 - KVM/QEMU dəstəkli ayrıca hostda VM işə salmaq üçün [`apps/orchestrator/app/vm_runtime.py`](apps/orchestrator/app/vm_runtime.py) və [`labs/vm-templates/`](labs/vm-templates/) (`Vagrantfile.example`, `qemu-launch.sh`) mövcuddur.
+
+## Lisenziya
+
+Bu layihə [`MIT License`](LICENSE) altında lisenziyalaşdırılıb.

@@ -12,9 +12,12 @@
         <p class="text-sm"><strong>Rol:</strong> {{ $user->role }} | <strong>XP:</strong> {{ $xp }}</p>
         <p class="text-sm"><strong>2FA:</strong> {{ $user->hasTwoFactorEnabled() ? 'Aktivdir' : 'Deaktivdir' }}</p>
 
-        @if(! $user->hasTwoFactorEnabled())
-            <a href="{{ route('2fa.setup.view') }}" class="btn-primary text-xs">2FA aktivləşdir</a>
-        @endif
+        <div class="flex flex-wrap gap-2">
+            @if(! $user->hasTwoFactorEnabled())
+                <a href="{{ route('2fa.setup.view') }}" class="btn-primary text-xs">2FA aktivləşdir</a>
+            @endif
+            <a href="{{ route('certificate.show') }}" class="btn-secondary text-xs">Sertifikat (PDF)</a>
+        </div>
 
         <form action="{{ route('profile.preferences') }}" method="POST" class="space-y-3 pt-3 border-t" style="border-color: var(--border-color);">
             @csrf

@@ -23,3 +23,14 @@ def test_build_safe_qemu_command_rejects_excessive_limits() -> None:
         build_safe_qemu_command(disk_image="/tmp/test.qcow2", ram_mb=16384)
     with pytest.raises(ValueError):
         build_safe_qemu_command(disk_image="/tmp/test.qcow2", vcpus=16)
+
+
+def test_metrics_endpoint() -> None:
+    from fastapi.testclient import TestClient
+    from app.main import app
+
+    client = TestClient(app)
+    r = client.get("/metrics")
+    assert r.status_code == 200
+    assert "cyberlab_orchestrator_up 1" in r.text
+    assert "cyberlab_allowed_images_total" in r.text

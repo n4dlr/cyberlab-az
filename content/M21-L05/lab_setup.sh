@@ -1,10 +1,10 @@
 #!/bin/bash
 set -euo pipefail
 mkdir -p /lab/fixtures /lab/workspace
-cat <<'EOF' > /lab/fixtures/notes_api.json
-[
-  {"id":"note-101","owner":"test_alice","checked_owner":true},
-  {"id":"note-204","owner":"test_bob","checked_owner":false}
-]
-EOF
-chmod -R a+rX /lab/fixtures
+if ! curl -sf http://127.0.0.1:8088/health >/dev/null 2>&1; then
+  nohup python3 /opt/cyberlab/vuln_app.py >/tmp/vuln_app.log 2>&1 &
+  for _ in $(seq 1 20); do
+    curl -sf http://127.0.0.1:8088/health >/dev/null 2>&1 && break
+    sleep 0.1
+  done
+fi

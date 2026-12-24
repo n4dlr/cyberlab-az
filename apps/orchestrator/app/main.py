@@ -10,7 +10,7 @@ import json
 import time
 from typing import Any
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Query, WebSocket, WebSocketDisconnect, status
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Response, WebSocket, WebSocketDisconnect, status
 from pydantic import BaseModel, Field
 
 from app.config import Settings, get_settings
@@ -262,6 +262,25 @@ def reap_orphans(
     driver: RuntimeDriver = Depends(get_runtime_driver),
 ) -> dict[str, Any]:
     return driver.reap_orphans(set(payload.active_instance_ids))
+
+
+@app.get("/metrics")
+def metrics(settings: Settings = Depends(get_settings)) -> Response:
+    """Prometheus formatında əsas servis və host qabiliyyət metrikləri."""
+    vm = detect_vm_capabilities()
+    kvm_val = 1 if vm.get("kvm_available") else 0
+    lines = [
+        "# HELP cyberlab_orchestrator_up Orchestrator service liveness",
+        "# TYPE cyberlab_orchestrator_up gauge",
+        "cyberlab_orchestrator_up 1",
+        "# HELP cyberlab_allowed_images_total Number of allowlisted lab Docker images",
+        "# TYPE cyberlab_allowed_images_total gauge",
+        f"cyberlab_allowed_images_total {len(settings.allowed_images)}",
+        "# HELP cyberlab_kvm_available Whether /dev/kvm is accessible on host",
+        "# TYPE cyberlab_kvm_available gauge",
+        f"cyberlab_kvm_available {kvm_val}",
+    ]
+    return Response(content="\n".join(lines) + "\n", media_type="text/plain; version=0.0.4")
 
 
 @app.get("/v1/capabilities", dependencies=[Depends(verify_service_token)])
