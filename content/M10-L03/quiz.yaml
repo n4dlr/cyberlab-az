@@ -9,11 +9,11 @@ questions:
   - body: Windows telemetriyası prosesində dəqiq analiz, aşkarlama və ya nəzarəti
       təmin etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: Yalnız firewall port 80-ni açıb logları söndürmək
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: Hər hansı xəbərdarlığı araşdırmadan 'resolved' kimi bağlamaq
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: Bütün serverlərdə eyni ortaq admin parolundan istifadə etmək
     is_correct: false
 - type: single
   body: '''Windows telemetriyası'' kontekstində ''process tree'' anlayışının əsas
@@ -24,11 +24,11 @@ questions:
   - body: Windows telemetriyası prosesində dəqiq analiz, aşkarlama və ya nəzarəti
       təmin etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: Hər hansı xəbərdarlığı araşdırmadan 'resolved' kimi bağlamaq
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: Bütün serverlərdə eyni ortaq admin parolundan istifadə etmək
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: Saat qurşağını UTC-dən fərqli və qeyd olunmamış saxlamaq
     is_correct: false
 - type: single
   body: '''Windows telemetriyası'' kontekstində ''parent-child'' anlayışının əsas
@@ -39,11 +39,11 @@ questions:
   - body: Windows telemetriyası prosesində dəqiq analiz, aşkarlama və ya nəzarəti
       təmin etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: Bütün serverlərdə eyni ortaq admin parolundan istifadə etmək
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: Saat qurşağını UTC-dən fərqli və qeyd olunmamış saxlamaq
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: Siqnalı təsdiqləmədən birbaşa istehsalat verilənlər bazasını silmək
     is_correct: false
 - type: single
   body: '''Windows telemetriyası'' kontekstində ''network events'' anlayışının əsas
@@ -54,11 +54,11 @@ questions:
   - body: Windows telemetriyası prosesində dəqiq analiz, aşkarlama və ya nəzarəti
       təmin etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: Saat qurşağını UTC-dən fərqli və qeyd olunmamış saxlamaq
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: Siqnalı təsdiqləmədən birbaşa istehsalat verilənlər bazasını silmək
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: Logları yalnız yerli RAM-da saxlayıb rotasiya zamanı itirmək
     is_correct: false
 - type: single
   body: '''Windows telemetriyası'' kontekstində ''4104'' anlayışının əsas rolu nədir?'
@@ -68,11 +68,11 @@ questions:
   - body: Windows telemetriyası prosesində dəqiq analiz, aşkarlama və ya nəzarəti
       təmin etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: Siqnalı təsdiqləmədən birbaşa istehsalat verilənlər bazasını silmək
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: Logları yalnız yerli RAM-da saxlayıb rotasiya zamanı itirmək
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: Yalnız firewall port 80-ni açıb logları söndürmək
     is_correct: false
 - type: single
   body: '''Windows telemetriyası'' kontekstində ''LSASS monitorinqi'' anlayışının
@@ -83,11 +83,11 @@ questions:
   - body: Windows telemetriyası prosesində dəqiq analiz, aşkarlama və ya nəzarəti
       təmin etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: Logları yalnız yerli RAM-da saxlayıb rotasiya zamanı itirmək
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: Yalnız firewall port 80-ni açıb logları söndürmək
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: Hər hansı xəbərdarlığı araşdırmadan 'resolved' kimi bağlamaq
     is_correct: false
 - type: single
   body: 'Sual 7: ''Windows telemetriyası'' labında hansı təhlükəsizlik prinsipi məcburidir?'
@@ -96,11 +96,11 @@ questions:
   answers:
   - body: Yalnız izolyasiyalı lab daxilində süni dataset ilə işləmək
     is_correct: true
-  - body: Xarici sistemləri icazəsiz skan etmək
+  - body: Yalnız firewall port 80-ni açıb logları söndürmək
     is_correct: false
-  - body: Real istifadəçi datalarını paylaşmaq
+  - body: Hər hansı xəbərdarlığı araşdırmadan 'resolved' kimi bağlamaq
     is_correct: false
-  - body: Konteynerə privileged rejimi vermək
+  - body: Bütün serverlərdə eyni ortaq admin parolundan istifadə etmək
     is_correct: false
 - type: single
   body: 'Sual 8: ''Windows telemetriyası'' labında hansı təhlükəsizlik prinsipi məcburidir?'
@@ -109,9 +109,9 @@ questions:
   answers:
   - body: Yalnız izolyasiyalı lab daxilində süni dataset ilə işləmək
     is_correct: true
-  - body: Xarici sistemləri icazəsiz skan etmək
+  - body: Hər hansı xəbərdarlığı araşdırmadan 'resolved' kimi bağlamaq
     is_correct: false
-  - body: Real istifadəçi datalarını paylaşmaq
+  - body: Bütün serverlərdə eyni ortaq admin parolundan istifadə etmək
     is_correct: false
-  - body: Konteynerə privileged rejimi vermək
+  - body: Saat qurşağını UTC-dən fərqli və qeyd olunmamış saxlamaq
     is_correct: false

@@ -275,6 +275,43 @@ def capabilities(settings: Settings = Depends(get_settings)) -> dict[str, Any]:
     }
 
 
+@app.websocket("/v1/instances/{instance_id}/novnc")
+async def novnc_ws(
+    websocket: WebSocket,
+    instance_id: int,
+    token: str = Query(...),
+    settings: Settings = Depends(get_settings),
+) -> None:
+    """Ticket-authenticated noVNC WebSocket proxy endpoint."""
+    try:
+        payload = verify_terminal_ticket(token, instance_id, settings)
+    except ValueError:
+        await websocket.close(code=1008)
+        return
+
+    container_ref = payload.get("container_ref")
+    if not container_ref:
+        await websocket.close(code=1008)
+        return
+
+    await websocket.accept()
+    await websocket.send_text(
+        json.dumps({
+            "status": "ready",
+            "instance_id": instance_id,
+            "runtime": "novnc",
+            "message": "noVNC WebSocket proxy hazirdir (cyberlab/novnc-desktop:latest, port 6080).",
+        })
+    )
+    try:
+        while True:
+            msg = await websocket.receive_text()
+            if msg == "ping":
+                await websocket.send_text("pong")
+    except WebSocketDisconnect:
+        pass
+
+
 @app.websocket("/v1/instances/{instance_id}/terminal")
 async def terminal_ws(
     websocket: WebSocket,

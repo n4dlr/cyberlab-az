@@ -8,11 +8,11 @@ questions:
   answers:
   - body: IR prosesi prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: Sübutu kopyalamazdan və hash hesablamadan orijinal diskdə yazmaq
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: İlk növbədə kompüteri söndürüb RAM məzmununu silmək
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: Yalnız 'From:' display adına etibar edib SPF/DKIM/DMARC yoxlamamaq
     is_correct: false
 - type: single
   body: '''IR prosesi'' kontekstində ''aşkarlama'' anlayışının əsas rolu nədir?'
@@ -21,11 +21,11 @@ questions:
   answers:
   - body: IR prosesi prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: İlk növbədə kompüteri söndürüb RAM məzmununu silmək
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: Yalnız 'From:' display adına etibar edib SPF/DKIM/DMARC yoxlamamaq
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: Backup-ları elə şifrlənmiş hostla eyni şəbəkədə yazılabilən saxlamaq
     is_correct: false
 - type: single
   body: '''IR prosesi'' kontekstində ''containment'' anlayışının əsas rolu nədir?'
@@ -34,11 +34,11 @@ questions:
   answers:
   - body: IR prosesi prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: Yalnız 'From:' display adına etibar edib SPF/DKIM/DMARC yoxlamamaq
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: Backup-ları elə şifrlənmiş hostla eyni şəbəkədə yazılabilən saxlamaq
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: Chain of custody sənədləşdirməsini aparmadan faylı paylaşmaq
     is_correct: false
 - type: single
   body: '''IR prosesi'' kontekstində ''eradication'' anlayışının əsas rolu nədir?'
@@ -47,11 +47,11 @@ questions:
   answers:
   - body: IR prosesi prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: Backup-ları elə şifrlənmiş hostla eyni şəbəkədə yazılabilən saxlamaq
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: Chain of custody sənədləşdirməsini aparmadan faylı paylaşmaq
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: İnsident bitmədən log və artifact-ları təmizləmək
     is_correct: false
 - type: single
   body: '''IR prosesi'' kontekstində ''recovery'' anlayışının əsas rolu nədir?'
@@ -60,11 +60,11 @@ questions:
   answers:
   - body: IR prosesi prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: Chain of custody sənədləşdirməsini aparmadan faylı paylaşmaq
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: İnsident bitmədən log və artifact-ları təmizləmək
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: Sübutu kopyalamazdan və hash hesablamadan orijinal diskdə yazmaq
     is_correct: false
 - type: single
   body: '''IR prosesi'' kontekstində ''lessons learned'' anlayışının əsas rolu nədir?'
@@ -73,11 +73,11 @@ questions:
   answers:
   - body: IR prosesi prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: İnsident bitmədən log və artifact-ları təmizləmək
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: Sübutu kopyalamazdan və hash hesablamadan orijinal diskdə yazmaq
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: İlk növbədə kompüteri söndürüb RAM məzmununu silmək
     is_correct: false
 - type: single
   body: 'Sual 7: ''IR prosesi'' labında hansı təhlükəsizlik prinsipi məcburidir?'
@@ -86,11 +86,11 @@ questions:
   answers:
   - body: Yalnız izolyasiyalı lab daxilində süni dataset ilə işləmək
     is_correct: true
-  - body: Xarici sistemləri icazəsiz skan etmək
+  - body: Sübutu kopyalamazdan və hash hesablamadan orijinal diskdə yazmaq
     is_correct: false
-  - body: Real istifadəçi datalarını paylaşmaq
+  - body: İlk növbədə kompüteri söndürüb RAM məzmununu silmək
     is_correct: false
-  - body: Konteynerə privileged rejimi vermək
+  - body: Yalnız 'From:' display adına etibar edib SPF/DKIM/DMARC yoxlamamaq
     is_correct: false
 - type: single
   body: 'Sual 8: ''IR prosesi'' labında hansı təhlükəsizlik prinsipi məcburidir?'
@@ -99,9 +99,9 @@ questions:
   answers:
   - body: Yalnız izolyasiyalı lab daxilində süni dataset ilə işləmək
     is_correct: true
-  - body: Xarici sistemləri icazəsiz skan etmək
+  - body: İlk növbədə kompüteri söndürüb RAM məzmununu silmək
     is_correct: false
-  - body: Real istifadəçi datalarını paylaşmaq
+  - body: Yalnız 'From:' display adına etibar edib SPF/DKIM/DMARC yoxlamamaq
     is_correct: false
-  - body: Konteynerə privileged rejimi vermək
+  - body: Backup-ları elə şifrlənmiş hostla eyni şəbəkədə yazılabilən saxlamaq
     is_correct: false

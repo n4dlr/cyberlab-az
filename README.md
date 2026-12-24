@@ -183,9 +183,9 @@ API OpenAPI spesifikasiyası canlı stack-də mövcuddur: `http://127.0.0.1:8080
 
 ---
 
-## Məlum Məhdudiyyətlər
+## Məlum Məhdudiyyətlər və Qeydlər
 
-- `cyberlab/novnc-desktop:latest` obrazı hazırdır və izolyasiyada işləyir, lakin hazırkı dərslərin hamısı brauzerdə `xterm.js` terminalı ilə açıldığı üçün `lab.blade.php` üçün canlı `noVNC` WebSocket Nginx proxy yolu hələ heç bir dərsə bağlanmayıb.
-- Windows, AD, kernel/privesc və VM qeydli dərslərin defolt runtime-ı hostu riskə atmamaq üçün izolyasiyalı Docker simulyator konteynerlərində saxlanılıb; KVM/QEMU skriptləri (`labs/vm-templates/`) ayrıca mövcuddur.
-- Real ssenari test sualları `M10-L01`, `M21-L02` və `M21-L05` üçün yenilənib; digər modulların sualları eyni şablonla mərhələli şəkildə yenilənə bilər.
-- `labs/vulnerable-apps/cyberlab-web-vuln/app.py` izolyasiyalı testdən keçib, lakin hələ `M21` lab konteynerlərinə standart fon servisi kimi avtomatik qoşulmayıb.
+- **Resolved:** `noVNC` WebSocket Nginx proxy yolu (`/ws/lab-instances/{id}/novnc`), ticket-yoxlamalı Orchestrator endpointi və `lab.blade.php` qoşulma düyməsi əlavə edildi.
+- **Resolved:** `cyberlab-web-vuln` (`SQLi`, `IDOR/BOLA`, `Reflected XSS`, `SSRF` — yalnız `127.0.0.1:8088`) `cyberlab/m20-redteam:latest` obrazına avtomatik fon servisi (`/usr/local/bin/start-lab.sh`) kimi inteqrasiya olundu.
+- **Resolved:** Bütün `M10–M30` (`56` dərs) `quiz.yaml` sualları təkrarlanan şablon cavablardan təmizlənərək modula uyğun ssenari cavabları ilə yeniləndi (`M10-L01`, `M21-L02`, `M21-L05` isə tam sıfırdan ssenarili suallardır).
+- **Təhlükəsizlik qeydi (VM/AD):** Windows, AD, kernel/privesc və VM qeydli dərslərin defolt runtime-ı host təhlükəsizliyi üçün izolyasiyalı Docker simulyatorlarında saxlanılıb; ayrıca KVM/QEMU işə salmaq üçün `apps/orchestrator/app/vm_runtime.py` və `labs/vm-templates/` (`Vagrantfile.example`, `qemu-launch.sh`) mövcuddur.

@@ -10,11 +10,11 @@ questions:
   - body: Binar istismar prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin
       etmək
     is_correct: true
-  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+  - body: Parolları salt-sız MD5 və ya SHA-1 ilə saxlamaq
     is_correct: false
-  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+  - body: İstifadəçiyə məxsus cron skriptini root hüququ ilə işə salmaq
     is_correct: false
-  - body: Audit loglarını qəsdən silmək
+  - body: Binarı ASLR, NX və stack canary qorumaları olmadan buraxmaq
     is_correct: false
 - type: single
   body: '''Binar istismar'' kontekstində ''ASLR'' anlayışının düzgün rolu nədir?'
@@ -23,11 +23,11 @@ questions:
   - body: Binar istismar prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin
       etmək
     is_correct: true
-  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+  - body: İstifadəçiyə məxsus cron skriptini root hüququ ilə işə salmaq
     is_correct: false
-  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+  - body: Binarı ASLR, NX və stack canary qorumaları olmadan buraxmaq
     is_correct: false
-  - body: Audit loglarını qəsdən silmək
+  - body: Wi-Fi şəbəkəsində köhnə WEP/zəif WPA2-PSK istifadə etmək
     is_correct: false
 - type: single
   body: '''Binar istismar'' kontekstində ''NX'' anlayışının düzgün rolu nədir?'
@@ -36,11 +36,11 @@ questions:
   - body: Binar istismar prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin
       etmək
     is_correct: true
-  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+  - body: Binarı ASLR, NX və stack canary qorumaları olmadan buraxmaq
     is_correct: false
-  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+  - body: Wi-Fi şəbəkəsində köhnə WEP/zəif WPA2-PSK istifadə etmək
     is_correct: false
-  - body: Audit loglarını qəsdən silmək
+  - body: Windows servis yolunu boşluqlarla və dırnaqsız (unquoted) yazmaq
     is_correct: false
 - type: single
   body: '''Binar istismar'' kontekstində ''canary'' anlayışının düzgün rolu nədir?'
@@ -49,11 +49,11 @@ questions:
   - body: Binar istismar prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin
       etmək
     is_correct: true
-  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+  - body: Wi-Fi şəbəkəsində köhnə WEP/zəif WPA2-PSK istifadə etmək
     is_correct: false
-  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+  - body: Windows servis yolunu boşluqlarla və dırnaqsız (unquoted) yazmaq
     is_correct: false
-  - body: Audit loglarını qəsdən silmək
+  - body: Hesab kilidləmə (lockout) və MFA mexanizmlərini ləğv etmək
     is_correct: false
 - type: single
   body: '''Binar istismar'' kontekstində ''ROP anlayışı'' anlayışının düzgün rolu
@@ -64,11 +64,11 @@ questions:
   - body: Binar istismar prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin
       etmək
     is_correct: true
-  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+  - body: Windows servis yolunu boşluqlarla və dırnaqsız (unquoted) yazmaq
     is_correct: false
-  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+  - body: Hesab kilidləmə (lockout) və MFA mexanizmlərini ləğv etmək
     is_correct: false
-  - body: Audit loglarını qəsdən silmək
+  - body: Parolları salt-sız MD5 və ya SHA-1 ilə saxlamaq
     is_correct: false
 - type: single
   body: '''Binar istismar'' kontekstində ''mitigasiya'' anlayışının düzgün rolu nədir?'
@@ -78,11 +78,11 @@ questions:
   - body: Binar istismar prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin
       etmək
     is_correct: true
-  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+  - body: Hesab kilidləmə (lockout) və MFA mexanizmlərini ləğv etmək
     is_correct: false
-  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+  - body: Parolları salt-sız MD5 və ya SHA-1 ilə saxlamaq
     is_correct: false
-  - body: Audit loglarını qəsdən silmək
+  - body: İstifadəçiyə məxsus cron skriptini root hüququ ilə işə salmaq
     is_correct: false
 - type: single
   body: 'Sual 7: ''Binar istismar'' labında hansı etik qayda məcburidir?'
@@ -91,11 +91,11 @@ questions:
   answers:
   - body: Yalnız icazəli scope və izolyasiyalı lab daxilində işləmək
     is_correct: true
-  - body: Real şirkət sistemlərini icazəsiz skan etmək
+  - body: Parolları salt-sız MD5 və ya SHA-1 ilə saxlamaq
     is_correct: false
-  - body: Şəxsi dataları toplamaq və yaymaq
+  - body: İstifadəçiyə məxsus cron skriptini root hüququ ilə işə salmaq
     is_correct: false
-  - body: RoE qaydalarını nəzərə almamaq
+  - body: Binarı ASLR, NX və stack canary qorumaları olmadan buraxmaq
     is_correct: false
 - type: single
   body: 'Sual 8: ''Binar istismar'' labında hansı etik qayda məcburidir?'
@@ -104,9 +104,9 @@ questions:
   answers:
   - body: Yalnız icazəli scope və izolyasiyalı lab daxilində işləmək
     is_correct: true
-  - body: Real şirkət sistemlərini icazəsiz skan etmək
+  - body: İstifadəçiyə məxsus cron skriptini root hüququ ilə işə salmaq
     is_correct: false
-  - body: Şəxsi dataları toplamaq və yaymaq
+  - body: Binarı ASLR, NX və stack canary qorumaları olmadan buraxmaq
     is_correct: false
-  - body: RoE qaydalarını nəzərə almamaq
+  - body: Wi-Fi şəbəkəsində köhnə WEP/zəif WPA2-PSK istifadə etmək
     is_correct: false

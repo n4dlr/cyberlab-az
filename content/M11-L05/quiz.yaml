@@ -8,11 +8,11 @@ questions:
   answers:
   - body: Deception prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: Qaydanı test datasetində yoxlamadan birbaşa blok rejimində (IPS) işə salmaq
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: Bütün host və qovluqlar üçün qlobal exclusion əlavə etmək
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: Yalnız faylın adına baxıb məzmun və davranışa baxmamaq
     is_correct: false
 - type: single
   body: '''Deception'' kontekstində ''honeytoken'' anlayışının əsas rolu nədir?'
@@ -21,11 +21,11 @@ questions:
   answers:
   - body: Deception prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: Bütün host və qovluqlar üçün qlobal exclusion əlavə etmək
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: Yalnız faylın adına baxıb məzmun və davranışa baxmamaq
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: False positive sayını azaltmaq üçün bütün alertləri söndürmək
     is_correct: false
 - type: single
   body: '''Deception'' kontekstində ''canary'' anlayışının əsas rolu nədir?'
@@ -34,11 +34,11 @@ questions:
   answers:
   - body: Deception prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: Yalnız faylın adına baxıb məzmun və davranışa baxmamaq
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: False positive sayını azaltmaq üçün bütün alertləri söndürmək
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: Signature ID (sid) dəyərlərini təkrarlayıb konflikt yaratmaq
     is_correct: false
 - type: single
   body: '''Deception'' kontekstində ''yerləşdirmə'' anlayışının əsas rolu nədir?'
@@ -47,11 +47,11 @@ questions:
   answers:
   - body: Deception prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: False positive sayını azaltmaq üçün bütün alertləri söndürmək
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: Signature ID (sid) dəyərlərini təkrarlayıb konflikt yaratmaq
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: Honeytoken-ə normal gündəlik istifadəçi trafiki yönləndirmək
     is_correct: false
 - type: single
   body: '''Deception'' kontekstində ''alert'' anlayışının əsas rolu nədir?'
@@ -60,11 +60,11 @@ questions:
   answers:
   - body: Deception prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: Signature ID (sid) dəyərlərini təkrarlayıb konflikt yaratmaq
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: Honeytoken-ə normal gündəlik istifadəçi trafiki yönləndirmək
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: Qaydanı test datasetində yoxlamadan birbaşa blok rejimində (IPS) işə salmaq
     is_correct: false
 - type: single
   body: 'Sual 6: ''Deception'' labında hansı təhlükəsizlik prinsipi məcburidir?'
@@ -73,11 +73,11 @@ questions:
   answers:
   - body: Yalnız izolyasiyalı lab daxilində süni dataset ilə işləmək
     is_correct: true
-  - body: Xarici sistemləri icazəsiz skan etmək
+  - body: Honeytoken-ə normal gündəlik istifadəçi trafiki yönləndirmək
     is_correct: false
-  - body: Real istifadəçi datalarını paylaşmaq
+  - body: Qaydanı test datasetində yoxlamadan birbaşa blok rejimində (IPS) işə salmaq
     is_correct: false
-  - body: Konteynerə privileged rejimi vermək
+  - body: Bütün host və qovluqlar üçün qlobal exclusion əlavə etmək
     is_correct: false
 - type: single
   body: 'Sual 7: ''Deception'' labında hansı təhlükəsizlik prinsipi məcburidir?'
@@ -86,11 +86,11 @@ questions:
   answers:
   - body: Yalnız izolyasiyalı lab daxilində süni dataset ilə işləmək
     is_correct: true
-  - body: Xarici sistemləri icazəsiz skan etmək
+  - body: Qaydanı test datasetində yoxlamadan birbaşa blok rejimində (IPS) işə salmaq
     is_correct: false
-  - body: Real istifadəçi datalarını paylaşmaq
+  - body: Bütün host və qovluqlar üçün qlobal exclusion əlavə etmək
     is_correct: false
-  - body: Konteynerə privileged rejimi vermək
+  - body: Yalnız faylın adına baxıb məzmun və davranışa baxmamaq
     is_correct: false
 - type: single
   body: 'Sual 8: ''Deception'' labında hansı təhlükəsizlik prinsipi məcburidir?'
@@ -99,9 +99,9 @@ questions:
   answers:
   - body: Yalnız izolyasiyalı lab daxilində süni dataset ilə işləmək
     is_correct: true
-  - body: Xarici sistemləri icazəsiz skan etmək
+  - body: Bütün host və qovluqlar üçün qlobal exclusion əlavə etmək
     is_correct: false
-  - body: Real istifadəçi datalarını paylaşmaq
+  - body: Yalnız faylın adına baxıb məzmun və davranışa baxmamaq
     is_correct: false
-  - body: Konteynerə privileged rejimi vermək
+  - body: False positive sayını azaltmaq üçün bütün alertləri söndürmək
     is_correct: false

@@ -8,11 +8,11 @@ questions:
   answers:
   - body: Dinamik analiz prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: Naməlum binarı birbaşa əsas iş kompüterində (host) icra etmək
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: Statik analiz zamanı hash və string çıxarışını ötürmək
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: Yalnız fayl hash-inə əsaslanıb davranış/TTP analizi aparmamaq
     is_correct: false
 - type: single
   body: '''Dinamik analiz'' kontekstində ''syscall'' anlayışının əsas rolu nədir?'
@@ -21,11 +21,11 @@ questions:
   answers:
   - body: Dinamik analiz prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: Statik analiz zamanı hash və string çıxarışını ötürmək
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: Yalnız fayl hash-inə əsaslanıb davranış/TTP analizi aparmamaq
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: İzolyasiya edilməmiş şəbəkədə dinamik sandbox işə salmaq
     is_correct: false
 - type: single
   body: '''Dinamik analiz'' kontekstində ''strace'' anlayışının əsas rolu nədir?'
@@ -34,11 +34,11 @@ questions:
   answers:
   - body: Dinamik analiz prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: Yalnız fayl hash-inə əsaslanıb davranış/TTP analizi aparmamaq
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: İzolyasiya edilməmiş şəbəkədə dinamik sandbox işə salmaq
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: Dövri beaconing siqnalını yoxlamadan normal DNS kimi qəbul etmək
     is_correct: false
 - type: single
   body: '''Dinamik analiz'' kontekstində ''fayl dəyişikliyi'' anlayışının əsas rolu
@@ -48,11 +48,11 @@ questions:
   answers:
   - body: Dinamik analiz prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: İzolyasiya edilməmiş şəbəkədə dinamik sandbox işə salmaq
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: Dövri beaconing siqnalını yoxlamadan normal DNS kimi qəbul etmək
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: IOC mənbəyinin etibarlılığını yoxlamadan bloklama siyahısına atmaq
     is_correct: false
 - type: single
   body: '''Dinamik analiz'' kontekstində ''fake DNS'' anlayışının əsas rolu nədir?'
@@ -61,11 +61,11 @@ questions:
   answers:
   - body: Dinamik analiz prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: Dövri beaconing siqnalını yoxlamadan normal DNS kimi qəbul etmək
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: IOC mənbəyinin etibarlılığını yoxlamadan bloklama siyahısına atmaq
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: Naməlum binarı birbaşa əsas iş kompüterində (host) icra etmək
     is_correct: false
 - type: single
   body: 'Sual 6: ''Dinamik analiz'' labında hansı təhlükəsizlik prinsipi məcburidir?'
@@ -74,11 +74,11 @@ questions:
   answers:
   - body: Yalnız izolyasiyalı lab daxilində süni dataset ilə işləmək
     is_correct: true
-  - body: Xarici sistemləri icazəsiz skan etmək
+  - body: IOC mənbəyinin etibarlılığını yoxlamadan bloklama siyahısına atmaq
     is_correct: false
-  - body: Real istifadəçi datalarını paylaşmaq
+  - body: Naməlum binarı birbaşa əsas iş kompüterində (host) icra etmək
     is_correct: false
-  - body: Konteynerə privileged rejimi vermək
+  - body: Statik analiz zamanı hash və string çıxarışını ötürmək
     is_correct: false
 - type: single
   body: 'Sual 7: ''Dinamik analiz'' labında hansı təhlükəsizlik prinsipi məcburidir?'
@@ -87,11 +87,11 @@ questions:
   answers:
   - body: Yalnız izolyasiyalı lab daxilində süni dataset ilə işləmək
     is_correct: true
-  - body: Xarici sistemləri icazəsiz skan etmək
+  - body: Naməlum binarı birbaşa əsas iş kompüterində (host) icra etmək
     is_correct: false
-  - body: Real istifadəçi datalarını paylaşmaq
+  - body: Statik analiz zamanı hash və string çıxarışını ötürmək
     is_correct: false
-  - body: Konteynerə privileged rejimi vermək
+  - body: Yalnız fayl hash-inə əsaslanıb davranış/TTP analizi aparmamaq
     is_correct: false
 - type: single
   body: 'Sual 8: ''Dinamik analiz'' labında hansı təhlükəsizlik prinsipi məcburidir?'
@@ -100,9 +100,9 @@ questions:
   answers:
   - body: Yalnız izolyasiyalı lab daxilində süni dataset ilə işləmək
     is_correct: true
-  - body: Xarici sistemləri icazəsiz skan etmək
+  - body: Statik analiz zamanı hash və string çıxarışını ötürmək
     is_correct: false
-  - body: Real istifadəçi datalarını paylaşmaq
+  - body: Yalnız fayl hash-inə əsaslanıb davranış/TTP analizi aparmamaq
     is_correct: false
-  - body: Konteynerə privileged rejimi vermək
+  - body: İzolyasiya edilməmiş şəbəkədə dinamik sandbox işə salmaq
     is_correct: false

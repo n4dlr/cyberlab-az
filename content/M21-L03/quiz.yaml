@@ -8,11 +8,11 @@ questions:
   answers:
   - body: XSS prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin etmək
     is_correct: true
-  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+  - body: Təhlükəsizlik yoxlamasını yalnız frontend JavaScript-də aparmaq
     is_correct: false
-  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+  - body: CSRF tokeni və SameSite atributunu deaktiv etmək
     is_correct: false
-  - body: Audit loglarını qəsdən silmək
+  - body: Fayl upload-larını birbaşa icra olunan webroot qovluğuna yazmaq
     is_correct: false
 - type: single
   body: '''XSS'' kontekstində ''stored'' anlayışının düzgün rolu nədir?'
@@ -20,11 +20,11 @@ questions:
   answers:
   - body: XSS prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin etmək
     is_correct: true
-  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+  - body: CSRF tokeni və SameSite atributunu deaktiv etmək
     is_correct: false
-  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+  - body: Fayl upload-larını birbaşa icra olunan webroot qovluğuna yazmaq
     is_correct: false
-  - body: Audit loglarını qəsdən silmək
+  - body: İstifadəçi girişini HTML encoding olmadan birbaşa DOM-a əlavə etmək
     is_correct: false
 - type: single
   body: '''XSS'' kontekstində ''DOM'' anlayışının düzgün rolu nədir?'
@@ -32,11 +32,11 @@ questions:
   answers:
   - body: XSS prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin etmək
     is_correct: true
-  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+  - body: Fayl upload-larını birbaşa icra olunan webroot qovluğuna yazmaq
     is_correct: false
-  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+  - body: İstifadəçi girişini HTML encoding olmadan birbaşa DOM-a əlavə etmək
     is_correct: false
-  - body: Audit loglarını qəsdən silmək
+  - body: Serverin daxili metadata IP-lərinə (169.254.169.254) sərbəst çıxış vermək
     is_correct: false
 - type: single
   body: '''XSS'' kontekstində ''kontekst encoding'' anlayışının düzgün rolu nədir?'
@@ -45,11 +45,11 @@ questions:
   answers:
   - body: XSS prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin etmək
     is_correct: true
-  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+  - body: İstifadəçi girişini HTML encoding olmadan birbaşa DOM-a əlavə etmək
     is_correct: false
-  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+  - body: Serverin daxili metadata IP-lərinə (169.254.169.254) sərbəst çıxış vermək
     is_correct: false
-  - body: Audit loglarını qəsdən silmək
+  - body: Rate limiting olmadan parol sıfırlama tokenlərini təkrar istifadə etmək
     is_correct: false
 - type: single
   body: '''XSS'' kontekstində ''CSP'' anlayışının düzgün rolu nədir?'
@@ -57,11 +57,11 @@ questions:
   answers:
   - body: XSS prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin etmək
     is_correct: true
-  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+  - body: Serverin daxili metadata IP-lərinə (169.254.169.254) sərbəst çıxış vermək
     is_correct: false
-  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+  - body: Rate limiting olmadan parol sıfırlama tokenlərini təkrar istifadə etmək
     is_correct: false
-  - body: Audit loglarını qəsdən silmək
+  - body: Təhlükəsizlik yoxlamasını yalnız frontend JavaScript-də aparmaq
     is_correct: false
 - type: single
   body: '''XSS'' kontekstində ''HttpOnly'' anlayışının düzgün rolu nədir?'
@@ -69,11 +69,11 @@ questions:
   answers:
   - body: XSS prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin etmək
     is_correct: true
-  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+  - body: Rate limiting olmadan parol sıfırlama tokenlərini təkrar istifadə etmək
     is_correct: false
-  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+  - body: Təhlükəsizlik yoxlamasını yalnız frontend JavaScript-də aparmaq
     is_correct: false
-  - body: Audit loglarını qəsdən silmək
+  - body: CSRF tokeni və SameSite atributunu deaktiv etmək
     is_correct: false
 - type: single
   body: 'Sual 7: ''XSS'' labında hansı etik qayda məcburidir?'
@@ -82,11 +82,11 @@ questions:
   answers:
   - body: Yalnız icazəli scope və izolyasiyalı lab daxilində işləmək
     is_correct: true
-  - body: Real şirkət sistemlərini icazəsiz skan etmək
+  - body: Təhlükəsizlik yoxlamasını yalnız frontend JavaScript-də aparmaq
     is_correct: false
-  - body: Şəxsi dataları toplamaq və yaymaq
+  - body: CSRF tokeni və SameSite atributunu deaktiv etmək
     is_correct: false
-  - body: RoE qaydalarını nəzərə almamaq
+  - body: Fayl upload-larını birbaşa icra olunan webroot qovluğuna yazmaq
     is_correct: false
 - type: single
   body: 'Sual 8: ''XSS'' labında hansı etik qayda məcburidir?'
@@ -95,9 +95,9 @@ questions:
   answers:
   - body: Yalnız icazəli scope və izolyasiyalı lab daxilində işləmək
     is_correct: true
-  - body: Real şirkət sistemlərini icazəsiz skan etmək
+  - body: CSRF tokeni və SameSite atributunu deaktiv etmək
     is_correct: false
-  - body: Şəxsi dataları toplamaq və yaymaq
+  - body: Fayl upload-larını birbaşa icra olunan webroot qovluğuna yazmaq
     is_correct: false
-  - body: RoE qaydalarını nəzərə almamaq
+  - body: İstifadəçi girişini HTML encoding olmadan birbaşa DOM-a əlavə etmək
     is_correct: false

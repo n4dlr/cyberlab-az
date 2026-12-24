@@ -10,11 +10,11 @@ questions:
   - body: Yaddaş forensikası prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin
       etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: Sübutu kopyalamazdan və hash hesablamadan orijinal diskdə yazmaq
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: İlk növbədə kompüteri söndürüb RAM məzmununu silmək
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: Yalnız 'From:' display adına etibar edib SPF/DKIM/DMARC yoxlamamaq
     is_correct: false
 - type: single
   body: '''Yaddaş forensikası'' kontekstində ''proses siyahısı'' anlayışının əsas
@@ -25,11 +25,11 @@ questions:
   - body: Yaddaş forensikası prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin
       etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: İlk növbədə kompüteri söndürüb RAM məzmununu silmək
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: Yalnız 'From:' display adına etibar edib SPF/DKIM/DMARC yoxlamamaq
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: Backup-ları elə şifrlənmiş hostla eyni şəbəkədə yazılabilən saxlamaq
     is_correct: false
 - type: single
   body: '''Yaddaş forensikası'' kontekstində ''injection izləri'' anlayışının əsas
@@ -40,11 +40,11 @@ questions:
   - body: Yaddaş forensikası prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin
       etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: Yalnız 'From:' display adına etibar edib SPF/DKIM/DMARC yoxlamamaq
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: Backup-ları elə şifrlənmiş hostla eyni şəbəkədə yazılabilən saxlamaq
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: Chain of custody sənədləşdirməsini aparmadan faylı paylaşmaq
     is_correct: false
 - type: single
   body: '''Yaddaş forensikası'' kontekstində ''şəbəkə qoşulmaları'' anlayışının əsas
@@ -55,11 +55,11 @@ questions:
   - body: Yaddaş forensikası prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin
       etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: Backup-ları elə şifrlənmiş hostla eyni şəbəkədə yazılabilən saxlamaq
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: Chain of custody sənədləşdirməsini aparmadan faylı paylaşmaq
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: İnsident bitmədən log və artifact-ları təmizləmək
     is_correct: false
 - type: single
   body: '''Yaddaş forensikası'' kontekstində ''cmdline'' anlayışının əsas rolu nədir?'
@@ -69,11 +69,11 @@ questions:
   - body: Yaddaş forensikası prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin
       etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: Chain of custody sənədləşdirməsini aparmadan faylı paylaşmaq
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: İnsident bitmədən log və artifact-ları təmizləmək
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: Sübutu kopyalamazdan və hash hesablamadan orijinal diskdə yazmaq
     is_correct: false
 - type: single
   body: 'Sual 6: ''Yaddaş forensikası'' labında hansı təhlükəsizlik prinsipi məcburidir?'
@@ -82,11 +82,11 @@ questions:
   answers:
   - body: Yalnız izolyasiyalı lab daxilində süni dataset ilə işləmək
     is_correct: true
-  - body: Xarici sistemləri icazəsiz skan etmək
+  - body: İnsident bitmədən log və artifact-ları təmizləmək
     is_correct: false
-  - body: Real istifadəçi datalarını paylaşmaq
+  - body: Sübutu kopyalamazdan və hash hesablamadan orijinal diskdə yazmaq
     is_correct: false
-  - body: Konteynerə privileged rejimi vermək
+  - body: İlk növbədə kompüteri söndürüb RAM məzmununu silmək
     is_correct: false
 - type: single
   body: 'Sual 7: ''Yaddaş forensikası'' labında hansı təhlükəsizlik prinsipi məcburidir?'
@@ -95,11 +95,11 @@ questions:
   answers:
   - body: Yalnız izolyasiyalı lab daxilində süni dataset ilə işləmək
     is_correct: true
-  - body: Xarici sistemləri icazəsiz skan etmək
+  - body: Sübutu kopyalamazdan və hash hesablamadan orijinal diskdə yazmaq
     is_correct: false
-  - body: Real istifadəçi datalarını paylaşmaq
+  - body: İlk növbədə kompüteri söndürüb RAM məzmununu silmək
     is_correct: false
-  - body: Konteynerə privileged rejimi vermək
+  - body: Yalnız 'From:' display adına etibar edib SPF/DKIM/DMARC yoxlamamaq
     is_correct: false
 - type: single
   body: 'Sual 8: ''Yaddaş forensikası'' labında hansı təhlükəsizlik prinsipi məcburidir?'
@@ -108,9 +108,9 @@ questions:
   answers:
   - body: Yalnız izolyasiyalı lab daxilində süni dataset ilə işləmək
     is_correct: true
-  - body: Xarici sistemləri icazəsiz skan etmək
+  - body: İlk növbədə kompüteri söndürüb RAM məzmununu silmək
     is_correct: false
-  - body: Real istifadəçi datalarını paylaşmaq
+  - body: Yalnız 'From:' display adına etibar edib SPF/DKIM/DMARC yoxlamamaq
     is_correct: false
-  - body: Konteynerə privileged rejimi vermək
+  - body: Backup-ları elə şifrlənmiş hostla eyni şəbəkədə yazılabilən saxlamaq
     is_correct: false

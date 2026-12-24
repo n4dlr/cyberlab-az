@@ -8,11 +8,11 @@ questions:
   - body: Yekun capstone prosesində ölçüləbilən təhlükəsizlik və ya karyera nəticəsi
       yaratmaq
     is_correct: true
-  - body: Bütün monitorinq və logları deaktiv etmək
+  - body: Red Team simulyasiyasından sonra aşkarlama boşluqlarını bağlamamaq
     is_correct: false
-  - body: İcazəsiz xarici hədəflərə hücum etmək
+  - body: CI/CD pipeline-da SAST/SCA skanı olmadan və açıq sirrlə deploy etmək
     is_correct: false
-  - body: Audit hesabatlarını saxtalaşdırmaq
+  - body: Bütün daxili şəbəkəyə tək bir flat VLAN ilə etibar etmək
     is_correct: false
 - type: single
   body: '''Yekun capstone'' kontekstində ''istismar'' anlayışının əsas məqsədi nədir?'
@@ -22,11 +22,11 @@ questions:
   - body: Yekun capstone prosesində ölçüləbilən təhlükəsizlik və ya karyera nəticəsi
       yaratmaq
     is_correct: true
-  - body: Bütün monitorinq və logları deaktiv etmək
+  - body: CI/CD pipeline-da SAST/SCA skanı olmadan və açıq sirrlə deploy etmək
     is_correct: false
-  - body: İcazəsiz xarici hədəflərə hücum etmək
+  - body: Bütün daxili şəbəkəyə tək bir flat VLAN ilə etibar etmək
     is_correct: false
-  - body: Audit hesabatlarını saxtalaşdırmaq
+  - body: Uyğunluq (ISO 27001 / NIST CSF 2.0) nəzarətlərini sənədləşdirməmək
     is_correct: false
 - type: single
   body: '''Yekun capstone'' kontekstində ''aşkarlama'' anlayışının əsas məqsədi nədir?'
@@ -36,11 +36,11 @@ questions:
   - body: Yekun capstone prosesində ölçüləbilən təhlükəsizlik və ya karyera nəticəsi
       yaratmaq
     is_correct: true
-  - body: Bütün monitorinq və logları deaktiv etmək
+  - body: Bütün daxili şəbəkəyə tək bir flat VLAN ilə etibar etmək
     is_correct: false
-  - body: İcazəsiz xarici hədəflərə hücum etmək
+  - body: Uyğunluq (ISO 27001 / NIST CSF 2.0) nəzarətlərini sənədləşdirməmək
     is_correct: false
-  - body: Audit hesabatlarını saxtalaşdırmaq
+  - body: Capstone nəticəsində sübutsuz və retest-siz hesabat təqdim etmək
     is_correct: false
 - type: single
   body: '''Yekun capstone'' kontekstində ''IR'' anlayışının əsas məqsədi nədir?'
@@ -49,11 +49,11 @@ questions:
   - body: Yekun capstone prosesində ölçüləbilən təhlükəsizlik və ya karyera nəticəsi
       yaratmaq
     is_correct: true
-  - body: Bütün monitorinq və logları deaktiv etmək
+  - body: Uyğunluq (ISO 27001 / NIST CSF 2.0) nəzarətlərini sənədləşdirməmək
     is_correct: false
-  - body: İcazəsiz xarici hədəflərə hücum etmək
+  - body: Capstone nəticəsində sübutsuz və retest-siz hesabat təqdim etmək
     is_correct: false
-  - body: Audit hesabatlarını saxtalaşdırmaq
+  - body: Karyera portfoliosunda yalnız nəzəri siyahı saxlayıb praktik lab göstərməmək
     is_correct: false
 - type: single
   body: '''Yekun capstone'' kontekstində ''hardening'' anlayışının əsas məqsədi nədir?'
@@ -63,11 +63,11 @@ questions:
   - body: Yekun capstone prosesində ölçüləbilən təhlükəsizlik və ya karyera nəticəsi
       yaratmaq
     is_correct: true
-  - body: Bütün monitorinq və logları deaktiv etmək
+  - body: Capstone nəticəsində sübutsuz və retest-siz hesabat təqdim etmək
     is_correct: false
-  - body: İcazəsiz xarici hədəflərə hücum etmək
+  - body: Karyera portfoliosunda yalnız nəzəri siyahı saxlayıb praktik lab göstərməmək
     is_correct: false
-  - body: Audit hesabatlarını saxtalaşdırmaq
+  - body: Red Team simulyasiyasından sonra aşkarlama boşluqlarını bağlamamaq
     is_correct: false
 - type: single
   body: '''Yekun capstone'' kontekstində ''hesabat'' anlayışının əsas məqsədi nədir?'
@@ -77,11 +77,11 @@ questions:
   - body: Yekun capstone prosesində ölçüləbilən təhlükəsizlik və ya karyera nəticəsi
       yaratmaq
     is_correct: true
-  - body: Bütün monitorinq və logları deaktiv etmək
+  - body: Karyera portfoliosunda yalnız nəzəri siyahı saxlayıb praktik lab göstərməmək
     is_correct: false
-  - body: İcazəsiz xarici hədəflərə hücum etmək
+  - body: Red Team simulyasiyasından sonra aşkarlama boşluqlarını bağlamamaq
     is_correct: false
-  - body: Audit hesabatlarını saxtalaşdırmaq
+  - body: CI/CD pipeline-da SAST/SCA skanı olmadan və açıq sirrlə deploy etmək
     is_correct: false
 - type: single
   body: 'Sual 7: ''Yekun capstone'' mərhələsində hansı yanaşma tövsiyə olunur?'
@@ -90,11 +90,11 @@ questions:
   answers:
   - body: Sübut əsaslı yoxlama, boşluqların bağlanması və retest
     is_correct: true
-  - body: Yoxlamadan sistemləri istehsala buraxmaq
+  - body: Red Team simulyasiyasından sonra aşkarlama boşluqlarını bağlamamaq
     is_correct: false
-  - body: Sirləri açıq kod repozitoriyasında saxlamaq
+  - body: CI/CD pipeline-da SAST/SCA skanı olmadan və açıq sirrlə deploy etmək
     is_correct: false
-  - body: MFA-nı admin hesablarında söndürmək
+  - body: Bütün daxili şəbəkəyə tək bir flat VLAN ilə etibar etmək
     is_correct: false
 - type: single
   body: 'Sual 8: ''Yekun capstone'' mərhələsində hansı yanaşma tövsiyə olunur?'
@@ -103,9 +103,9 @@ questions:
   answers:
   - body: Sübut əsaslı yoxlama, boşluqların bağlanması və retest
     is_correct: true
-  - body: Yoxlamadan sistemləri istehsala buraxmaq
+  - body: CI/CD pipeline-da SAST/SCA skanı olmadan və açıq sirrlə deploy etmək
     is_correct: false
-  - body: Sirləri açıq kod repozitoriyasında saxlamaq
+  - body: Bütün daxili şəbəkəyə tək bir flat VLAN ilə etibar etmək
     is_correct: false
-  - body: MFA-nı admin hesablarında söndürmək
+  - body: Uyğunluq (ISO 27001 / NIST CSF 2.0) nəzarətlərini sənədləşdirməmək
     is_correct: false

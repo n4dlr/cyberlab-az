@@ -10,11 +10,11 @@ questions:
   - body: Skan və enumeration prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə
       təmin etmək
     is_correct: true
-  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+  - body: Yazılı icazə (RoE) almadan xarici domenləri aktiv skan etmək
     is_correct: false
-  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+  - body: Scope xaricindəki IP-ləri də hesabat üçün yoxlamaq
     is_correct: false
-  - body: Audit loglarını qəsdən silmək
+  - body: OSINT zamanı əldə edilən şəxsi sirləri açıq paylaşmaq
     is_correct: false
 - type: single
   body: '''Skan və enumeration'' kontekstində ''Nmap'' anlayışının düzgün rolu nədir?'
@@ -23,11 +23,11 @@ questions:
   - body: Skan və enumeration prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə
       təmin etmək
     is_correct: true
-  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+  - body: Scope xaricindəki IP-ləri də hesabat üçün yoxlamaq
     is_correct: false
-  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+  - body: OSINT zamanı əldə edilən şəxsi sirləri açıq paylaşmaq
     is_correct: false
-  - body: Audit loglarını qəsdən silmək
+  - body: Yalnız standart 80/443 portlarını yoxlayıb digər servisləri ötürmək
     is_correct: false
 - type: single
   body: '''Skan və enumeration'' kontekstində ''servis versiyası'' anlayışının düzgün
@@ -38,11 +38,11 @@ questions:
   - body: Skan və enumeration prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə
       təmin etmək
     is_correct: true
-  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+  - body: OSINT zamanı əldə edilən şəxsi sirləri açıq paylaşmaq
     is_correct: false
-  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+  - body: Yalnız standart 80/443 portlarını yoxlayıb digər servisləri ötürmək
     is_correct: false
-  - body: Audit loglarını qəsdən silmək
+  - body: Test zamanı qeyd və sübut toplamadan irəliləmək
     is_correct: false
 - type: single
   body: '''Skan və enumeration'' kontekstində ''NSE'' anlayışının düzgün rolu nədir?'
@@ -51,11 +51,11 @@ questions:
   - body: Skan və enumeration prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə
       təmin etmək
     is_correct: true
-  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+  - body: Yalnız standart 80/443 portlarını yoxlayıb digər servisləri ötürmək
     is_correct: false
-  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+  - body: Test zamanı qeyd və sübut toplamadan irəliləmək
     is_correct: false
-  - body: Audit loglarını qəsdən silmək
+  - body: Dayanma şərtlərini (stop conditions) nəzərə almamaq
     is_correct: false
 - type: single
   body: '''Skan və enumeration'' kontekstində ''SMB'' anlayışının düzgün rolu nədir?'
@@ -64,11 +64,11 @@ questions:
   - body: Skan və enumeration prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə
       təmin etmək
     is_correct: true
-  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+  - body: Test zamanı qeyd və sübut toplamadan irəliləmək
     is_correct: false
-  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+  - body: Dayanma şərtlərini (stop conditions) nəzərə almamaq
     is_correct: false
-  - body: Audit loglarını qəsdən silmək
+  - body: Yazılı icazə (RoE) almadan xarici domenləri aktiv skan etmək
     is_correct: false
 - type: single
   body: '''Skan və enumeration'' kontekstində ''SNMP'' anlayışının düzgün rolu nədir?'
@@ -77,11 +77,11 @@ questions:
   - body: Skan və enumeration prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə
       təmin etmək
     is_correct: true
-  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+  - body: Dayanma şərtlərini (stop conditions) nəzərə almamaq
     is_correct: false
-  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+  - body: Yazılı icazə (RoE) almadan xarici domenləri aktiv skan etmək
     is_correct: false
-  - body: Audit loglarını qəsdən silmək
+  - body: Scope xaricindəki IP-ləri də hesabat üçün yoxlamaq
     is_correct: false
 - type: single
   body: 'Sual 7: ''Skan və enumeration'' labında hansı etik qayda məcburidir?'
@@ -90,11 +90,11 @@ questions:
   answers:
   - body: Yalnız icazəli scope və izolyasiyalı lab daxilində işləmək
     is_correct: true
-  - body: Real şirkət sistemlərini icazəsiz skan etmək
+  - body: Yazılı icazə (RoE) almadan xarici domenləri aktiv skan etmək
     is_correct: false
-  - body: Şəxsi dataları toplamaq və yaymaq
+  - body: Scope xaricindəki IP-ləri də hesabat üçün yoxlamaq
     is_correct: false
-  - body: RoE qaydalarını nəzərə almamaq
+  - body: OSINT zamanı əldə edilən şəxsi sirləri açıq paylaşmaq
     is_correct: false
 - type: single
   body: 'Sual 8: ''Skan və enumeration'' labında hansı etik qayda məcburidir?'
@@ -103,9 +103,9 @@ questions:
   answers:
   - body: Yalnız icazəli scope və izolyasiyalı lab daxilində işləmək
     is_correct: true
-  - body: Real şirkət sistemlərini icazəsiz skan etmək
+  - body: Scope xaricindəki IP-ləri də hesabat üçün yoxlamaq
     is_correct: false
-  - body: Şəxsi dataları toplamaq və yaymaq
+  - body: OSINT zamanı əldə edilən şəxsi sirləri açıq paylaşmaq
     is_correct: false
-  - body: RoE qaydalarını nəzərə almamaq
+  - body: Yalnız standart 80/443 portlarını yoxlayıb digər servisləri ötürmək
     is_correct: false

@@ -109,4 +109,26 @@ document.addEventListener('DOMContentLoaded', () => {
         reportTextarea.addEventListener('input', syncPreview);
         syncPreview();
     }
+
+    // 4. noVNC WebSocket proxy handshake button
+    const novncBtn = document.getElementById('novnc-connect-btn');
+    const novncStatus = document.getElementById('novnc-status');
+    if (novncBtn && novncStatus) {
+        novncBtn.addEventListener('click', async () => {
+            novncStatus.textContent = 'Bilet alınır...';
+            try {
+                const res = await fetch(novncBtn.dataset.ticketUrl, { headers: { Accept: 'application/json' } });
+                const data = await res.json();
+                const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+                const ws = new WebSocket(`${proto}//${window.location.host}/ws/lab-instances/${data.instance_id}/novnc?token=${encodeURIComponent(data.ticket)}`);
+                ws.onmessage = (ev) => {
+                    novncStatus.textContent = `Qoşuldu: ${ev.data}`;
+                    ws.close();
+                };
+                ws.onerror = () => { novncStatus.textContent = 'noVNC WebSocket xətası.'; };
+            } catch {
+                novncStatus.textContent = 'noVNC qoşulması uğursuz oldu.';
+            }
+        });
+    }
 });

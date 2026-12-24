@@ -8,11 +8,11 @@ questions:
   - body: AD enumeration prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin
       etmək
     is_correct: true
-  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+  - body: Kerberos servis hesablarında zəif parol və RC4 şifrləmə saxlamaq
     is_correct: false
-  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+  - body: DMZ-dən daxili verilənlər bazasına birbaşa şəbəkə yolu açmaq
     is_correct: false
-  - body: Audit loglarını qəsdən silmək
+  - body: 'Cloud IAM siyasətində `Action: "*"` və `Resource: "*"` vermək'
     is_correct: false
 - type: single
   body: '''AD enumeration'' kontekstində ''BloodHound'' anlayışının düzgün rolu nədir?'
@@ -22,11 +22,11 @@ questions:
   - body: AD enumeration prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin
       etmək
     is_correct: true
-  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+  - body: DMZ-dən daxili verilənlər bazasına birbaşa şəbəkə yolu açmaq
     is_correct: false
-  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+  - body: 'Cloud IAM siyasətində `Action: "*"` və `Resource: "*"` vermək'
     is_correct: false
-  - body: Audit loglarını qəsdən silmək
+  - body: Mobil APK daxilində API açarlarını və debug rejimini açıq saxlamaq
     is_correct: false
 - type: single
   body: '''AD enumeration'' kontekstində ''SPN'' anlayışının düzgün rolu nədir?'
@@ -35,11 +35,11 @@ questions:
   - body: AD enumeration prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin
       etmək
     is_correct: true
-  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+  - body: 'Cloud IAM siyasətində `Action: "*"` və `Resource: "*"` vermək'
     is_correct: false
-  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+  - body: Mobil APK daxilində API açarlarını və debug rejimini açıq saxlamaq
     is_correct: false
-  - body: Audit loglarını qəsdən silmək
+  - body: Hesabatda CVSS, sübut və remediation bölmələrini boş buraxmaq
     is_correct: false
 - type: single
   body: '''AD enumeration'' kontekstində ''ACL'' anlayışının düzgün rolu nədir?'
@@ -48,11 +48,11 @@ questions:
   - body: AD enumeration prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin
       etmək
     is_correct: true
-  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+  - body: Mobil APK daxilində API açarlarını və debug rejimini açıq saxlamaq
     is_correct: false
-  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+  - body: Hesabatda CVSS, sübut və remediation bölmələrini boş buraxmaq
     is_correct: false
-  - body: Audit loglarını qəsdən silmək
+  - body: Phishing e-poçtundakı domain fərqini yoxlamadan linkə klikləmək
     is_correct: false
 - type: single
   body: '''AD enumeration'' kontekstində ''qrup yolları'' anlayışının düzgün rolu
@@ -63,11 +63,11 @@ questions:
   - body: AD enumeration prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin
       etmək
     is_correct: true
-  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+  - body: Hesabatda CVSS, sübut və remediation bölmələrini boş buraxmaq
     is_correct: false
-  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+  - body: Phishing e-poçtundakı domain fərqini yoxlamadan linkə klikləmək
     is_correct: false
-  - body: Audit loglarını qəsdən silmək
+  - body: Kerberos servis hesablarında zəif parol və RC4 şifrləmə saxlamaq
     is_correct: false
 - type: single
   body: 'Sual 6: ''AD enumeration'' labında hansı etik qayda məcburidir?'
@@ -76,11 +76,11 @@ questions:
   answers:
   - body: Yalnız icazəli scope və izolyasiyalı lab daxilində işləmək
     is_correct: true
-  - body: Real şirkət sistemlərini icazəsiz skan etmək
+  - body: Phishing e-poçtundakı domain fərqini yoxlamadan linkə klikləmək
     is_correct: false
-  - body: Şəxsi dataları toplamaq və yaymaq
+  - body: Kerberos servis hesablarında zəif parol və RC4 şifrləmə saxlamaq
     is_correct: false
-  - body: RoE qaydalarını nəzərə almamaq
+  - body: DMZ-dən daxili verilənlər bazasına birbaşa şəbəkə yolu açmaq
     is_correct: false
 - type: single
   body: 'Sual 7: ''AD enumeration'' labında hansı etik qayda məcburidir?'
@@ -89,11 +89,11 @@ questions:
   answers:
   - body: Yalnız icazəli scope və izolyasiyalı lab daxilində işləmək
     is_correct: true
-  - body: Real şirkət sistemlərini icazəsiz skan etmək
+  - body: Kerberos servis hesablarında zəif parol və RC4 şifrləmə saxlamaq
     is_correct: false
-  - body: Şəxsi dataları toplamaq və yaymaq
+  - body: DMZ-dən daxili verilənlər bazasına birbaşa şəbəkə yolu açmaq
     is_correct: false
-  - body: RoE qaydalarını nəzərə almamaq
+  - body: 'Cloud IAM siyasətində `Action: "*"` və `Resource: "*"` vermək'
     is_correct: false
 - type: single
   body: 'Sual 8: ''AD enumeration'' labında hansı etik qayda məcburidir?'
@@ -102,9 +102,9 @@ questions:
   answers:
   - body: Yalnız icazəli scope və izolyasiyalı lab daxilində işləmək
     is_correct: true
-  - body: Real şirkət sistemlərini icazəsiz skan etmək
+  - body: DMZ-dən daxili verilənlər bazasına birbaşa şəbəkə yolu açmaq
     is_correct: false
-  - body: Şəxsi dataları toplamaq və yaymaq
+  - body: 'Cloud IAM siyasətində `Action: "*"` və `Resource: "*"` vermək'
     is_correct: false
-  - body: RoE qaydalarını nəzərə almamaq
+  - body: Mobil APK daxilində API açarlarını və debug rejimini açıq saxlamaq
     is_correct: false

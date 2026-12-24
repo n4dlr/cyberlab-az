@@ -9,11 +9,11 @@ questions:
   - body: Zəiflik idarəetməsi prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin
       etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: SSH-də `PermitRootLogin yes` və zəif parol girişini saxlamaq
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: İnternetə açıq KEV zəifliklərini CVSS balına görə təxirə salmaq
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: Bütün servis hesablarına Domain Admin icazəsi vermək
     is_correct: false
 - type: single
   body: '''Zəiflik idarəetməsi'' kontekstində ''CVSS'' anlayışının əsas rolu nədir?'
@@ -23,11 +23,11 @@ questions:
   - body: Zəiflik idarəetməsi prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin
       etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: İnternetə açıq KEV zəifliklərini CVSS balına görə təxirə salmaq
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: Bütün servis hesablarına Domain Admin icazəsi vermək
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: SMB signing və audit siyasətlərini söndürmək
     is_correct: false
 - type: single
   body: '''Zəiflik idarəetməsi'' kontekstində ''EPSS'' anlayışının əsas rolu nədir?'
@@ -37,11 +37,11 @@ questions:
   - body: Zəiflik idarəetməsi prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin
       etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: Bütün servis hesablarına Domain Admin icazəsi vermək
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: SMB signing və audit siyasətlərini söndürmək
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: İstifadə olunmayan port və servisləri istehsalatda açıq saxlamaq
     is_correct: false
 - type: single
   body: '''Zəiflik idarəetməsi'' kontekstində ''KEV'' anlayışının əsas rolu nədir?'
@@ -51,11 +51,11 @@ questions:
   - body: Zəiflik idarəetməsi prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin
       etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: SMB signing və audit siyasətlərini söndürmək
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: İstifadə olunmayan port və servisləri istehsalatda açıq saxlamaq
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: CIS baseline yoxlamalarını yalnız insidentdən sonra bir dəfə etmək
     is_correct: false
 - type: single
   body: '''Zəiflik idarəetməsi'' kontekstində ''skan'' anlayışının əsas rolu nədir?'
@@ -65,11 +65,11 @@ questions:
   - body: Zəiflik idarəetməsi prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin
       etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: İstifadə olunmayan port və servisləri istehsalatda açıq saxlamaq
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: CIS baseline yoxlamalarını yalnız insidentdən sonra bir dəfə etmək
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: SSH-də `PermitRootLogin yes` və zəif parol girişini saxlamaq
     is_correct: false
 - type: single
   body: '''Zəiflik idarəetməsi'' kontekstində ''patch prioriteti'' anlayışının əsas
@@ -80,11 +80,11 @@ questions:
   - body: Zəiflik idarəetməsi prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin
       etmək
     is_correct: true
-  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+  - body: CIS baseline yoxlamalarını yalnız insidentdən sonra bir dəfə etmək
     is_correct: false
-  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+  - body: SSH-də `PermitRootLogin yes` və zəif parol girişini saxlamaq
     is_correct: false
-  - body: Şəbəkə izolyasiyasını ləğv etmək
+  - body: İnternetə açıq KEV zəifliklərini CVSS balına görə təxirə salmaq
     is_correct: false
 - type: single
   body: 'Sual 7: ''Zəiflik idarəetməsi'' labında hansı təhlükəsizlik prinsipi məcburidir?'
@@ -93,11 +93,11 @@ questions:
   answers:
   - body: Yalnız izolyasiyalı lab daxilində süni dataset ilə işləmək
     is_correct: true
-  - body: Xarici sistemləri icazəsiz skan etmək
+  - body: SSH-də `PermitRootLogin yes` və zəif parol girişini saxlamaq
     is_correct: false
-  - body: Real istifadəçi datalarını paylaşmaq
+  - body: İnternetə açıq KEV zəifliklərini CVSS balına görə təxirə salmaq
     is_correct: false
-  - body: Konteynerə privileged rejimi vermək
+  - body: Bütün servis hesablarına Domain Admin icazəsi vermək
     is_correct: false
 - type: single
   body: 'Sual 8: ''Zəiflik idarəetməsi'' labında hansı təhlükəsizlik prinsipi məcburidir?'
@@ -106,9 +106,9 @@ questions:
   answers:
   - body: Yalnız izolyasiyalı lab daxilində süni dataset ilə işləmək
     is_correct: true
-  - body: Xarici sistemləri icazəsiz skan etmək
+  - body: İnternetə açıq KEV zəifliklərini CVSS balına görə təxirə salmaq
     is_correct: false
-  - body: Real istifadəçi datalarını paylaşmaq
+  - body: Bütün servis hesablarına Domain Admin icazəsi vermək
     is_correct: false
-  - body: Konteynerə privileged rejimi vermək
+  - body: SMB signing və audit siyasətlərini söndürmək
     is_correct: false

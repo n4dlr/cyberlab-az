@@ -7,11 +7,11 @@ questions:
   answers:
   - body: OSINT prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin etmək
     is_correct: true
-  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+  - body: Yazılı icazə (RoE) almadan xarici domenləri aktiv skan etmək
     is_correct: false
-  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+  - body: Scope xaricindəki IP-ləri də hesabat üçün yoxlamaq
     is_correct: false
-  - body: Audit loglarını qəsdən silmək
+  - body: OSINT zamanı əldə edilən şəxsi sirləri açıq paylaşmaq
     is_correct: false
 - type: single
   body: '''OSINT'' kontekstində ''WHOIS'' anlayışının düzgün rolu nədir?'
@@ -19,11 +19,11 @@ questions:
   answers:
   - body: OSINT prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin etmək
     is_correct: true
-  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+  - body: Scope xaricindəki IP-ləri də hesabat üçün yoxlamaq
     is_correct: false
-  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+  - body: OSINT zamanı əldə edilən şəxsi sirləri açıq paylaşmaq
     is_correct: false
-  - body: Audit loglarını qəsdən silmək
+  - body: Yalnız standart 80/443 portlarını yoxlayıb digər servisləri ötürmək
     is_correct: false
 - type: single
   body: '''OSINT'' kontekstində ''sertifikat şəffaflığı'' anlayışının düzgün rolu
@@ -33,11 +33,11 @@ questions:
   answers:
   - body: OSINT prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin etmək
     is_correct: true
-  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+  - body: OSINT zamanı əldə edilən şəxsi sirləri açıq paylaşmaq
     is_correct: false
-  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+  - body: Yalnız standart 80/443 portlarını yoxlayıb digər servisləri ötürmək
     is_correct: false
-  - body: Audit loglarını qəsdən silmək
+  - body: Test zamanı qeyd və sübut toplamadan irəliləmək
     is_correct: false
 - type: single
   body: '''OSINT'' kontekstində ''metadata'' anlayışının düzgün rolu nədir?'
@@ -45,11 +45,11 @@ questions:
   answers:
   - body: OSINT prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin etmək
     is_correct: true
-  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+  - body: Yalnız standart 80/443 portlarını yoxlayıb digər servisləri ötürmək
     is_correct: false
-  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+  - body: Test zamanı qeyd və sübut toplamadan irəliləmək
     is_correct: false
-  - body: Audit loglarını qəsdən silmək
+  - body: Dayanma şərtlərini (stop conditions) nəzərə almamaq
     is_correct: false
 - type: single
   body: '''OSINT'' kontekstində ''açıq sirlər'' anlayışının düzgün rolu nədir?'
@@ -58,11 +58,11 @@ questions:
   answers:
   - body: OSINT prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin etmək
     is_correct: true
-  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+  - body: Test zamanı qeyd və sübut toplamadan irəliləmək
     is_correct: false
-  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+  - body: Dayanma şərtlərini (stop conditions) nəzərə almamaq
     is_correct: false
-  - body: Audit loglarını qəsdən silmək
+  - body: Yazılı icazə (RoE) almadan xarici domenləri aktiv skan etmək
     is_correct: false
 - type: single
   body: 'Sual 6: ''OSINT'' labında hansı etik qayda məcburidir?'
@@ -71,11 +71,11 @@ questions:
   answers:
   - body: Yalnız icazəli scope və izolyasiyalı lab daxilində işləmək
     is_correct: true
-  - body: Real şirkət sistemlərini icazəsiz skan etmək
+  - body: Dayanma şərtlərini (stop conditions) nəzərə almamaq
     is_correct: false
-  - body: Şəxsi dataları toplamaq və yaymaq
+  - body: Yazılı icazə (RoE) almadan xarici domenləri aktiv skan etmək
     is_correct: false
-  - body: RoE qaydalarını nəzərə almamaq
+  - body: Scope xaricindəki IP-ləri də hesabat üçün yoxlamaq
     is_correct: false
 - type: single
   body: 'Sual 7: ''OSINT'' labında hansı etik qayda məcburidir?'
@@ -84,11 +84,11 @@ questions:
   answers:
   - body: Yalnız icazəli scope və izolyasiyalı lab daxilində işləmək
     is_correct: true
-  - body: Real şirkət sistemlərini icazəsiz skan etmək
+  - body: Yazılı icazə (RoE) almadan xarici domenləri aktiv skan etmək
     is_correct: false
-  - body: Şəxsi dataları toplamaq və yaymaq
+  - body: Scope xaricindəki IP-ləri də hesabat üçün yoxlamaq
     is_correct: false
-  - body: RoE qaydalarını nəzərə almamaq
+  - body: OSINT zamanı əldə edilən şəxsi sirləri açıq paylaşmaq
     is_correct: false
 - type: single
   body: 'Sual 8: ''OSINT'' labında hansı etik qayda məcburidir?'
@@ -97,9 +97,9 @@ questions:
   answers:
   - body: Yalnız icazəli scope və izolyasiyalı lab daxilində işləmək
     is_correct: true
-  - body: Real şirkət sistemlərini icazəsiz skan etmək
+  - body: Scope xaricindəki IP-ləri də hesabat üçün yoxlamaq
     is_correct: false
-  - body: Şəxsi dataları toplamaq və yaymaq
+  - body: OSINT zamanı əldə edilən şəxsi sirləri açıq paylaşmaq
     is_correct: false
-  - body: RoE qaydalarını nəzərə almamaq
+  - body: Yalnız standart 80/443 portlarını yoxlayıb digər servisləri ötürmək
     is_correct: false
