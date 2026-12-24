@@ -16,79 +16,104 @@
     $overallPct = $totalLessonsAll > 0 ? round(($completedAll / $totalLessonsAll) * 100) : 0;
 @endphp
 
-<div class="surface rounded-xl p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="surface p-5 sm:p-6 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
     <div>
-        <h1 class="text-2xl font-bold">Təlim Yol Xəritəsi (Roadmap)</h1>
-        <p class="text-sm text-muted mt-1">İlkin tələbləri tamamladıqca növbəti dərslər və lablar açılır.</p>
+        <p class="eyebrow mb-1">Kurikulum • 16 Modul</p>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Təlim Yol Xəritəsi (Roadmap)</h1>
+        <p class="text-sm text-muted mt-1">İlkin tələbləri tamamladıqca növbəti dərslər və praktiki lablar avtomatik açılır.</p>
     </div>
-    <div class="min-w-[200px]">
-        <div class="flex justify-between text-xs mb-1">
+    <div class="min-w-[220px]">
+        <div class="flex justify-between text-xs mb-1.5">
             <span class="text-muted">Ümumi Proqres</span>
-            <span class="font-bold">{{ $completedAll }} / {{ $totalLessonsAll }} ({{ $overallPct }}%)</span>
+            <span class="font-bold stat-value">{{ $completedAll }} / {{ $totalLessonsAll }} ({{ $overallPct }}%)</span>
         </div>
-        <div class="w-full h-2.5 rounded-full overflow-hidden elevated">
+        <div class="w-full h-2 rounded-full overflow-hidden elevated">
             <div class="h-full rounded-full transition-all" style="width: {{ $overallPct }}%; background: var(--accent);"></div>
         </div>
     </div>
 </div>
 
 @forelse($tracks as $track)
-    <section class="mb-8">
-        <h2 class="text-xl font-bold mb-1">{{ $track['title'] }}</h2>
-        <p class="text-sm text-muted mb-4">{{ $track['description'] }}</p>
+    <section class="mb-10">
+        <div class="mb-4 pb-2 border-b" style="border-color: var(--border-color);">
+            <h2 class="text-lg sm:text-xl font-bold">{{ $track['title'] }}</h2>
+            <p class="text-xs sm:text-sm text-muted mt-0.5">{{ $track['description'] }}</p>
+        </div>
 
-        @foreach($track['modules'] as $module)
-            @php
-                $modTotal = count($module['lessons']);
-                $modDone = collect($module['lessons'])->where('state', 'completed')->count();
-                $modPct = $modTotal > 0 ? round(($modDone / $modTotal) * 100) : 0;
-            @endphp
-            <div class="surface rounded-xl p-4 mb-4">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <h3 class="font-bold text-base">{{ $module['code'] }}: {{ $module['title'] }}</h3>
-                    <div class="flex items-center gap-2 text-xs">
-                        <span class="text-muted">{{ $modDone }}/{{ $modTotal }} ({{ $modPct }}%)</span>
-                        <span class="elevated px-2 py-0.5 rounded">Phase {{ $module['phase'] }}</span>
-                    </div>
-                </div>
-                <div class="w-full h-1.5 rounded-full overflow-hidden elevated mb-3">
-                    <div class="h-full rounded-full transition-all" style="width: {{ $modPct }}%; background: {{ $modPct === 100 ? 'var(--success)' : 'var(--accent)' }};"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                    @foreach($module['lessons'] as $lesson)
-                        <div class="elevated rounded-lg p-3 flex flex-col justify-between gap-2">
+        <div class="space-y-4">
+            @foreach($track['modules'] as $module)
+                @php
+                    $modTotal = count($module['lessons']);
+                    $modDone = collect($module['lessons'])->where('state', 'completed')->count();
+                    $modPct = $modTotal > 0 ? round(($modDone / $modTotal) * 100) : 0;
+                    $hasUnlocked = collect($module['lessons'])->contains('unlocked', true);
+                @endphp
+                <div class="surface overflow-hidden">
+                    <div class="px-5 py-4 flex flex-wrap items-center justify-between gap-3 border-b" style="border-color: var(--border-color); background: rgba(255,255,255,0.015);">
+                        <div class="flex items-center gap-3">
+                            <span class="font-mono text-xs font-bold px-2 py-1 elevated" style="color: {{ $hasUnlocked ? 'var(--accent)' : 'var(--text-muted)' }};">
+                                {{ $module['code'] }}
+                            </span>
                             <div>
-                                <div class="flex items-center justify-between gap-2 text-xs text-muted mb-1">
-                                    <span class="font-mono">{{ $lesson['code'] }} • {{ $lesson['est_minutes'] }} dəq</span>
-                                    <span class="font-semibold" style="color: {{ $lesson['state'] === 'completed' ? 'var(--success)' : ($lesson['unlocked'] ? 'var(--accent)' : 'var(--text-muted)') }};">
-                                        @if($lesson['state'] === 'completed')
-                                            ✓ Tamamlandı
-                                        @elseif($lesson['unlocked'])
-                                            Açıqdır
-                                        @else
-                                            Kilidli
-                                        @endif
-                                    </span>
-                                </div>
-                                <p class="font-semibold text-sm">{{ $lesson['title'] }}</p>
-                            </div>
-                            <div>
-                                @if($lesson['unlocked'])
-                                    <a href="{{ route('lessons.show', $lesson['slug']) }}" class="btn-primary text-xs w-full">Dərsi aç</a>
-                                @else
-                                    <span class="btn-secondary text-xs w-full opacity-60 cursor-not-allowed">
-                                        Əvvəl: {{ collect($lesson['prerequisites'])->implode(', ') }}
-                                    </span>
-                                @endif
+                                <h3 class="font-semibold text-sm sm:text-base leading-tight">{{ $module['title'] }}</h3>
+                                <p class="text-[11px] text-muted mt-0.5">Phase {{ $module['phase'] }} • {{ $modTotal }} dərs</p>
                             </div>
                         </div>
-                    @endforeach
+                        <div class="flex items-center gap-3 text-xs">
+                            <span class="text-muted stat-value">{{ $modDone }}/{{ $modTotal }} ({{ $modPct }}%)</span>
+                            <div class="hidden sm:block w-24 h-1.5 rounded-full overflow-hidden elevated">
+                                <div class="h-full rounded-full" style="width: {{ $modPct }}%; background: {{ $modPct === 100 ? 'var(--success)' : 'var(--accent)' }};"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divide-y" style="--tw-divide-opacity: 1; border-color: var(--border-color);">
+                        @foreach($module['lessons'] as $lesson)
+                            <div class="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition"
+                                 style="border-color: var(--border-color); {{ ! $lesson['unlocked'] ? 'opacity: 0.72;' : '' }}">
+                                <div class="flex items-start sm:items-center gap-3 min-w-0">
+                                    <span class="mt-0.5 sm:mt-0 text-sm shrink-0" aria-hidden="true"
+                                          style="color: {{ $lesson['state'] === 'completed' ? 'var(--success)' : ($lesson['unlocked'] ? 'var(--accent)' : 'var(--text-muted)') }};">
+                                        @if($lesson['state'] === 'completed')
+                                            ✓
+                                        @elseif($lesson['unlocked'])
+                                            ●
+                                        @else
+                                            ○
+                                        @endif
+                                    </span>
+                                    <div class="min-w-0">
+                                        <p class="font-medium text-sm truncate">{{ $lesson['title'] }}</p>
+                                        <p class="text-xs text-muted font-mono mt-0.5">
+                                            {{ $lesson['code'] }} • {{ $lesson['est_minutes'] }} dəq • Çətinlik {{ $lesson['difficulty'] }}/5
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="shrink-0 flex items-center gap-2 pl-6 sm:pl-0">
+                                    @if($lesson['state'] === 'completed')
+                                        <a href="{{ route('lessons.show', $lesson['slug']) }}" class="btn-secondary text-xs min-h-[34px] px-3">
+                                            Təkrar bax
+                                        </a>
+                                    @elseif($lesson['unlocked'])
+                                        <a href="{{ route('lessons.show', $lesson['slug']) }}" class="btn-primary text-xs min-h-[34px] px-3.5">
+                                            Dərsi aç →
+                                        </a>
+                                    @else
+                                        <span class="text-xs text-muted font-mono whitespace-nowrap">
+                                            🔒 Əvvəl: {{ collect($lesson['prerequisites'])->implode(', ') }}
+                                        </span>
+                                    @endif
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
                 </div>
-            </div>
-        @endforeach
+            @endforeach
+        </div>
     </section>
 @empty
-    <div class="surface rounded-xl p-6 text-sm text-muted">
+    <div class="surface p-6 text-sm text-muted">
         Yol xəritəsi hələ boşdur.
     </div>
 @endforelse
