@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "STRIDE təhlükə modelində `T` (Tampering) hansı təhlükəsizlik xassəsini hədəfləyir?"
+    explanation: "Tampering məlumatın və ya kodun icazəsiz dəyişdirilməsidir — CIA-da Integrity-yə qarşıdır."
+    answers:
+      - body: "Bütövlüyü (Integrity) — məlumatın icazəsiz dəyişdirilməsi"
+        is_correct: true
+      - body: "Əlçatanlığı (Availability)"
+        is_correct: false
+      - body: "Autentifikasiya sürətini"
+        is_correct: false
+      - body: "İnkar etməni (Repudiation)"
+        is_correct: false
+
+  - type: single
+    body: "IOC (IP, fayl hash-i) ilə TTP (davranış texnikası) arasındakı əsas fərq nədir?"
+    explanation: "Hücumçu IP və hash-i saniyələr içində dəyişə bilər, amma TTP-ləri (davranış və alətləri) dəyişmək daha çətindir."
+    answers:
+      - body: "IOC asanlıqla dəyişən statik izdir; TTP hücumçunun dəyişdirməsi çətin olan davranış üsuludur"
+        is_correct: true
+      - body: "IOC yalnız Windows-da, TTP yalnız Linux-da olur"
+        is_correct: false
+      - body: "TTP yalnız IP ünvanıdır"
+        is_correct: false
+      - body: "Fərq yoxdur"
+        is_correct: false
+
+  - type: single
+    body: "Diamond Model (Almaz Modeli) hansı dörd əsas elementi birləşdirir?"
+    explanation: "Diamond Model: Adversary (Hücumçu), Capability (Qabiliyyət), Infrastructure (İnfrastruktur), Victim (Qurban)."
+    answers:
+      - body: "Adversary, Capability, Infrastructure, Victim"
+        is_correct: true
+      - body: "CPU, RAM, Disk, I/O"
+        is_correct: false
+      - body: "SYN, ACK, FIN, RST"
+        is_correct: false
+      - body: "GET, POST, PUT, DELETE"
+        is_correct: false
+
+  - type: single
+    body: "STRIDE modelində `Repudiation` (İnkar etmə) riskinə qarşı əsas müdafiə mexanizmi hansıdır?"
+    explanation: "İstifadəçinin və ya hücumçunun əməliyyatı inkar edə bilməməsi üçün etibarlı **Audit Logları** və rəqəmsal imzalar lazımdır."
+    answers:
+      - body: "Dəyişdirilməyən Audit Logları və rəqəmsal imzalar"
+        is_correct: true
+      - body: "Rate limiting"
+        is_correct: false
+      - body: "Base64 kodlaşdırması"
+        is_correct: false
+      - body: "NAT"
+        is_correct: false
+
+  - type: single
+    body: "MITRE ATT&CK matrisində `T1059.001` əsasən hansı texnikanı ifadə edir?"
+    explanation: "`T1059` Command and Scripting Interpreter, `.001` alt-texnikası isə PowerShell-dir."
+    answers:
+      - body: "Command and Scripting Interpreter: PowerShell"
+        is_correct: true
+      - body: "DHCP Spoofing"
+        is_correct: false
+      - body: "BIOS Flashing"
+        is_correct: false
+      - body: "VLAN Hopping"
+        is_correct: false
+
+  - type: single
+    body: "Cyber Kill Chain-də hücumçunun zərərli e-poçtu qurbana göndərdiyi mərhələ hansıdır?"
+    explanation: "3-cü mərhələ **Delivery** (Çatdırılma — phishing email, zərərli link, USB) mərhələsidir."
+    answers:
+      - body: "Delivery (Çatdırılma)"
+        is_correct: true
+      - body: "Reconnaissance"
+        is_correct: false
+      - body: "Actions on Objectives"
+        is_correct: false
+      - body: "Weaponization"
+        is_correct: false
+
+  - type: single
+    body: "Adi istifadəçinin `admin` funksiyalarına çıxış əldə etməsi STRIDE modelində hansı kateqoriyaya düşür?"
+    explanation: "Daha yüksək səlahiyyət əldə etmək **Elevation of Privilege (EoP)** kateqoriyasıdır."
+    answers:
+      - body: "Elevation of Privilege (İmtiyaz Yüksəltmə)"
+        is_correct: true
+      - body: "Denial of Service"
+        is_correct: false
+      - body: "Repudiation"
+        is_correct: false
+      - body: "Tampering"
+        is_correct: false
+
+  - type: single
+    body: "Threat Modeling (STRIDE) proqram təminatı həyat dövrünün hansı mərhələsində aparılmalıdır?"
+    explanation: "Dizayn səhvlərini kod yazılmadan əvvəl tapmaq üçün arxitektura və dizayn mərhələsində aparılmalıdır."
+    answers:
+      - body: "Arxitektura və dizayn mərhələsində (kodlaşdırmadan əvvəl)"
+        is_correct: true
+      - body: "Yalnız insident baş verdikdən sonra"
+        is_correct: false
+      - body: "Yalnız server söndürüləndə"
+        is_correct: false
+      - body: "Heç vaxt aparılmır"
+        is_correct: false

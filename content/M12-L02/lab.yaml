@@ -1,0 +1,23 @@
+slug: m12-l02-lab
+runtime: docker
+image: cyberlab/m10-blueteam:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m12-l02
+  category: forensics
+  difficulty: 3
+  points: 175
+  flag_mode: dynamic_hmac
+hints:
+- cost: 10
+  body: '''chain of custody'' və ''volatility sırası'' alt mövzularını yenidən nəzərdən
+    keçirin.'
+- cost: 20
+  body: '`ls -la /lab/fixtures` ilə fayllara baxıb `sha256sum /lab/fixtures/evidence_a.bin
+    /lab/fixtures/evidence_b.bin` əmrini sınayın.'
+- cost: 30
+  body: Tapdığınız konkret dəyəri `/lab/workspace/answer.txt` faylına yazıb 'Yoxla
+    (Verify)' düyməsini sıxın.

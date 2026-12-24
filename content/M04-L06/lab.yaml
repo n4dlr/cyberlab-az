@@ -1,0 +1,20 @@
+slug: m04-l06-c-memory
+runtime: docker
+image: cyberlab/m04-dev:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m04-l06-gdb-variable
+  category: programming
+  difficulty: 2
+  points: 140
+  flag_mode: dynamic_hmac
+hints:
+  - cost: 10
+    body: "`kompilyasiya (gcc -g)` və `gdb` alt mövzularına baxın."
+  - cost: 20
+    body: "`gcc -g -O0 /lab/fixtures/debug_target.c -o /workspace/debug_target` ilə kompilyasiya edin."
+  - cost: 30
+    body: "`gdb` içində `check_vault` funksiyasına breakpoint qoyub `secret_val` / `secret_str` dəyərini oxuyun və `/workspace/c_mem_report.json` faylına yazın."

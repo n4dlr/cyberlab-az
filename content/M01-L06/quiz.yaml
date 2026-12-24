@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "`ssh-keygen -t ed25519` əmrində `-t` parametri nəyi təyin edir?"
+    explanation: "`-t` yaradılacaq kriptoqrafik açarın tipini (`ed25519`, `rsa`, `ecdsa`) təyin edir."
+    answers:
+      - body: "Yaradılacaq açarın kriptoqrafik alqoritm tipini"
+        is_correct: true
+      - body: "Bağlantı timeout müddətini"
+        is_correct: false
+      - body: "Uzaq serverin IP ünvanını"
+        is_correct: false
+      - body: "Tunel portunu"
+        is_correct: false
+
+  - type: single
+    body: "`sshd_config` faylında parol ilə brute-force hücumlarını bloklamaq və yalnız açar girişinə icazə vermək üçün hansı tənzimləmələr lazımdır?"
+    explanation: "`PasswordAuthentication no` parol girişini bağlayır, `PubkeyAuthentication yes` açar girişini aktiv saxlayır, `PermitRootLogin no` birbaşa root girişini qadağan edir."
+    answers:
+      - body: "`PasswordAuthentication no`, `PermitRootLogin no`, `PubkeyAuthentication yes`"
+        is_correct: true
+      - body: "`PermitEmptyPasswords yes`, `PermitRootLogin yes`"
+        is_correct: false
+      - body: "`StrictModes no`, `PasswordAuthentication yes`"
+        is_correct: false
+      - body: "`AllowTcpForwarding yes`, `MaxAuthTries 100`"
+        is_correct: false
+
+  - type: single
+    body: "`scp` ilə qeyri-standart 2222 portuna fayl göndərmək üçün hansı bayraq istifadə olunur?"
+    explanation: "`ssh`-da kiçik `-p`, `scp`-də isə böyük `-P` port bayrağıdır (`-p` `scp`-də metadata qorumaq üçündür)."
+    answers:
+      - body: "`-P 2222` (böyük P)"
+        is_correct: true
+      - body: "`-p 2222` (kiçik p)"
+        is_correct: false
+      - body: "`-l 2222`"
+        is_correct: false
+      - body: "`-D 2222`"
+        is_correct: false
+
+  - type: single
+    body: "`ssh -N -D 127.0.0.1:1080 user@bastion` əmri nə yaradır?"
+    explanation: "`-D` dinamik SOCKS5 proxy tuneli açır, `-N` isə uzaq shell işə salmır."
+    answers:
+      - body: "Yerli 1080 portunda dinamik SOCKS5 proxy tuneli"
+        is_correct: true
+      - body: "Uzaq serverdə yeni istifadəçi"
+        is_correct: false
+      - body: "İctimai HTTP veb server"
+        is_correct: false
+      - body: "Disk şifrələmə açarı"
+        is_correct: false
+
+  - type: single
+    body: "`~/.ssh/known_hosts` faylının əsas təhlükəsizlik rolu nədir?"
+    explanation: "`known_hosts` əvvəllər qoşulmuş serverlərin host açarını saxlayaraq Man-in-the-Middle (MitM) saxtakarlığını aşkarlayır."
+    answers:
+      - body: "Serverin host açarını yadda saxlayıb MitM saxtalaşdırmasını aşkarlamaq"
+        is_correct: true
+      - body: "İstifadəçinin şəxsi parollarını açıq mətnlə saxlamaq"
+        is_correct: false
+      - body: "Firewall qaydalarını avtomatik silmək"
+        is_correct: false
+      - body: "Bütün faylları sıxışdırmaq"
+        is_correct: false
+
+  - type: single
+    body: "`~/.ssh/authorized_keys` faylının icazəsi `0777` olduqda `sshd` (StrictModes yes) nə edir?"
+    explanation: "`StrictModes yes` aktiv olduqda `sshd` təhlükəsizlik səbəbindən həddindən artıq açıq (`777`/`666`) açar fayllarını rədd edir."
+    answers:
+      - body: "Təhlükəsizlik səbəbindən açar ilə girişi rədd edir"
+        is_correct: true
+      - body: "İstifadəçini birbaşa root edir"
+        is_correct: false
+      - body: "Faylı internetə paylaşır"
+        is_correct: false
+      - body: "Avtomatik `chmod 0600` edir"
+        is_correct: false
+
+  - type: single
+    body: "`fail2ban` SSH brute-force hücumlarının qarşısını necə alır?"
+    explanation: "`fail2ban` auth loglarını oxuyub `maxretry` həddini aşan IP-ləri firewall qaydaları ilə müvəqqəti bloklayır."
+    answers:
+      - body: "Loglarda ardıcıl uğursuz cəhdlər edən IP-ləri firewall ilə müvəqqəti bloklayaraq"
+        is_correct: true
+      - body: "Bütün SSH portlarını həmişəlik bağlayaraq"
+        is_correct: false
+      - body: "Hücumçunun parolunu e-poçtla göndərərək"
+        is_correct: false
+      - body: "Serveri avtomatik formatlayaraq"
+        is_correct: false
+
+  - type: single
+    body: "Uzaq serverdəki daxili `127.0.0.1:5432` portuna öz kompüterinizdən `127.0.0.1:15432` üzərindən çatmaq üçün hansı SSH tunel bayrağı istifadə olunur?"
+    explanation: "Local port forwarding `-L yerli_port:hədəf_host:hədəf_port` sintaksisi ilə qurulur."
+    answers:
+      - body: "`-L 127.0.0.1:15432:127.0.0.1:5432`"
+        is_correct: true
+      - body: "`-R 5432:15432`"
+        is_correct: false
+      - body: "`-X 5432`"
+        is_correct: false
+      - body: "`-V 5432`"
+        is_correct: false

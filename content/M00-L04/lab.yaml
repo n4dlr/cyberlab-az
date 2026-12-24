@@ -1,0 +1,20 @@
+slug: m00-l04-virtualization-lab
+runtime: docker
+image: cyberlab/m00-base:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m00-l04-network-isolation-fix
+  category: fundamentals
+  difficulty: 1
+  points: 120
+  flag_mode: dynamic_hmac
+hints:
+  - cost: 10
+    body: "Snapshot və Virtual Şəbəkə bölmələrindəki qcow2 və NAT/Bridge/Internal müqayisəsinə baxın."
+  - cost: 20
+    body: "qemu-img ilə base və overlay yaradın, şəbəkə konfiqurasiyasında isə internetə və LAN-a çıxışı bağlayın."
+  - cost: 30
+    body: "/workspace/vm_base.qcow2, /workspace/vm_overlay.qcow2 və /workspace/vm_lab.json (network_mode='isolated_internal', internet_access=false) fayllarını yaradıb verify.py icra edin."

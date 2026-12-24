@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "Windows sistemlərində `NT AUTHORITY\\SYSTEM` hesabının standart SID dəyəri hansıdır?"
+    explanation: "`S-1-5-18` yerli sistem (LocalSystem) hesabının sabit SID-sidir."
+    answers:
+      - body: "S-1-5-18"
+        is_correct: true
+      - body: "S-1-5-21-500"
+        is_correct: false
+      - body: "S-1-1-0"
+        is_correct: false
+      - body: "S-1-5-32-545"
+        is_correct: false
+
+  - type: single
+    body: "NTFS ACL qiymətləndirilməsində eyni istifadəçi üçün həm `Allow`, həm də `Deny` qaydası varsa nə baş verir?"
+    explanation: "Açıq `Deny` qaydası həmişə `Allow`-dan üstündür və girişi bloklayır."
+    answers:
+      - body: "`Deny` qaydası üstün gəlir və giriş bloklanır"
+        is_correct: true
+      - body: "`Allow` qaydası üstün gəlir"
+        is_correct: false
+      - body: "Yalnız read-only icazə verilir"
+        is_correct: false
+      - body: "Fayl avtomatik silinir"
+        is_correct: false
+
+  - type: single
+    body: "NTFS-də bir faylın əsas ölçüsünü dəyişmədən daxilində gizli məlumat saxlamağa imkan verən xüsusiyyət hansıdır?"
+    explanation: "ADS (Alternate Data Streams) `fayl.txt:gizli` şəklində əlavə məlumat axınları yaradır."
+    answers:
+      - body: "ADS (Alternate Data Streams)"
+        is_correct: true
+      - body: "UAC (User Account Control)"
+        is_correct: false
+      - body: "HAL (Hardware Abstraction Layer)"
+        is_correct: false
+      - body: "SID"
+        is_correct: false
+
+  - type: single
+    body: "Brauzerlər internetdən endirilən fayllara `ZoneId=3` (Mark of the Web) qeydini harada yazır?"
+    explanation: "Mark of the Web məlumatı faylın `Zone.Identifier` adlı ADS axınında saxlanır."
+    answers:
+      - body: "`Zone.Identifier` adlı Alternate Data Stream (ADS) axınında"
+        is_correct: true
+      - body: "`/etc/hosts` faylında"
+        is_correct: false
+      - body: "MBR sektorunda"
+        is_correct: false
+      - body: "BIOS NVRAM-da"
+        is_correct: false
+
+  - type: single
+    body: "Windows-da tətbiqlər (`notepad.exe`, `chrome.exe`) hansı prosessor imtiyaz halqasında (Mode) icra olunur?"
+    explanation: "İstifadəçi tətbiqləri Ring 3 (User Mode), kernel və sürücülər isə Ring 0 (Kernel Mode) daxilində işləyir."
+    answers:
+      - body: "User Mode (Ring 3)"
+        is_correct: true
+      - body: "Kernel Mode (Ring 0)"
+        is_correct: false
+      - body: "Hypervisor Ring -1"
+        is_correct: false
+      - body: "BIOS 16-bit Real Mode"
+        is_correct: false
+
+  - type: single
+    body: "UAC (User Account Control) mexanizminin əsas məqsədi nədir?"
+    explanation: "UAC Administrator istifadəçisinin proqramlarını default olaraq məhdud (Medium Integrity) tokenlə işlədib yalnız icazə ilə yüksəldir."
+    answers:
+      - body: "Tətbiqləri standart olaraq məhdud tokenlə işlədib yalnız təsdiqlə yüksək imtiyaz vermək"
+        is_correct: true
+      - body: "Bütün faylları zip formatında saxlamaq"
+        is_correct: false
+      - body: "Şəbəkə portlarını açmaq"
+        is_correct: false
+      - body: "IPv6 ünvanları paylamaq"
+        is_correct: false
+
+  - type: single
+    body: "`icacls fayl.txt /inheritance:r` parametri nə edir?"
+    explanation: "`/inheritance:r` valideyn qovluqdan miras alınan ACL qeydlərini ləğv edir."
+    answers:
+      - body: "Valideyn qovluqdan gələn miras icazələri silir"
+        is_correct: true
+      - body: "Faylı hamıya açıq (`Everyone:F`) edir"
+        is_correct: false
+      - body: "ADS axınlarını gizlədir"
+        is_correct: false
+      - body: "SID nömrəsini sıfırlayır"
+        is_correct: false
+
+  - type: single
+    body: "Windows-da Sysmon hansı Event ID ilə NTFS Alternate Data Stream (ADS) yaradılmasını aşkarlayır?"
+    explanation: "Sysmon Event ID 15 (`FileCreateStreamHash`) faylda ADS axını yaradıldıqda hash ilə birlikdə log yazır."
+    answers:
+      - body: "Sysmon Event ID 15 (`FileCreateStreamHash`)"
+        is_correct: true
+      - body: "Event ID 4624"
+        is_correct: false
+      - body: "Event ID 100"
+        is_correct: false
+      - body: "HTTP 404"
+        is_correct: false

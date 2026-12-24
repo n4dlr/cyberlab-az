@@ -1,0 +1,20 @@
+slug: m05-l03-auth-access
+runtime: docker
+image: cyberlab/m05-security:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m05-l03-jwt-alg-none
+  category: security
+  difficulty: 2
+  points: 140
+  flag_mode: dynamic_hmac
+hints:
+  - cost: 10
+    body: "`TOTP` və `JWT` zəiflikləri (`alg=none`) bölmələrinə baxın."
+  - cost: 20
+    body: "`/workspace/totp_demo.py` faylında `totp(secret, ts)` funksiyasını yazın və `/lab/fixtures/jwt_lab.json` faylındakı `buggy_validator.py`-ı yoxlayın."
+  - cost: 30
+    body: "Zəif validatorun niyə imzasız `alg: none` tokenini qəbul etdiyini tapın, `/workspace/jwt_report.json` faylına `vuln_reason`, `forged_token` və flagı yazın."

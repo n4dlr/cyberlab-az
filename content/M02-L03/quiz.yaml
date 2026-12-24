@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "ARP (Address Resolution Protocol) hansı iki ünvan növünü bir-birinə uyğunlaşdırır?"
+    explanation: "ARP L3 IPv4 ünvanına uyğun olan L2 MAC ünvanını tapır."
+    answers:
+      - body: "IPv4 ünvanını MAC ünvanına"
+        is_correct: true
+      - body: "Domen adını TCP portuna"
+        is_correct: false
+      - body: "MAC ünvanını UID nömrəsinə"
+        is_correct: false
+      - body: "URL-i IPv6 prefiksinə"
+        is_correct: false
+
+  - type: single
+    body: "IEEE 802.1Q Trunk portunda VLAN etiketinin (Tag) ölçüsü nə qədərdir?"
+    explanation: "Ethernet kadrına əlavə olunan 802.1Q VLAN etiketi 4 baytdır (12-bitlik VLAN ID daxil)."
+    answers:
+      - body: "4 bayt"
+        is_correct: true
+      - body: "64 bayt"
+        is_correct: false
+      - body: "512 bayt"
+        is_correct: false
+      - body: "1 bit"
+        is_correct: false
+
+  - type: single
+    body: "STP (Spanning Tree Protocol) L2 şəbəkəsində nəyin qarşısını alır?"
+    explanation: "STP artıq (redundant) bağlantılarda yaranan L2 döngülərinin və Broadcast Storm-un qarşısını alır."
+    answers:
+      - body: "L2 kommutasiya döngülərinin (Loop) və Broadcast Storm-un"
+        is_correct: true
+      - body: "SQL injection hücumlarının"
+        is_correct: false
+      - body: "DNS zone transfer-in"
+        is_correct: false
+      - body: "RAM dolmasının"
+        is_correct: false
+
+  - type: single
+    body: "Hücumçunun özünü saxta ARP Reply ilə Gateway kimi təqdim etməsinin qarşısını switch-də hansı funksiya alır?"
+    explanation: "DAI (Dynamic ARP Inspection) DHCP Snooping cədvəlinə əsasən saxta IP-MAC ARP paketlərini bloklayır."
+    answers:
+      - body: "DAI (Dynamic ARP Inspection) və DHCP Snooping"
+        is_correct: true
+      - body: "Native VLAN 1 istifadəsi"
+        is_correct: false
+      - body: "Telnet aktivləşdirilməsi"
+        is_correct: false
+      - body: "Broadcast ünvanının açılması"
+        is_correct: false
+
+  - type: single
+    body: "Switch-in MAC cədvəlini (CAM table) minlərlə saxta mənbə MAC ünvanı ilə dolduran hücum nə adlanır?"
+    explanation: "MAC Flooding switch-in CAM cədvəlini daşdıraraq trafiki bütün portlara yaymasına (fail-open hub davranışı) səbəb olur."
+    answers:
+      - body: "MAC Flooding"
+        is_correct: true
+      - body: "DNS Poisoning"
+        is_correct: false
+      - body: "Buffer Overflow"
+        is_correct: false
+      - body: "Kerberoasting"
+        is_correct: false
+
+  - type: single
+    body: "Son istifadəçi kompüterinin qoşulduğu və yalnız bir VLAN-a məxsus switch portu nə adlanır?"
+    explanation: "Access port tək VLAN-a xidmət edir və DTP `nonegotiate` ilə trunk çevrilməsinə qarşı qorunmalıdır."
+    answers:
+      - body: "Access port"
+        is_correct: true
+      - body: "Trunk port"
+        is_correct: false
+      - body: "Loopback port"
+        is_correct: false
+      - body: "WAN port"
+        is_correct: false
+
+  - type: single
+    body: "VLAN Hopping (Double Tagging) riskini azaltmaq üçün Native VLAN haqqında hansı qayda tövsiyə edilir?"
+    explanation: "Native VLAN-ı default VLAN 1-dən fərqli, istifadə olunmayan boş bir VLAN-a keçirmək və ya bütün trunk VLAN-larını taglamaq tövsiyə edilir."
+    answers:
+      - body: "Native VLAN-ı default VLAN 1-dən istifadə olunmayan xüsusi VLAN-a dəyişmək"
+        is_correct: true
+      - body: "Bütün portları Trunk etmək"
+        is_correct: false
+      - body: "802.1Q etiketini silmək"
+        is_correct: false
+      - body: "STP-ni söndürmək"
+        is_correct: false
+
+  - type: single
+    body: "Access portlara kənar cihazdan saxta STP BPDU gəldikdə portu dərhal bağlayan qoruma hansıdır?"
+    explanation: "BPDU Guard access portda BPDU paketi aşkarladıqda portu err-disable vəziyyətinə salaraq Root Bridge ələ keçirilməsinin qarşısını alır."
+    answers:
+      - body: "BPDU Guard"
+        is_correct: true
+      - body: "Port Mirroring"
+        is_correct: false
+      - body: "NAT Overload"
+        is_correct: false
+      - body: "ICMP Redirect"
+        is_correct: false

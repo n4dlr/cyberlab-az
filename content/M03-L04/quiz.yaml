@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "PowerShell pipeline (`|`) Bash-dan nə ilə fərqlənir?"
+    explanation: "PowerShell xam mətn əvəzinə xassə və metodlara malik tam `.NET` obyektlərini ötürür."
+    answers:
+      - body: "Mətn sətirləri əvəzinə tam `.NET` obyektlərini ötürür"
+        is_correct: true
+      - body: "Yalnız JSON mətni ötürür"
+        is_correct: false
+      - body: "Pipeline dəstəkləmir"
+        is_correct: false
+      - body: "Yalnız Linux kernelində işləyir"
+        is_correct: false
+
+  - type: single
+    body: "PowerShell `-EncodedCommand` parametri verilən Base64 mətninin hansı simvol kodlaşdırmasında olmasını tələb edir?"
+    explanation: "`-EncodedCommand` UTF-16LE (Little Endian) bayt ardıcıllığının Base64 kodunu gözləyir."
+    answers:
+      - body: "UTF-16LE"
+        is_correct: true
+      - body: "ASCII-7"
+        is_correct: false
+      - body: "EBCDIC"
+        is_correct: false
+      - body: "Octal"
+        is_correct: false
+
+  - type: single
+    body: "PowerShell `ExecutionPolicy` haqqında hansı fikir doğrudur?"
+    explanation: "ExecutionPolicy təhlükəsizlik sərhədi deyil — `-ExecutionPolicy Bypass` və ya `-EncodedCommand` ilə keçilir."
+    answers:
+      - body: "Təhlükəsizlik sərhədi deyil; `-ExecutionPolicy Bypass` ilə asanlıqla keçilə bilər"
+        is_correct: true
+      - body: "Bütün malware-ləri tam bloklayan firewall-dır"
+        is_correct: false
+      - body: "Yalnız BIOS parolu ilə dəyişir"
+        is_correct: false
+      - body: "AMSI-ni əvəz edir"
+        is_correct: false
+
+  - type: single
+    body: "İcra olunan PowerShell skript bloklarını (hətta obfuskasiya edilmiş payload-ların açılmış mətnini) hansı Event ID loglayır?"
+    explanation: "PowerShell ScriptBlock Logging Event ID `4104` skript bloklarını qeydə alır."
+    answers:
+      - body: "Event ID 4104 (ScriptBlock Logging)"
+        is_correct: true
+      - body: "Event ID 4625"
+        is_correct: false
+      - body: "Event ID 7045"
+        is_correct: false
+      - body: "Event ID 80"
+        is_correct: false
+
+  - type: single
+    body: "PowerShell Remoting (WinRM) standart olaraq hansı TCP portlarını istifadə edir?"
+    explanation: "WinRM HTTP üçün `5985`, HTTPS üçün `5986` portlarını işlədir."
+    answers:
+      - body: "5985 (HTTP) və 5986 (HTTPS)"
+        is_correct: true
+      - body: "22 və 23"
+        is_correct: false
+      - body: "3389 və 3390"
+        is_correct: false
+      - body: "53 və 67"
+        is_correct: false
+
+  - type: single
+    body: "PowerShell cmdlet adlandırma standartı necədir?"
+    explanation: "Cmdlet-lər `Verb-Noun` (Feil-İsim) formatındadır, məsələn `Get-Process`."
+    answers:
+      - body: "`Verb-Noun` (məs. `Get-Process`)"
+        is_correct: true
+      - body: "`Noun_Verb` (məs. `process_get`)"
+        is_correct: false
+      - body: "Yalnız tək hərf"
+        is_correct: false
+      - body: "Hex kodları"
+        is_correct: false
+
+  - type: single
+    body: "PowerShell daxilində zərərli funksiyaları və reflection sui-istifadəsini məhdudlaşdırmaq üçün WDAC/AppLocker ilə birlikdə hansı rejim tətbiq olunur?"
+    explanation: "Constrained Language Mode (`CLM`) təhlükəli .NET tiplərini və Win32 API çağırışlarını məhdudlaşdırır."
+    answers:
+      - body: "Constrained Language Mode"
+        is_correct: true
+      - body: "Unrestricted Mode"
+        is_correct: false
+      - body: "Bridge Mode"
+        is_correct: false
+      - body: "Safe Mode"
+        is_correct: false
+
+  - type: single
+    body: "PowerShell-də pipeline-dan (`|`) gələn cari obyekti ifadə edən avtomatik dəyişən hansıdır?"
+    explanation: "`$_` (və ya `$PSItem`) pipeline içindəki cari obyekti göstərir."
+    answers:
+      - body: "`$_` (və ya `$PSItem`)"
+        is_correct: true
+      - body: "`$0`"
+        is_correct: false
+      - body: "`%PATH%`"
+        is_correct: false
+      - body: "`/dev/stdin`"
+        is_correct: false

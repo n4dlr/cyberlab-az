@@ -1,0 +1,111 @@
+pass_score: 70
+attempt_limit: 5
+questions:
+- type: single
+  body: '''Yekun capstone'' kontekstində ''kəşf'' anlayışının əsas məqsədi nədir?'
+  explanation: '''kəşf'' Purple Team və strateji təhlükəsizlik prosesinin vacib hissəsidir.'
+  answers:
+  - body: Yekun capstone prosesində ölçüləbilən təhlükəsizlik və ya karyera nəticəsi
+      yaratmaq
+    is_correct: true
+  - body: Bütün monitorinq və logları deaktiv etmək
+    is_correct: false
+  - body: İcazəsiz xarici hədəflərə hücum etmək
+    is_correct: false
+  - body: Audit hesabatlarını saxtalaşdırmaq
+    is_correct: false
+- type: single
+  body: '''Yekun capstone'' kontekstində ''istismar'' anlayışının əsas məqsədi nədir?'
+  explanation: '''istismar'' Purple Team və strateji təhlükəsizlik prosesinin vacib
+    hissəsidir.'
+  answers:
+  - body: Yekun capstone prosesində ölçüləbilən təhlükəsizlik və ya karyera nəticəsi
+      yaratmaq
+    is_correct: true
+  - body: Bütün monitorinq və logları deaktiv etmək
+    is_correct: false
+  - body: İcazəsiz xarici hədəflərə hücum etmək
+    is_correct: false
+  - body: Audit hesabatlarını saxtalaşdırmaq
+    is_correct: false
+- type: single
+  body: '''Yekun capstone'' kontekstində ''aşkarlama'' anlayışının əsas məqsədi nədir?'
+  explanation: '''aşkarlama'' Purple Team və strateji təhlükəsizlik prosesinin vacib
+    hissəsidir.'
+  answers:
+  - body: Yekun capstone prosesində ölçüləbilən təhlükəsizlik və ya karyera nəticəsi
+      yaratmaq
+    is_correct: true
+  - body: Bütün monitorinq və logları deaktiv etmək
+    is_correct: false
+  - body: İcazəsiz xarici hədəflərə hücum etmək
+    is_correct: false
+  - body: Audit hesabatlarını saxtalaşdırmaq
+    is_correct: false
+- type: single
+  body: '''Yekun capstone'' kontekstində ''IR'' anlayışının əsas məqsədi nədir?'
+  explanation: '''IR'' Purple Team və strateji təhlükəsizlik prosesinin vacib hissəsidir.'
+  answers:
+  - body: Yekun capstone prosesində ölçüləbilən təhlükəsizlik və ya karyera nəticəsi
+      yaratmaq
+    is_correct: true
+  - body: Bütün monitorinq və logları deaktiv etmək
+    is_correct: false
+  - body: İcazəsiz xarici hədəflərə hücum etmək
+    is_correct: false
+  - body: Audit hesabatlarını saxtalaşdırmaq
+    is_correct: false
+- type: single
+  body: '''Yekun capstone'' kontekstində ''hardening'' anlayışının əsas məqsədi nədir?'
+  explanation: '''hardening'' Purple Team və strateji təhlükəsizlik prosesinin vacib
+    hissəsidir.'
+  answers:
+  - body: Yekun capstone prosesində ölçüləbilən təhlükəsizlik və ya karyera nəticəsi
+      yaratmaq
+    is_correct: true
+  - body: Bütün monitorinq və logları deaktiv etmək
+    is_correct: false
+  - body: İcazəsiz xarici hədəflərə hücum etmək
+    is_correct: false
+  - body: Audit hesabatlarını saxtalaşdırmaq
+    is_correct: false
+- type: single
+  body: '''Yekun capstone'' kontekstində ''hesabat'' anlayışının əsas məqsədi nədir?'
+  explanation: '''hesabat'' Purple Team və strateji təhlükəsizlik prosesinin vacib
+    hissəsidir.'
+  answers:
+  - body: Yekun capstone prosesində ölçüləbilən təhlükəsizlik və ya karyera nəticəsi
+      yaratmaq
+    is_correct: true
+  - body: Bütün monitorinq və logları deaktiv etmək
+    is_correct: false
+  - body: İcazəsiz xarici hədəflərə hücum etmək
+    is_correct: false
+  - body: Audit hesabatlarını saxtalaşdırmaq
+    is_correct: false
+- type: single
+  body: 'Sual 7: ''Yekun capstone'' mərhələsində hansı yanaşma tövsiyə olunur?'
+  explanation: Purple Team və Capstone işlərində ölçüləbilən sübut, etik icazə və
+    retest məcburidir.
+  answers:
+  - body: Sübut əsaslı yoxlama, boşluqların bağlanması və retest
+    is_correct: true
+  - body: Yoxlamadan sistemləri istehsala buraxmaq
+    is_correct: false
+  - body: Sirləri açıq kod repozitoriyasında saxlamaq
+    is_correct: false
+  - body: MFA-nı admin hesablarında söndürmək
+    is_correct: false
+- type: single
+  body: 'Sual 8: ''Yekun capstone'' mərhələsində hansı yanaşma tövsiyə olunur?'
+  explanation: Purple Team və Capstone işlərində ölçüləbilən sübut, etik icazə və
+    retest məcburidir.
+  answers:
+  - body: Sübut əsaslı yoxlama, boşluqların bağlanması və retest
+    is_correct: true
+  - body: Yoxlamadan sistemləri istehsala buraxmaq
+    is_correct: false
+  - body: Sirləri açıq kod repozitoriyasında saxlamaq
+    is_correct: false
+  - body: MFA-nı admin hesablarında söndürmək
+    is_correct: false

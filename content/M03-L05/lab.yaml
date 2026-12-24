@@ -1,0 +1,20 @@
+slug: m03-l05-active-directory
+runtime: docker
+image: cyberlab/m03-windows-sim:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m03-l05-ldap-attribute-flag
+  category: windows
+  difficulty: 2
+  points: 140
+  flag_mode: dynamic_hmac
+hints:
+  - cost: 10
+    body: "`LDAP` və `SPN` alt mövzularına baxın."
+  - cost: 20
+    body: "`python3 /lab/fixtures/ldap_sim.py --filter \"(objectClass=user)\"` və ya `--all` ilə LDIF obyektlərini sorğulayın."
+  - cost: 30
+    body: "`svc_vault` hesabının `description` atributundakı flagı tapıb `/workspace/ad_report.json` (`domain`, `spn_account`, `flag`) yazın."

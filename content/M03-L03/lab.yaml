@@ -1,0 +1,20 @@
+slug: m03-l03-event-log
+runtime: docker
+image: cyberlab/m03-windows-sim:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m03-l03-bruteforce-success
+  category: windows
+  difficulty: 2
+  points: 130
+  flag_mode: dynamic_hmac
+hints:
+  - cost: 10
+    body: "`4625`, `4624` və `4688` Event ID-lərinə baxın."
+  - cost: 20
+    body: "`/lab/fixtures/evtx_events.json` faylını analiz edin: ardıcıl `4625`-lərdən sonra hansı IP və istifadəçi `4624` ilə daxil olub?"
+  - cost: 30
+    body: "Həmin girişdən sonra yaranan `4688` hadisəsindəki `CommandLine` flagını `/workspace/evtx_audit.json` (`attacker_ip`, `compromised_user`, `flag`) yazın."

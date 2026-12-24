@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "TOTP (Time-based One-Time Password — RFC 6238) kodları standart olaraq neçə saniyədən bir yenilənir?"
+    explanation: "TOTP standart 30 saniyəlik zaman pəncərəsi (`time // 30`) istifadə edir."
+    answers:
+      - body: "30 saniyə"
+        is_correct: true
+      - body: "24 saat"
+        is_correct: false
+      - body: "1 saniyə"
+        is_correct: false
+      - body: "1 il"
+        is_correct: false
+
+  - type: single
+    body: "Phishing hücumlarına qarşı ən davamlı (domain-bound) MFA texnologiyası hansıdır?"
+    explanation: "FIDO2/WebAuthn kriptoqrafik imzanı brauzerdəki həqiqi domen origin-inə bağladığı üçün saxta phishing domenində işləmir."
+    answers:
+      - body: "FIDO2 / WebAuthn (Passkey / Security Key)"
+        is_correct: true
+      - body: "SMS OTP"
+        is_correct: false
+      - body: "E-poçt linki"
+        is_correct: false
+      - body: "Təhlükəsizlik sualı (Ananızın qızlıq soyadı)"
+        is_correct: false
+
+  - type: single
+    body: "OAuth 2.0 və OpenID Connect (OIDC) arasındakı əsas fərq nədir?"
+    explanation: "OAuth 2.0 avtorizasiya (Access Token), OIDC isə onun üzərində autentifikasiya (ID Token) təqdim edir."
+    answers:
+      - body: "OAuth 2.0 avtorizasiya (icazə delegasiyası), OIDC isə istifadəçi autentifikasiyası üçündür"
+        is_correct: true
+      - body: "OAuth 2.0 şifrələmə alqoritmidir"
+        is_correct: false
+      - body: "OIDC yalnız lokal Linux faylları üçündür"
+        is_correct: false
+      - body: "Fərq yoxdur"
+        is_correct: false
+
+  - type: single
+    body: "JWT (`Header.Payload.Signature`) doğrulaması zamanı `alg: \"none\"` zəifliyi necə baş verir?"
+    explanation: "Server JWT başlığındakı `alg` dəyərinə güvənib `none` gördükdə imza yoxlamasını keçirsə, hücumçu istənilən payload (`role: admin`) imzasız göndərə bilər."
+    answers:
+      - body: "Server tokenin başlığındakı `alg: \"none\"` dəyərinə görə imza yoxlamasını atlayır"
+        is_correct: true
+      - body: "Server parolu Argon2id ilə hash edir"
+        is_correct: false
+      - body: "Token Base64 əvəzinə hex-də olur"
+        is_correct: false
+      - body: "TLS 1.3 söndürülür"
+        is_correct: false
+
+  - type: single
+    body: "Standart imzalı JWT-nin (JWS) Payload hissəsi haqqında hansı fikir doğrudur?"
+    explanation: "JWS JWT yalnız Base64Url ilə kodlanıb (şifrələnməyib!), ona görə payload içində parol/gizli data saxlanmamalıdır."
+    answers:
+      - body: "Base64Url ilə kodlanıb (şifrələnməyib), ona görə hamı tərəfindən oxuna bilər"
+        is_correct: true
+      - body: "AES-256 ilə şifrələnib və klient oxuya bilmir"
+        is_correct: false
+      - body: "Yalnız serverin RAM-ında qalır"
+        is_correct: false
+      - body: "Heç vaxt dəyişdirilə bilməz"
+        is_correct: false
+
+  - type: single
+    body: "RBAC və ABAC giriş idarəetmə modelləri arasındakı fərq nədir?"
+    explanation: "RBAC istifadəçinin roluna (`admin`/`student`), ABAC isə kontekst və atributlara (departament, vaxt, IP, məxfilik dərəcəsi) əsaslanır."
+    answers:
+      - body: "RBAC rollara, ABAC isə istifadəçi/resurs/mühit atributlarına görə qərar verir"
+        is_correct: true
+      - body: "RBAC yalnız firewall üçündür"
+        is_correct: false
+      - body: "ABAC parolsuz girişdir"
+        is_correct: false
+      - body: "İkisi tam eynidir"
+        is_correct: false
+
+  - type: single
+    body: "OAuth 2.0 Authorization Code axınında kodun ələ keçirilməsinin qarşısını alan mexanizm hansıdır?"
+    explanation: "PKCE (Proof Key for Code Exchange) `code_verifier`/`code_challenge` ilə icazə kodunun başqası tərəfindən istifadəsini bloklayır."
+    answers:
+      - body: "PKCE (Proof Key for Code Exchange)"
+        is_correct: true
+      - body: "Implicit Grant"
+        is_correct: false
+      - body: "Base64 Padding"
+        is_correct: false
+      - body: "ARP"
+        is_correct: false
+
+  - type: single
+    body: "JWT `alg: none` hücumunun qarşısını almaq üçün server tərəfdə əsas qayda nədir?"
+    explanation: "Server doğrulama kitabxanasında icazə verilən alqoritmləri (`algorithms=[\"HS256\"]` və ya `[\"RS256\"]`) açıq allowlist etməlidir."
+    answers:
+      - body: "Doğrulama zamanı icazə verilən imza alqoritmini serverdə sərt sabitləmək (allowlist)"
+        is_correct: true
+      - body: "JWT-ni `localStorage`-də saxlamaq"
+        is_correct: false
+      - body: "Secret açarı payload-a yazmaq"
+        is_correct: false
+      - body: "HTTPS-i söndürmək"
+        is_correct: false

@@ -1,0 +1,22 @@
+slug: m14-l01-lab
+runtime: docker
+image: cyberlab/m10-blueteam:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m14-l01
+  category: hardening
+  difficulty: 3
+  points: 175
+  flag_mode: dynamic_hmac
+hints:
+- cost: 10
+  body: '''CIS'' və ''sysctl'' alt mövzularını yenidən nəzərdən keçirin.'
+- cost: 20
+  body: '`ls -la /lab/fixtures` ilə fayllara baxıb `grep -E ''PermitRootLogin` əmrini
+    sınayın.'
+- cost: 30
+  body: Tapdığınız konkret dəyəri `/lab/workspace/answer.txt` faylına yazıb 'Yoxla
+    (Verify)' düyməsini sıxın.

@@ -1,0 +1,20 @@
+slug: m05-l01-risk-governance
+runtime: docker
+image: cyberlab/m05-security:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m05-l01-critical-risk
+  category: security
+  difficulty: 2
+  points: 120
+  flag_mode: dynamic_hmac
+hints:
+  - cost: 10
+    body: "Risk matrisi (`likelihood * impact`) hesablamasına baxın."
+  - cost: 20
+    body: "`/lab/fixtures/risk_scenarios.json` içində hər ssenari üçün `score = likelihood * impact` hesablayın."
+  - cost: 30
+    body: "Bütün hesablanmış siyahını (`items`) və ən yüksək xallı riskin `id` və `flag` dəyərini `/workspace/risk_register.json` faylına yazın."

@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "Domen adını IPv6 ünvanına bağlayan DNS qeyd növü hansıdır?"
+    explanation: "`A` IPv4, `AAAA` isə 128-bitlik IPv6 ünvanı üçündür."
+    answers:
+      - body: "AAAA"
+        is_correct: true
+      - body: "A"
+        is_correct: false
+      - body: "MX"
+        is_correct: false
+      - body: "TXT"
+        is_correct: false
+
+  - type: single
+    body: "DNS Zone Transfer (`AXFR`) hər kəsə açıq qaldıqda hansı təhlükə yaranır?"
+    explanation: "İstənilən şəxs domendəki bütün daxili host, server və TXT qeydlərinin tam siyahısını endirə bilər."
+    answers:
+      - body: "Bütün daxili domen və alt-domen qeydlərinin sızması (Information Disclosure)"
+        is_correct: true
+      - body: "CPU-nun əriməsi"
+        is_correct: false
+      - body: "SSH açarlarının avtomatik silinməsi"
+        is_correct: false
+      - body: "ARP cədvəlinin şifrələnməsi"
+        is_correct: false
+
+  - type: single
+    body: "DHCP IP təyin etmə prosesinin (DORA) düzgün ardıcıllığı hansıdır?"
+    explanation: "Discover -> Offer -> Request -> Acknowledge."
+    answers:
+      - body: "Discover -> Offer -> Request -> Acknowledge"
+        is_correct: true
+      - body: "Offer -> Discover -> Ack -> Request"
+        is_correct: false
+      - body: "Request -> Ack -> Offer -> Discover"
+        is_correct: false
+      - body: "SYN -> Offer -> ACK -> FIN"
+        is_correct: false
+
+  - type: single
+    body: "SPF, DKIM, DMARC siyasətləri və domen doğrulama sətirləri hansı DNS qeydində saxlanır?"
+    explanation: "`TXT` qeydi ixtiyari mətn sətirləri (o cümlədən SPF/DMARC) üçün istifadə olunur."
+    answers:
+      - body: "TXT"
+        is_correct: true
+      - body: "MX"
+        is_correct: false
+      - body: "PTR"
+        is_correct: false
+      - body: "CNAME"
+        is_correct: false
+
+  - type: single
+    body: "Şəbəkədə saxta DHCP serverlərin (Rogue DHCP) qarşısını switch səviyyəsində nə alır?"
+    explanation: "DHCP Snooping yalnız etibarlı (trusted) portlardan gələn DHCP Offer/Ack cavablarına icazə verir."
+    answers:
+      - body: "DHCP Snooping"
+        is_correct: true
+      - body: "Open Recursion"
+        is_correct: false
+      - body: "AXFR Allow Any"
+        is_correct: false
+      - body: "Telnet"
+        is_correct: false
+
+  - type: single
+    body: "`MX` DNS qeydi nəyi göstərir?"
+    explanation: "Mail Exchanger (`MX`) domen üçün e-poçt qəbul edən SMTP serverlərini və prioritetlərini göstərir."
+    answers:
+      - body: "Domen üçün e-poçt qəbul edən poçt serverlərini"
+        is_correct: true
+      - body: "Yalnız veb brauzer keşini"
+        is_correct: false
+      - body: "Wi-Fi şifrəsini"
+        is_correct: false
+      - body: "Kernel versiyasını"
+        is_correct: false
+
+  - type: single
+    body: "Açıq rekursiv DNS resolverlər (Open Resolvers) əsasən hansı hücumda sui-istifadə olunur?"
+    explanation: "Kiçik saxta mənbə IP-li sorğularla nəhəng cavablar göndərib hədəfi boğan DNS Amplification DDoS hücumunda."
+    answers:
+      - body: "DNS Amplification DDoS hücumlarında"
+        is_correct: true
+      - body: "SQL injection hücumlarında"
+        is_correct: false
+      - body: "Local privilege escalation-da"
+        is_correct: false
+      - body: "USB BadUSB hücumlarında"
+        is_correct: false
+
+  - type: single
+    body: "`dig @10.0.0.5 example.az TXT +short` əmrində `@10.0.0.5` nəyi bildirir?"
+    explanation: "`@IP` sorğunun sistem default DNS-inə deyil, birbaşa `10.0.0.5` DNS serverinə göndərilməsini təyin edir."
+    answers:
+      - body: "Sorğunun birbaşa `10.0.0.5` DNS serverinə göndərilməsini"
+        is_correct: true
+      - body: "10.0.0.5 e-poçt ünvanını"
+        is_correct: false
+      - body: "5 saniyə gözləmə müddətini"
+        is_correct: false
+      - body: "Yalnız 5-ci sətri göstərməyi"
+        is_correct: false

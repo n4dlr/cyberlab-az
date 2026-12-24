@@ -1,0 +1,20 @@
+slug: m04-l02-python-security
+runtime: docker
+image: cyberlab/m04-dev:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m04-l02-api-flag-collector
+  category: programming
+  difficulty: 2
+  points: 130
+  flag_mode: dynamic_hmac
+hints:
+  - cost: 10
+    body: "`socket`, `requests` və `fayl` bölmələrinə baxın."
+  - cost: 20
+    body: "`python3 /lab/fixtures/mini_api.py &` işə salın, port `18081`-i `socket` ilə yoxlayın və `requests.get` ilə `/part/1`, `/part/2`, `/part/3` endpointlərini toplayın."
+  - cost: 30
+    body: "`/lab/fixtures/app.log` içindəki ERROR sətirlərinin sayını (`error_count`) və birləşdirilmiş `flag` dəyərini `/workspace/py_report.json` faylına yazın."

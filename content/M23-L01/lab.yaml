@@ -1,0 +1,22 @@
+slug: m23-l01-lab
+runtime: docker
+image: cyberlab/m20-redteam:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m23-l01
+  category: ad
+  difficulty: 4
+  points: 200
+  flag_mode: dynamic_hmac
+hints:
+- cost: 15
+  body: '''LDAP'' və ''BloodHound'' alt mövzularını yenidən oxuyun.'
+- cost: 25
+  body: '`ls -la /lab/fixtures` ilə faylları yoxlayın və `jq -r ''.edges[]` əmrini
+    sınayın.'
+- cost: 35
+  body: Nəticəni `/lab/workspace/answer.txt` faylına yazıb 'Yoxla (Verify)' düyməsini
+    sıxın.

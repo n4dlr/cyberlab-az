@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "`uniq -c` əmrinin düzgün sayması üçün ondan əvvəl hansı əmr işlədilməlidir?"
+    explanation: "`uniq` yalnız yan-yana duran təkrarları birləşdirir, ona görə əvvəlcə `sort` ilə sıralamaq lazımdır."
+    answers:
+      - body: "sort"
+        is_correct: true
+      - body: "cat"
+        is_correct: false
+      - body: "head"
+        is_correct: false
+      - body: "chmod"
+        is_correct: false
+
+  - type: single
+    body: "`grep -Eo` əmrində `-o` bayrağı nə edir?"
+    explanation: "`-o` (--only-matching) bütün sətri deyil, yalnız şablona uyğun hissəni çap edir."
+    answers:
+      - body: "Yalnız şablona (regex) uyğun gələn hissəni çap edir"
+        is_correct: true
+      - body: "Nəticəni əlifba sırası ilə düzür"
+        is_correct: false
+      - body: "Faylı birbaşa redaktə edir"
+        is_correct: false
+      - body: "Boş sətirləri nömrələyir"
+        is_correct: false
+
+  - type: single
+    body: "`awk -F: '{print $1}' /etc/passwd` əmrində `-F:` nəyi təyin edir?"
+    explanation: "`-F` sütun (sahə) ayırıcısını (Field Separator) `:` simvolu kimi təyin edir."
+    answers:
+      - body: "Sütun ayırıcı simvolun ':' olduğunu"
+        is_correct: true
+      - body: "Çıxış faylının adını"
+        is_correct: false
+      - body: "Sətirlərin maksimum uzunluğunu"
+        is_correct: false
+      - body: "Yalnız 1-ci sətrin çap edilməsini"
+        is_correct: false
+
+  - type: single
+    body: "`sed 's/foo/bar/g'` ifadəsində sondakı `g` hərfi nə deməkdir?"
+    explanation: "`g` (global) sətirdəki bütün uyğunluqların əvəzlənməsini təmin edir."
+    answers:
+      - body: "Sətirdəki bütün uyğunluqları əvəzləmək (global)"
+        is_correct: true
+      - body: "Yalnız ilk uyğunluğu əvəzləmək"
+        is_correct: false
+      - body: "Faylı sıxışdırmaq (gzip)"
+        is_correct: false
+      - body: "Böyük-kiçik hərf fərqini yoxlamaq"
+        is_correct: false
+
+  - type: single
+    body: "`sort -nr` əmrində `-n` və `-r` parametrləri birlikdə nə edir?"
+    explanation: "`-n` rəqəmsal sıralama, `-r` isə böyükdən kiçiyə tərs sıralama edir."
+    answers:
+      - body: "Ədədləri böyükdən kiçiyə doğru rəqəmsal sıralayır"
+        is_correct: true
+      - body: "Mətni əlifba sırası ilə A-dan Z-yə düzür"
+        is_correct: false
+      - body: "Yalnız yeni sətirləri saxlayır"
+        is_correct: false
+      - body: "Sətirləri təsadüfi qarışdırır"
+        is_correct: false
+
+  - type: single
+    body: "`cut -d',' -f2 data.csv` əmri nə qaytarır?"
+    explanation: "`-d','` vergülü ayırıcı kimi götürür, `-f2` isə 2-ci sütunu çıxarır."
+    answers:
+      - body: "Vergüllə ayrılmış hər sətrin 2-ci sütununu"
+        is_correct: true
+      - body: "Faylın ilk 2 sətrini"
+        is_correct: false
+      - body: "2-ci baytdan sonrakı bütün mətni"
+        is_correct: false
+      - body: "Fayldakı vergüllərin sayını"
+        is_correct: false
+
+  - type: single
+    body: "Linux shell-də `|` (pipe) operatorunun funksiyası nədir?"
+    explanation: "Pipe birinci komandanın standart çıxışını (stdout) ikinci komandanın standart girişinə (stdin) bağlayır."
+    answers:
+      - body: "Bir komandanın stdout çıxışını digərinin stdin girişinə ötürür"
+        is_correct: true
+      - body: "İki komandanı paralel olaraq fərqli serverlərdə işlədir"
+        is_correct: false
+      - body: "Fayl icazələrini root-a verir"
+        is_correct: false
+      - body: "Şəbəkə portunu dinləyir"
+        is_correct: false
+
+  - type: single
+    body: "Hücumçuların lokal log fayllarını `sed` ilə silməsinin qarşısını almaq üçün əsas müdafiə nədir?"
+    explanation: "Logların dərhal uzaq (append-only) SIEM/syslog serverinə göndərilməsi lokal silinmə riskini aradan qaldırır."
+    answers:
+      - body: "Logları real vaxtda mərkəzi/uzaq SIEM və ya syslog serverinə göndərmək"
+        is_correct: true
+      - body: "`grep` paketini sistemdən silmək"
+        is_correct: false
+      - body: "Log fayllarına 777 icazəsi vermək"
+        is_correct: false
+      - body: "Yalnız ilk 10 sətri saxlamaq"
+        is_correct: false

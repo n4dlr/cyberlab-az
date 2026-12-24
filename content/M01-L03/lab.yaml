@@ -1,0 +1,20 @@
+slug: m01-l03-users-permissions
+runtime: docker
+image: cyberlab/m01-linux:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m01-l03-group-acl-flag
+  category: linux
+  difficulty: 2
+  points: 120
+  flag_mode: dynamic_hmac
+hints:
+  - cost: 10
+    body: "`chmod`, `sticky bit` və `ACL` alt mövzularına baxın."
+  - cost: 20
+    body: "`/lab/fixtures/broken_perms/` içindəkiləri `/workspace/fixed_perms/` qovluğuna köçürüb `chmod 0600`, `0750` və `1770` tətbiq edin."
+  - cost: 30
+    body: "`getfacl /lab/fixtures/group_vault/secret.txt` yoxlayın, faylı oxuyun və `/workspace/perms_report.json` faylına `flag` açarını yazın."

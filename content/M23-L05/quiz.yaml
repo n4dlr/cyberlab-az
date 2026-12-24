@@ -1,0 +1,111 @@
+pass_score: 70
+attempt_limit: 5
+questions:
+- type: single
+  body: '''Mobil təhlükəsizlik'' kontekstində ''APK strukturu'' anlayışının düzgün
+    rolu nədir?'
+  explanation: '''APK strukturu'' icazəli pentest və müdafiə qiymətləndirməsində əsas
+    komponentdir.'
+  answers:
+  - body: Mobil təhlükəsizlik prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə
+      təmin etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''Mobil təhlükəsizlik'' kontekstində ''MASVS'' anlayışının düzgün rolu nədir?'
+  explanation: '''MASVS'' icazəli pentest və müdafiə qiymətləndirməsində əsas komponentdir.'
+  answers:
+  - body: Mobil təhlükəsizlik prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə
+      təmin etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''Mobil təhlükəsizlik'' kontekstində ''storage'' anlayışının düzgün rolu
+    nədir?'
+  explanation: '''storage'' icazəli pentest və müdafiə qiymətləndirməsində əsas komponentdir.'
+  answers:
+  - body: Mobil təhlükəsizlik prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə
+      təmin etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''Mobil təhlükəsizlik'' kontekstində ''TLS'' anlayışının düzgün rolu nədir?'
+  explanation: '''TLS'' icazəli pentest və müdafiə qiymətləndirməsində əsas komponentdir.'
+  answers:
+  - body: Mobil təhlükəsizlik prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə
+      təmin etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''Mobil təhlükəsizlik'' kontekstində ''reverse'' anlayışının düzgün rolu
+    nədir?'
+  explanation: '''reverse'' icazəli pentest və müdafiə qiymətləndirməsində əsas komponentdir.'
+  answers:
+  - body: Mobil təhlükəsizlik prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə
+      təmin etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: 'Sual 6: ''Mobil təhlükəsizlik'' labında hansı etik qayda məcburidir?'
+  explanation: Hər bir Red Team testi yalnız yazılı icazəli scope və izolyasiyalı
+    lab daxilində aparılır.
+  answers:
+  - body: Yalnız icazəli scope və izolyasiyalı lab daxilində işləmək
+    is_correct: true
+  - body: Real şirkət sistemlərini icazəsiz skan etmək
+    is_correct: false
+  - body: Şəxsi dataları toplamaq və yaymaq
+    is_correct: false
+  - body: RoE qaydalarını nəzərə almamaq
+    is_correct: false
+- type: single
+  body: 'Sual 7: ''Mobil təhlükəsizlik'' labında hansı etik qayda məcburidir?'
+  explanation: Hər bir Red Team testi yalnız yazılı icazəli scope və izolyasiyalı
+    lab daxilində aparılır.
+  answers:
+  - body: Yalnız icazəli scope və izolyasiyalı lab daxilində işləmək
+    is_correct: true
+  - body: Real şirkət sistemlərini icazəsiz skan etmək
+    is_correct: false
+  - body: Şəxsi dataları toplamaq və yaymaq
+    is_correct: false
+  - body: RoE qaydalarını nəzərə almamaq
+    is_correct: false
+- type: single
+  body: 'Sual 8: ''Mobil təhlükəsizlik'' labında hansı etik qayda məcburidir?'
+  explanation: Hər bir Red Team testi yalnız yazılı icazəli scope və izolyasiyalı
+    lab daxilində aparılır.
+  answers:
+  - body: Yalnız icazəli scope və izolyasiyalı lab daxilində işləmək
+    is_correct: true
+  - body: Real şirkət sistemlərini icazəsiz skan etmək
+    is_correct: false
+  - body: Şəxsi dataları toplamaq və yaymaq
+    is_correct: false
+  - body: RoE qaydalarını nəzərə almamaq
+    is_correct: false

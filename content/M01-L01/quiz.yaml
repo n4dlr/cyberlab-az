@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "Linux FHS standartına görə sistem konfiqurasiya faylları əsasən hansı qovluqda yerləşir?"
+    explanation: "`/etc` sistem səviyyəli konfiqurasiya fayllarının saxlandığı standart qovluqdur."
+    answers:
+      - body: "/etc"
+        is_correct: true
+      - body: "/proc"
+        is_correct: false
+      - body: "/dev"
+        is_correct: false
+      - body: "/bin"
+        is_correct: false
+
+  - type: single
+    body: "`ls -la` əmrində `-a` parametri nə edir?"
+    explanation: "`-a` (--all) nöqtə (.) ilə başlayan gizli fayl və qovluqları da siyahıya daxil edir."
+    answers:
+      - body: "Nöqtə (.) ilə başlayan gizli faylları da göstərir"
+        is_correct: true
+      - body: "Faylları əlifba sırasına görə tərsinə düzür"
+        is_correct: false
+      - body: "Yalnız qovluqları çap edir"
+        is_correct: false
+      - body: "Faylların SHA256 hash-ini hesablayır"
+        is_correct: false
+
+  - type: single
+    body: "Hard link və Symbolic link (Symlink) arasındakı əsas fərq hansıdır?"
+    explanation: "Hard link orijinal faylla eyni inode nömrəsini paylaşır; symlink isə yalnız yol göstəricisidir və fərqli inode-a malikdir."
+    answers:
+      - body: "Hard link eyni inode-a bağlanır, symlink isə yol ünvanına işarə edir"
+        is_correct: true
+      - body: "Hard link internetdəki URL-lərə işarə edir"
+        is_correct: false
+      - body: "Symlink yalnız qovluqlar üçün işləyir"
+        is_correct: false
+      - body: "Hard link fərqli disklər arasında işləyir"
+        is_correct: false
+
+  - type: single
+    body: "Faylın sahibini, icazələrini və data blok ünvanlarını saxlayan struktur nə adlanır?"
+    explanation: "`inode` faylın adı xaricində bütün metadatasını və blok göstəricilərini saxlayır."
+    answers:
+      - body: "inode"
+        is_correct: true
+      - body: "hostname"
+        is_correct: false
+      - body: "PATH"
+        is_correct: false
+      - body: "MBR"
+        is_correct: false
+
+  - type: single
+    body: "`find /var -type f -name '*.log' 2>/dev/null` əmrində `2>/dev/null` nə üçündür?"
+    explanation: "Standart xəta axınını (`stderr` = 2) `/dev/null`-a yönləndirərək icazə xətalarını gizlədir."
+    answers:
+      - body: "Permission denied kimi xəta mesajlarını (stderr) gizlətmək üçün"
+        is_correct: true
+      - body: "Nəticələri iki fayla yazmaq üçün"
+        is_correct: false
+      - body: "Yalnız 2 baytdan böyük faylları tapmaq üçün"
+        is_correct: false
+      - body: "Axtarışı 2 saniyədən sonra dayandırmaq üçün"
+        is_correct: false
+
+  - type: single
+    body: "`/tmp` bölməsinin təhlükəsizlik məqsədilə `noexec` ilə mount edilməsi nəyin qarşısını alır?"
+    explanation: "`noexec` bayrağı həmin fayl sistemindən proqram və binarların birbaşa icra olunmasını bloklayır."
+    answers:
+      - body: "`/tmp` daxilindəki binar faylların birbaşa icra olunmasının"
+        is_correct: true
+      - body: "`/tmp` qovluğundan fayl oxunmasının"
+        is_correct: false
+      - body: "Faylların adının dəyişdirilməsinin"
+        is_correct: false
+      - body: "Şəbəkə paketlərinin şifrələnməsinin"
+        is_correct: false
+
+  - type: single
+    body: "Linux-da symlink hücumlarının qarşısını alan kernel sysctl parametri hansıdır?"
+    explanation: "`fs.protected_symlinks=1` dünya üçün yazılabilən sticky qovluqlarda başqa sahibin yaratdığı symlink-lərin izlənməsini bloklayır."
+    answers:
+      - body: "fs.protected_symlinks=1"
+        is_correct: true
+      - body: "net.ipv4.ip_forward=1"
+        is_correct: false
+      - body: "vm.swappiness=60"
+        is_correct: false
+      - body: "kernel.hostname=linux"
+        is_correct: false
+
+  - type: single
+    body: "Hansı yol mütləq yol (Absolute path) hesab olunur?"
+    explanation: "Mütləq yol həmişə kök qovluq `/` simvolu ilə başlayır."
+    answers:
+      - body: "/etc/ssh/sshd_config"
+        is_correct: true
+      - body: "../etc/passwd"
+        is_correct: false
+      - body: "./workspace/test.txt"
+        is_correct: false
+      - body: "logs/auth.log"
+        is_correct: false

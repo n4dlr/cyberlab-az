@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "Python-da `requests.get(...)` çağırışında əlaqənin sonsuz asılı qalmaması üçün hansı parametr məcburidir?"
+    explanation: "`timeout=...` parametri TCP/oxuma gözləmə müddətini məhdudlaşdırır."
+    answers:
+      - body: "`timeout`"
+        is_correct: true
+      - body: "`verify=False`"
+        is_correct: false
+      - body: "`shell=True`"
+        is_correct: false
+      - body: "`allow_redirects=True`"
+        is_correct: false
+
+  - type: single
+    body: "Python `subprocess.run` çağırışında Command Injection-ın qarşısını almaq üçün hansı üsul təhlükəsizdir?"
+    explanation: "`shell=False` (default) və arqumentlərin siyahı (`[\"ping\", \"-c\", \"1\", host]`) kimi verilməsi shell metacharacter inyeksiyasını bloklayır."
+    answers:
+      - body: "Arqumentləri siyahı (list) kimi vermək və `shell=False` saxlamaq"
+        is_correct: true
+      - body: "Mətni `shell=True` ilə birləşdirmək"
+        is_correct: false
+      - body: "`eval()` içində çağırmaq"
+        is_correct: false
+      - body: "`os.system()` istifadə etmək"
+        is_correct: false
+
+  - type: single
+    body: "Python-da `yaml.load(...)` əvəzinə niyə `yaml.safe_load(...)` istifadə olunmalıdır?"
+    explanation: "Təhlükəsiz olmayan `yaml.load` istənilən Python obyektini deserializasiya edərək RCE yarada bilər."
+    answers:
+      - body: "Etibarsız YAML girişlərindən deserializasiya (RCE) hücumunun qarşısını almaq üçün"
+        is_correct: true
+      - body: "Yalnız faylı daha sürətli silmək üçün"
+        is_correct: false
+      - body: "YAML-ı HTML-ə çevirmək üçün"
+        is_correct: false
+      - body: "UTF-8 dəstəyini söndürmək üçün"
+        is_correct: false
+
+  - type: single
+    body: "`socket.connect_ex((host, port))` uğurlu bağlantı qurduqda hansı dəyəri qaytarır?"
+    explanation: "`connect_ex` xəta atmaq əvəzinə C-stilində `0` (uğur) və ya OS xəta nömrəsi qaytarır."
+    answers:
+      - body: "0"
+        is_correct: true
+      - body: "-1"
+        is_correct: false
+      - body: "404"
+        is_correct: false
+      - body: "None"
+        is_correct: false
+
+  - type: single
+    body: "Layihə asılılıqlarını sistem Python paketlərindən təcrid etmək üçün hansı standart modul işlədilir?"
+    explanation: "`python3 -m venv .venv` təcrid olunmuş virtual mühit yaradır."
+    answers:
+      - body: "`venv`"
+        is_correct: true
+      - body: "`pickle`"
+        is_correct: false
+      - body: "`telnetlib`"
+        is_correct: false
+      - body: "`ctypes`"
+        is_correct: false
+
+  - type: single
+    body: "`hashlib.sha256('salam')` çağırışı niyə `TypeError` verir?"
+    explanation: "Kriptoqrafik hash funksiyaları `str` deyil, `bytes` (`.encode('utf-8')`) tələb edir."
+    answers:
+      - body: "Hash funksiyası `str` əvəzinə `bytes` (`'salam'.encode('utf-8')`) tələb edir"
+        is_correct: true
+      - body: "SHA256 yalnız rəqəmləri qəbul edir"
+        is_correct: false
+      - body: "Python 3-də `hashlib` yoxdur"
+        is_correct: false
+      - body: "Sətir çox qısadır"
+        is_correct: false
+
+  - type: single
+    body: "Python-da `requests.get(url, verify=False)` istifadəsi hansı riski yaradır?"
+    explanation: "`verify=False` TLS sertifikat yoxlamasını söndürərək tətbiqi Man-in-the-Middle (MitM) hücumuna açır."
+    answers:
+      - body: "TLS sertifikat yoxlamasını söndürür və MitM hücumuna yol açır"
+        is_correct: true
+      - body: "Sorğunu yalnız IPv6 ilə göndərir"
+        is_correct: false
+      - body: "JSON cavabını sətirə çevirir"
+        is_correct: false
+      - body: "Rate limiti artırır"
+        is_correct: false
+
+  - type: single
+    body: "Fayl işləyərkən `with open('data.txt', 'r', encoding='utf-8') as f:` konstruksiyasının üstünlüyü nədir?"
+    explanation: "`with` kontekst meneceri blok bitdikdə və ya xəta baş verdikdə fayl deskriptorunu avtomatik bağlayır."
+    answers:
+      - body: "Blok bitdikdə və ya xəta olduqda faylı avtomatik bağlayır"
+        is_correct: true
+      - body: "Faylı avtomatik şifrələyir"
+        is_correct: false
+      - body: "Faylı read-only edir"
+        is_correct: false
+      - body: "Faylı internetə yükləyir"
+        is_correct: false

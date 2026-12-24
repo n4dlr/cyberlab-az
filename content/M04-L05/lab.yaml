@@ -1,0 +1,20 @@
+slug: m04-l05-git-security
+runtime: docker
+image: cyberlab/m04-dev:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m04-l05-git-history-secret
+  category: programming
+  difficulty: 2
+  points: 130
+  flag_mode: dynamic_hmac
+hints:
+  - cost: 10
+    body: "`Tarix` (`git log -p`) və `merge` konflikti bölmələrinə baxın."
+  - cost: 20
+    body: "`git -C /lab/fixtures/leaked_repo log -p` əmri ilə silinmiş `.env` commit-ini oxuyun."
+  - cost: 30
+    body: "`/workspace/conflict_repo` repozitoriyasında iki branch-i konflikt olmadan merge edin və tapılan flagı `/workspace/git_report.json` faylına yazın."

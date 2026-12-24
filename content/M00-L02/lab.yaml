@@ -1,0 +1,20 @@
+slug: m00-l02-encoding-lab
+runtime: docker
+image: cyberlab/m00-base:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m00-l02-multilayer-decode
+  category: fundamentals
+  difficulty: 1
+  points: 100
+  flag_mode: dynamic_hmac
+hints:
+  - cost: 10
+    body: "Base64, Hex və Endianness bölmələrindəki Python və xxd nümunələrinə baxın."
+  - cost: 20
+    body: "Base64 kodunu açdıqdan sonra alınan hex sətrini bytes.fromhex(...).decode('utf-8') ilə mətnə çevirin."
+  - cost: 30
+    body: "/workspace/conversions.json və /workspace/decoded.txt fayllarını doldurub verify.py icra edin."

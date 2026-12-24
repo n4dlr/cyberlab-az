@@ -1,0 +1,110 @@
+pass_score: 70
+attempt_limit: 5
+questions:
+- type: single
+  body: '''AD enumeration'' kontekstində ''LDAP'' anlayışının düzgün rolu nədir?'
+  explanation: '''LDAP'' icazəli pentest və müdafiə qiymətləndirməsində əsas komponentdir.'
+  answers:
+  - body: AD enumeration prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin
+      etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''AD enumeration'' kontekstində ''BloodHound'' anlayışının düzgün rolu nədir?'
+  explanation: '''BloodHound'' icazəli pentest və müdafiə qiymətləndirməsində əsas
+    komponentdir.'
+  answers:
+  - body: AD enumeration prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin
+      etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''AD enumeration'' kontekstində ''SPN'' anlayışının düzgün rolu nədir?'
+  explanation: '''SPN'' icazəli pentest və müdafiə qiymətləndirməsində əsas komponentdir.'
+  answers:
+  - body: AD enumeration prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin
+      etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''AD enumeration'' kontekstində ''ACL'' anlayışının düzgün rolu nədir?'
+  explanation: '''ACL'' icazəli pentest və müdafiə qiymətləndirməsində əsas komponentdir.'
+  answers:
+  - body: AD enumeration prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin
+      etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''AD enumeration'' kontekstində ''qrup yolları'' anlayışının düzgün rolu
+    nədir?'
+  explanation: '''qrup yolları'' icazəli pentest və müdafiə qiymətləndirməsində əsas
+    komponentdir.'
+  answers:
+  - body: AD enumeration prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin
+      etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: 'Sual 6: ''AD enumeration'' labında hansı etik qayda məcburidir?'
+  explanation: Hər bir Red Team testi yalnız yazılı icazəli scope və izolyasiyalı
+    lab daxilində aparılır.
+  answers:
+  - body: Yalnız icazəli scope və izolyasiyalı lab daxilində işləmək
+    is_correct: true
+  - body: Real şirkət sistemlərini icazəsiz skan etmək
+    is_correct: false
+  - body: Şəxsi dataları toplamaq və yaymaq
+    is_correct: false
+  - body: RoE qaydalarını nəzərə almamaq
+    is_correct: false
+- type: single
+  body: 'Sual 7: ''AD enumeration'' labında hansı etik qayda məcburidir?'
+  explanation: Hər bir Red Team testi yalnız yazılı icazəli scope və izolyasiyalı
+    lab daxilində aparılır.
+  answers:
+  - body: Yalnız icazəli scope və izolyasiyalı lab daxilində işləmək
+    is_correct: true
+  - body: Real şirkət sistemlərini icazəsiz skan etmək
+    is_correct: false
+  - body: Şəxsi dataları toplamaq və yaymaq
+    is_correct: false
+  - body: RoE qaydalarını nəzərə almamaq
+    is_correct: false
+- type: single
+  body: 'Sual 8: ''AD enumeration'' labında hansı etik qayda məcburidir?'
+  explanation: Hər bir Red Team testi yalnız yazılı icazəli scope və izolyasiyalı
+    lab daxilində aparılır.
+  answers:
+  - body: Yalnız icazəli scope və izolyasiyalı lab daxilində işləmək
+    is_correct: true
+  - body: Real şirkət sistemlərini icazəsiz skan etmək
+    is_correct: false
+  - body: Şəxsi dataları toplamaq və yaymaq
+    is_correct: false
+  - body: RoE qaydalarını nəzərə almamaq
+    is_correct: false

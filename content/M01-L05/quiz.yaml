@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "`apt` paket idarəçisində quraşdırılan paketlərin bütövlüyü və mənşəyi necə təsdiqlənir?"
+    explanation: "`apt` repozitoriya `Release` faylının GPG imzasını və `.deb` paketlərinin SHA256 hash-ini yoxlayır."
+    answers:
+      - body: "GPG imza yoxlaması və SHA256 hash müqayisəsi ilə"
+        is_correct: true
+      - body: "Yalnız faylın adının `.deb` ilə bitməsi ilə"
+        is_correct: false
+      - body: "Paketin ölçüsünün 1 MB-dan kiçik olması ilə"
+        is_correct: false
+      - body: "İnternet sürətinin ölçülməsi ilə"
+        is_correct: false
+
+  - type: single
+    body: "`tar -tzf backup.tar.gz` əmrində `-t` bayrağı nə edir?"
+    explanation: "`-t` (--list) arxivi diskə açmadan onun içindəki fayl siyahısını göstərir (Zip/Tar Slip yoxlaması üçün vacibdir)."
+    answers:
+      - body: "Arxivi açmadan içindəki faylların siyahısını göstərir"
+        is_correct: true
+      - body: "Bütün faylları `/tmp` qovluğuna çıxarır"
+        is_correct: false
+      - body: "Arxivi parolla şifrələyir"
+        is_correct: false
+      - body: "Yalnız mətn fayllarını silir"
+        is_correct: false
+
+  - type: single
+    body: "`/etc/fstab` faylında diskləri `/dev/sdb1` əvəzinə `UUID=...` ilə göstərməyin əsas üstünlüyü nədir?"
+    explanation: "Disk adları (`sda`/`sdb`) qoşulma sırasına görə dəyişə bilər, `UUID` isə konkret fayl sisteminə sabit bağlıdır."
+    answers:
+      - body: "Disklərin qoşulma sırası dəyişsə belə həmişə doğru bölmənin mount edilməsi"
+        is_correct: true
+      - body: "Diskin oxuma sürətini 2 dəfə artırması"
+        is_correct: false
+      - body: "Faylları avtomatik arxivləməsi"
+        is_correct: false
+      - body: "root parolunu ləğv etməsi"
+        is_correct: false
+
+  - type: single
+    body: "LVM (Logical Volume Manager) strukturunda məntiqi ardıcıllıq hansıdır?"
+    explanation: "Əvvəl fiziki disk PV edilir, PV-lər VG-də birləşdirilir, sonra VG-dən LV kəsilir."
+    answers:
+      - body: "PV (Physical Volume) -> VG (Volume Group) -> LV (Logical Volume)"
+        is_correct: true
+      - body: "LV -> PV -> VG"
+        is_correct: false
+      - body: "VG -> fstab -> MBR"
+        is_correct: false
+      - body: "tar -> gzip -> dpkg"
+        is_correct: false
+
+  - type: single
+    body: "`apt-get install -y --no-install-recommends` parametrində `--no-install-recommends` nə üçün faydalıdır?"
+    explanation: "Məcburi olmayan əlavə paketləri yükləməyərək həm disk yerinə qənaət edir, həm də hücum səthini azaldır."
+    answers:
+      - body: "Məcburi olmayan tövsiyə paketlərini quraşdırmayaraq hücum səthini kiçildir"
+        is_correct: true
+      - body: "Bütün təhlükəsizlik yeniləmələrini bloklayır"
+        is_correct: false
+      - body: "GPG imza yoxlamasını ləğv edir"
+        is_correct: false
+      - body: "Paketi yalnız RAM-da saxlayır"
+        is_correct: false
+
+  - type: single
+    body: "`.tar.bz2` və `.tar.xz` arxivlərini `tar` ilə açmaq üçün uyğun sıxışdırma bayraqları hansılardır?"
+    explanation: "`-j` bzip2 (`.bz2`), `-J` isə xz (`.xz`) üçündür (müasir `tar -xf` avtomatik də tanıyır)."
+    answers:
+      - body: "`-j` (bzip2) və `-J` (xz)"
+        is_correct: true
+      - body: "`-z` və `-r`"
+        is_correct: false
+      - body: "`-p` və `-u`"
+        is_correct: false
+      - body: "`-a` və `-s`"
+        is_correct: false
+
+  - type: single
+    body: "Arxiv açarkən 'Tar Slip / Path Traversal' riski nədir?"
+    explanation: "Arxiv daxilində `../../` yolu olan fayl açıldıqda hədəf qovluqdan kənardakı sistem fayllarını əzə bilər."
+    answers:
+      - body: "Arxivdəki `../` yolları vasitəsilə hədəf qovluqdan kənara fayl yazılması"
+        is_correct: true
+      - body: "Arxivin çox sıxışdırılması"
+        is_correct: false
+      - body: "Faylın inode nömrəsinin artması"
+        is_correct: false
+      - body: "Diskin GPT formatında olması"
+        is_correct: false
+
+  - type: single
+    body: "`lvextend -r -L +5G /dev/vg_data/lv_logs` əmrində `-r` bayrağı nə edir?"
+    explanation: "`-r` (`--resizefs`) məntiqi həcmlə birlikdə içindəki fayl sistemini də avtomatik böyüdür."
+    answers:
+      - body: "Həcmlə birlikdə fayl sistemini (filesystem) də avtomatik genişləndirir"
+        is_correct: true
+      - body: "Həcmi read-only edir"
+        is_correct: false
+      - body: "Bütün logları silir"
+        is_correct: false
+      - body: "Diski formatlayır"
+        is_correct: false

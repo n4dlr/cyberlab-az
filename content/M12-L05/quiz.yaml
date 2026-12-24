@@ -1,0 +1,115 @@
+pass_score: 70
+attempt_limit: 5
+questions:
+- type: single
+  body: '''Phishing analizi'' kontekstində ''email header'' anlayışının əsas rolu
+    nədir?'
+  explanation: '''email header'' Blue Team analizində və müdafiə prosesində düzgün
+    qərar vermək üçün kritik komponentdir.'
+  answers:
+  - body: Phishing analizi prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin
+      etmək
+    is_correct: true
+  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+    is_correct: false
+  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+    is_correct: false
+  - body: Şəbəkə izolyasiyasını ləğv etmək
+    is_correct: false
+- type: single
+  body: '''Phishing analizi'' kontekstində ''SPF'' anlayışının əsas rolu nədir?'
+  explanation: '''SPF'' Blue Team analizində və müdafiə prosesində düzgün qərar vermək
+    üçün kritik komponentdir.'
+  answers:
+  - body: Phishing analizi prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin
+      etmək
+    is_correct: true
+  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+    is_correct: false
+  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+    is_correct: false
+  - body: Şəbəkə izolyasiyasını ləğv etmək
+    is_correct: false
+- type: single
+  body: '''Phishing analizi'' kontekstində ''DKIM'' anlayışının əsas rolu nədir?'
+  explanation: '''DKIM'' Blue Team analizində və müdafiə prosesində düzgün qərar vermək
+    üçün kritik komponentdir.'
+  answers:
+  - body: Phishing analizi prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin
+      etmək
+    is_correct: true
+  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+    is_correct: false
+  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+    is_correct: false
+  - body: Şəbəkə izolyasiyasını ləğv etmək
+    is_correct: false
+- type: single
+  body: '''Phishing analizi'' kontekstində ''DMARC'' anlayışının əsas rolu nədir?'
+  explanation: '''DMARC'' Blue Team analizində və müdafiə prosesində düzgün qərar
+    vermək üçün kritik komponentdir.'
+  answers:
+  - body: Phishing analizi prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin
+      etmək
+    is_correct: true
+  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+    is_correct: false
+  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+    is_correct: false
+  - body: Şəbəkə izolyasiyasını ləğv etmək
+    is_correct: false
+- type: single
+  body: '''Phishing analizi'' kontekstində ''URL'' anlayışının əsas rolu nədir?'
+  explanation: '''URL'' Blue Team analizində və müdafiə prosesində düzgün qərar vermək
+    üçün kritik komponentdir.'
+  answers:
+  - body: Phishing analizi prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin
+      etmək
+    is_correct: true
+  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+    is_correct: false
+  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+    is_correct: false
+  - body: Şəbəkə izolyasiyasını ləğv etmək
+    is_correct: false
+- type: single
+  body: '''Phishing analizi'' kontekstində ''əlavə sandbox'' anlayışının əsas rolu
+    nədir?'
+  explanation: '''əlavə sandbox'' Blue Team analizində və müdafiə prosesində düzgün
+    qərar vermək üçün kritik komponentdir.'
+  answers:
+  - body: Phishing analizi prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin
+      etmək
+    is_correct: true
+  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+    is_correct: false
+  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+    is_correct: false
+  - body: Şəbəkə izolyasiyasını ləğv etmək
+    is_correct: false
+- type: single
+  body: 'Sual 7: ''Phishing analizi'' labında hansı təhlükəsizlik prinsipi məcburidir?'
+  explanation: Bütün analizlər yalnız icazəli və izolyasiyalı lab daxilində, süni
+    dataset üzərində aparılır.
+  answers:
+  - body: Yalnız izolyasiyalı lab daxilində süni dataset ilə işləmək
+    is_correct: true
+  - body: Xarici sistemləri icazəsiz skan etmək
+    is_correct: false
+  - body: Real istifadəçi datalarını paylaşmaq
+    is_correct: false
+  - body: Konteynerə privileged rejimi vermək
+    is_correct: false
+- type: single
+  body: 'Sual 8: ''Phishing analizi'' labında hansı təhlükəsizlik prinsipi məcburidir?'
+  explanation: Bütün analizlər yalnız icazəli və izolyasiyalı lab daxilində, süni
+    dataset üzərində aparılır.
+  answers:
+  - body: Yalnız izolyasiyalı lab daxilində süni dataset ilə işləmək
+    is_correct: true
+  - body: Xarici sistemləri icazəsiz skan etmək
+    is_correct: false
+  - body: Real istifadəçi datalarını paylaşmaq
+    is_correct: false
+  - body: Konteynerə privileged rejimi vermək
+    is_correct: false

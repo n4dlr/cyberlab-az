@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "x86_64 Linux (System V AMD64 ABI) standartında funksiyanın ilk üç tam ədəd arqumenti hansı registrlərdə ötürülür?"
+    explanation: "İlk 6 arqument sıra ilə RDI, RSI, RDX, RCX, R8, R9 registrlərində ötürülür."
+    answers:
+      - body: "RDI, RSI, RDX"
+        is_correct: true
+      - body: "RAX, RBX, RSP"
+        is_correct: false
+      - body: "RIP, RBP, R15"
+        is_correct: false
+      - body: "CS, DS, SS"
+        is_correct: false
+
+  - type: single
+    body: "x86_64-də funksiyanın qaytardığı nəticə (Return Value) adətən hansı registrdə saxlanır?"
+    explanation: "Funksiyadan qayıdan tam ədəd/pointer nəticəsi `RAX` (32-bit `EAX`) registrinə yazılır."
+    answers:
+      - body: "RAX"
+        is_correct: true
+      - body: "RSP"
+        is_correct: false
+      - body: "RDI"
+        is_correct: false
+      - body: "CR3"
+        is_correct: false
+
+  - type: single
+    body: "`cmp eax, 0x539` təlimatından dərhal sonra `je success` yazılıbsa, `je` hansı halda keçid edir?"
+    explanation: "`cmp` fərq sıfır olduqda Zero Flag (`ZF=1`) qaldırır; `je` (`jump if equal`) `ZF=1` olduqda keçir."
+    answers:
+      - body: "`eax` `0x539`-a (1337) bərabər olduqda (`ZF=1`)"
+        is_correct: true
+      - body: "`eax` `0`-dan kiçik olduqda"
+        is_correct: false
+      - body: "Həmişə keçid edir"
+        is_correct: false
+      - body: "Heç vaxt keçid etmir"
+        is_correct: false
+
+  - type: single
+    body: "`objdump -d -M intel binary` əmrində `-M intel` nə üçün verilir?"
+    explanation: "`-M intel` `mov dst, src` formatlı oxunaqlı Intel Assembly sintaksisini aktivləşdirir."
+    answers:
+      - body: "Disassemble çıxışını AT&T əvəzinə Intel sintaksisi ilə göstərmək üçün"
+        is_correct: true
+      - body: "Binarı Windows PE formatına çevirmək üçün"
+        is_correct: false
+      - body: "Yalnız Intel CPU-larda işlətmək üçün"
+        is_correct: false
+      - body: "Debug simvollarını silmək üçün"
+        is_correct: false
+
+  - type: single
+    body: "Linux ELF faylının ilk 4 sehrli baytı (Magic Bytes) hansıdır?"
+    explanation: "Hər ELF faylı `0x7f 'E' 'L' 'F'` (`7f 45 4c 46`) baytları ilə başlayır."
+    answers:
+      - body: "`7f 45 4c 46` (`\\x7fELF`)"
+        is_correct: true
+      - body: "`4d 5a` (`MZ`)"
+        is_correct: false
+      - body: "`50 4b 03 04` (`PK`)"
+        is_correct: false
+      - body: "`25 50 44 46` (`%PDF`)"
+        is_correct: false
+
+  - type: single
+    body: "ELF faylında icra olunan maşın kodu əsasən hansı bölmədə (section) yerləşir?"
+    explanation: "`.text` bölməsi proqramın icra olunan təlimatlarını saxlayır; `.rodata` sabit sətirləri saxlayır."
+    answers:
+      - body: "`.text`"
+        is_correct: true
+      - body: "`.bss`"
+        is_correct: false
+      - body: "`.comment`"
+        is_correct: false
+      - body: "`.note`"
+        is_correct: false
+
+  - type: single
+    body: "CPU-da növbəti icra olunacaq təlimatın yaddaş ünvanını saxlayan registr hansıdır?"
+    explanation: "`RIP` (Instruction Pointer) CPU-nun növbəti icra edəcəyi təlimatın ünvanını göstərir."
+    answers:
+      - body: "`RIP`"
+        is_correct: true
+      - body: "`RSP`"
+        is_correct: false
+      - body: "`RDX`"
+        is_correct: false
+      - body: "`R8`"
+        is_correct: false
+
+  - type: single
+    body: "Binar fayllarda parol və ya API açarı gizlətmək (`hardcoded secret` + `strip`) niyə etibarlı müdafiə deyil?"
+    explanation: "`strip` yalnız simvol adlarını silir; `objdump`, `strings` və ya Ghidra ilə maşın kodu və müqayisə şərtləri yenə analiz edilə bilər."
+    answers:
+      - body: "`strip` edilməsinə baxmayaraq reverse engineering alətləri ilə məntiq və sabitlər çıxarıla bilir"
+        is_correct: true
+      - body: "`strip` faylı icra olunmaz edir"
+        is_correct: false
+      - body: "ELF faylları yalnız ASCII mətndir"
+        is_correct: false
+      - body: "CPU-lar `cmp` təlimatını icra etmir"
+        is_correct: false

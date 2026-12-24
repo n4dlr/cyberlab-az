@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "Proqramçı `.env` faylını commit etdikdən sonra növbəti commit-də `git rm .env` ilə silərsə, nə baş verər?"
+    explanation: "Git əvvəlki commit-ləri silmədiyi üçün `.env` məzmunu `git log -p` tarixində əlçatan qalır."
+    answers:
+      - body: "Sirr əvvəlki commit tarixində (`git log -p`) qalır və açar dərhal rotate edilməlidir"
+        is_correct: true
+      - body: "Sirr bütün dünyadan avtomatik silinir"
+        is_correct: false
+      - body: "`.gitignore` faylı köhnə commit-ləri avtomatik sıfırlayır"
+        is_correct: false
+      - body: "Repozitoriya şifrələnir"
+        is_correct: false
+
+  - type: single
+    body: "Git tarixində hər commit-də hansı sətirlərin əlavə edilib-silindiyini görmək üçün hansı parametr işlədilir?"
+    explanation: "`git log -p` (`--patch`) hər commit-in diff-ini göstərir."
+    answers:
+      - body: "`git log -p`"
+        is_correct: true
+      - body: "`git status`"
+        is_correct: false
+      - body: "`git init`"
+        is_correct: false
+      - body: "`git branch -a`"
+        is_correct: false
+
+  - type: single
+    body: "Commit-in müəllif emailinin (`git config user.email`) saxtalaşdırılmasının qarşısını alan Git mexanizmi hansıdır?"
+    explanation: "GPG və ya SSH açarı ilə imzalanmış commit-lər (`git commit -S`) kriptoqrafik müəlliflik təsdiqi verir."
+    answers:
+      - body: "GPG/SSH ilə imzalı commit-lər (`git commit -S`)"
+        is_correct: true
+      - body: "Commit mesajını böyük hərflə yazmaq"
+        is_correct: false
+      - body: "`.gitignore` istifadə etmək"
+        is_correct: false
+      - body: "Master budağının adını dəyişmək"
+        is_correct: false
+
+  - type: single
+    body: "İstehsal veb serverində `.git/` qovluğunun HTTP üzərindən əlçatan olması hansı riski yaradır?"
+    explanation: "Hücumçu `.git/` obyektlərini endirib bütün mənbə kodunu və commit tarixindəki sirləri bərpa edə bilər."
+    answers:
+      - body: "Mənbə kodunun və commit tarixindəki sirlərin tam sızması"
+        is_correct: true
+      - body: "CPU-nun sürətlənməsi"
+        is_correct: false
+      - body: "HTTPS sertifikatının yenilənməsi"
+        is_correct: false
+      - body: "CSS-in pozulması"
+        is_correct: false
+
+  - type: single
+    body: "`.gitignore` faylı nə vaxt təsir edir?"
+    explanation: "`.gitignore` yalnız hələ Git tərəfindən izlənilməyən (untracked) faylların səhvən əlavə edilməsinin qarşısını alır."
+    answers:
+      - body: "Yalnız izlənilməyən (untracked) faylların əlavə olunmasının qarşısını alır; əvvəl commit edilmişlərə təsir etmir"
+        is_correct: true
+      - body: "Əvvəlki bütün commit-lərdəki faylları silir"
+        is_correct: false
+      - body: "Faylları AES ilə şifrələyir"
+        is_correct: false
+      - body: "Merge konfliktlərini avtomatik həll edir"
+        is_correct: false
+
+  - type: single
+    body: "Merge zamanı faylda `<<<<<<< HEAD` və `>>>>>>>` işarələri göründükdə nə etmək lazımdır?"
+    explanation: "Konflikt markerlərini təmizləyib düzgün mətni saxlamaq, sonra `git add` və `git commit` etmək lazımdır."
+    answers:
+      - body: "Konflikti əl ilə düzəldib markerləri silmək, sonra `git add` və `git commit` etmək"
+        is_correct: true
+      - body: "`.git` qovluğunu silmək"
+        is_correct: false
+      - body: "Serveri formatlamaq"
+        is_correct: false
+      - body: "`git init --force` yazmaq"
+        is_correct: false
+
+  - type: single
+    body: "Repozitoriyaya sirlərin (`API_KEY`, private key) commit olunmasını qabaqlamaq üçün CI/pre-commit-də hansı alət istifadə olunur?"
+    explanation: "`gitleaks` və ya `trufflehog` commit-lərdə gizli açar şablonlarını və yüksək entropiyalı sirləri avtomatik tutur."
+    answers:
+      - body: "`gitleaks` və ya `trufflehog` kimi secret scanner-lər"
+        is_correct: true
+      - body: "`ping`"
+        is_correct: false
+      - body: "`tar`"
+        is_correct: false
+      - body: "`chmod 777`"
+        is_correct: false
+
+  - type: single
+    body: "Yeni branch yaratmaq və dərhal ona keçmək üçün müasir Git komandası hansıdır?"
+    explanation: "`git switch -c yeni-budaq` (və ya `git checkout -b`) yeni branch yaradıb keçir."
+    answers:
+      - body: "`git switch -c yeni-budaq`"
+        is_correct: true
+      - body: "`git log -p`"
+        is_correct: false
+      - body: "`git rm -rf`"
+        is_correct: false
+      - body: "`git blame`"
+        is_correct: false

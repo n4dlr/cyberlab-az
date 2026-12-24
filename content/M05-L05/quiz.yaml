@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "Buludda 'Paylaşılan Məsuliyyət Modeli'nə (Shared Responsibility) görə verilənlərin şifrələnməsi, IAM və S3 bucket icazələrinə kim cavabdehdir?"
+    explanation: "Bulud provayderi fiziki/hipervizor infrastrukturuna, müştəri isə buluddakı data, IAM və konfiqurasiyaya cavabdehdir."
+    answers:
+      - body: "Müştəri (Cloud istifadəçisi)"
+        is_correct: true
+      - body: "Yalnız bulud provayderi"
+        is_correct: false
+      - body: "İnternet provayderi (ISP)"
+        is_correct: false
+      - body: "Brauzer istehsalçısı"
+        is_correct: false
+
+  - type: single
+    body: "Bulud VM-lərində SSRF hücumu ilə `169.254.169.254` metadata servisindən IAM token oğurluğunun qarşısını əsasən nə alır?"
+    explanation: "IMDSv2 `PUT` sorğusu ilə xüsusi session token tələb edir və hop limit=1 qoyaraq sadə GET əsaslı SSRF-ləri bloklayır."
+    answers:
+      - body: "IMDSv2-ni məcburi etmək (IMDSv1-i söndürmək)"
+        is_correct: true
+      - body: "IPv4-ü `0.0.0.0` etmək"
+        is_correct: false
+      - body: "S3 bucket-i public etmək"
+        is_correct: false
+      - body: "Docker `--privileged` açmaq"
+        is_correct: false
+
+  - type: single
+    body: "Linux konteynerlərində proseslərin və şəbəkənin görünürlüyünü təcrid edən kernel mexanizmi hansıdır?"
+    explanation: "`namespaces` (`pid`, `net`, `mnt`, `user`) görünürlüyü təcrid edir, `cgroups` isə CPU/RAM/PID resurslarını məhdudlaşdırır."
+    answers:
+      - body: "`namespaces`"
+        is_correct: true
+      - body: "`crontab`"
+        is_correct: false
+      - body: "`ldd`"
+        is_correct: false
+      - body: "`BIOS`"
+        is_correct: false
+
+  - type: single
+    body: "Kubernetes-də bir Pod-un ServiceAccount-una `ClusterRole: cluster-admin` bağlanması hansı riski yaradır?"
+    explanation: "Həmin Pod ələ keçirildikdə hücumçu bütün Kubernetes klasteri üzərində tam admin nəzarəti qazanır."
+    answers:
+      - body: "Pod kompromiss edildikdə bütün klasterin tam ələ keçirilməsi"
+        is_correct: true
+      - body: "Yalnız Pod-un DNS adının dəyişməsi"
+        is_correct: false
+      - body: "Image ölçüsünün kiçilməsi"
+        is_correct: false
+      - body: "Heç bir risk yoxdur"
+        is_correct: false
+
+  - type: single
+    body: "Docker konteynerinə `/var/run/docker.sock` faylını mount etmək niyə kritik təhlükədir?"
+    explanation: "`docker.sock`-a çıxışı olan konteyner hostda `privileged` yeni konteyner yaradıb host fayl sistemini tam ələ keçirə bilər."
+    answers:
+      - body: "Konteyner hostdakı Docker daemon-u idarə edərək hostu tam ələ keçirə bilər"
+        is_correct: true
+      - body: "Konteynerin internet sürəti azalır"
+        is_correct: false
+      - body: "Konteyner yalnız IPv6 istifadə edir"
+        is_correct: false
+      - body: "Fayl icazələri 0600 olur"
+        is_correct: false
+
+  - type: single
+    body: "Konteyner image-lərindəki məlum CVE zəifliklərini build və ya CI mərhələsində aşkarlamaq üçün hansı prosedur aparılır?"
+    explanation: "Trivy və ya Grype kimi alətlərlə **Image Scanning** (və SBOM təhlili) aparılır."
+    answers:
+      - body: "Container Image Scanning (məs. Trivy / Grype)"
+        is_correct: true
+      - body: "ARP Spoofing"
+        is_correct: false
+      - body: "Zone Transfer"
+        is_correct: false
+      - body: "MBR Formatting"
+        is_correct: false
+
+  - type: single
+    body: "Obyekt saxlama (S3) bucket-lərində məlumat sızmasının qarşısını almaq üçün standart qayda nədir?"
+    explanation: "Bütün bucket-lərdə **Block Public Access** aktiv olmalı və yalnız konkret IAM rollarına least-privilege giriş verilməlidir."
+    answers:
+      - body: "Block Public Access aktiv saxlamaq və Least Privilege IAM tətbiq etmək"
+        is_correct: true
+      - body: "Bütün bucket-ləri `public-read` etmək"
+        is_correct: false
+      - body: "IAM policy-də `Action: *, Resource: *` yazmaq"
+        is_correct: false
+      - body: "Şifrəsiz HTTP istifadə etmək"
+        is_correct: false
+
+  - type: single
+    body: "Docker konteynerində bütün Linux kernel imkanlarını (capabilities) ləğv edən parametr hansıdır?"
+    explanation: "`cap_drop: ALL` (`--cap-drop=ALL`) bütün kernel capabilities-ləri silir."
+    answers:
+      - body: "`--cap-drop=ALL` (`cap_drop: ALL`)"
+        is_correct: true
+      - body: "`--privileged`"
+        is_correct: false
+      - body: "`--network=host`"
+        is_correct: false
+      - body: "`--pid=host`"
+        is_correct: false

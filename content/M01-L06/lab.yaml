@@ -1,0 +1,20 @@
+slug: m01-l06-ssh-remote
+runtime: docker
+image: cyberlab/m01-linux:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m01-l06-weak-sshd-audit
+  category: linux
+  difficulty: 2
+  points: 130
+  flag_mode: dynamic_hmac
+hints:
+  - cost: 10
+    body: "Açar cütü (`ssh-keygen`) və `sshd_config` alt mövzularına baxın."
+  - cost: 20
+    body: "`ssh-keygen -t ed25519 -f /workspace/student_ed25519 -N ''` yaradın və `/lab/fixtures/weak_sshd_config` faylını düzəldib `/workspace/hardened_sshd_config` yazın."
+  - cost: 30
+    body: "Zəif konfiqurasiyadakı təhlükəli direktivləri (`PermitRootLogin yes`, `PasswordAuthentication yes`, `PermitEmptyPasswords yes`) aşkarlayıb `/workspace/sshd_audit.json` yazın."

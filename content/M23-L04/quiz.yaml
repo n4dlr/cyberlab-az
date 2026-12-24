@@ -1,0 +1,116 @@
+pass_score: 70
+attempt_limit: 5
+questions:
+- type: single
+  body: '''C2 və persistence anlayışları'' kontekstində ''beacon'' anlayışının düzgün
+    rolu nədir?'
+  explanation: '''beacon'' icazəli pentest və müdafiə qiymətləndirməsində əsas komponentdir.'
+  answers:
+  - body: C2 və persistence anlayışları prosesində düzgün yoxlama, sənədləşdirmə və
+      ya müdafiə təmin etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''C2 və persistence anlayışları'' kontekstində ''açıq mənbə C2 lab'' anlayışının
+    düzgün rolu nədir?'
+  explanation: '''açıq mənbə C2 lab'' icazəli pentest və müdafiə qiymətləndirməsində
+    əsas komponentdir.'
+  answers:
+  - body: C2 və persistence anlayışları prosesində düzgün yoxlama, sənədləşdirmə və
+      ya müdafiə təmin etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''C2 və persistence anlayışları'' kontekstində ''persistence'' anlayışının
+    düzgün rolu nədir?'
+  explanation: '''persistence'' icazəli pentest və müdafiə qiymətləndirməsində əsas
+    komponentdir.'
+  answers:
+  - body: C2 və persistence anlayışları prosesində düzgün yoxlama, sənədləşdirmə və
+      ya müdafiə təmin etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''C2 və persistence anlayışları'' kontekstində ''log izləri'' anlayışının
+    düzgün rolu nədir?'
+  explanation: '''log izləri'' icazəli pentest və müdafiə qiymətləndirməsində əsas
+    komponentdir.'
+  answers:
+  - body: C2 və persistence anlayışları prosesində düzgün yoxlama, sənədləşdirmə və
+      ya müdafiə təmin etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''C2 və persistence anlayışları'' kontekstində ''aradan qaldırma'' anlayışının
+    düzgün rolu nədir?'
+  explanation: '''aradan qaldırma'' icazəli pentest və müdafiə qiymətləndirməsində
+    əsas komponentdir.'
+  answers:
+  - body: C2 və persistence anlayışları prosesində düzgün yoxlama, sənədləşdirmə və
+      ya müdafiə təmin etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: 'Sual 6: ''C2 və persistence anlayışları'' labında hansı etik qayda məcburidir?'
+  explanation: Hər bir Red Team testi yalnız yazılı icazəli scope və izolyasiyalı
+    lab daxilində aparılır.
+  answers:
+  - body: Yalnız icazəli scope və izolyasiyalı lab daxilində işləmək
+    is_correct: true
+  - body: Real şirkət sistemlərini icazəsiz skan etmək
+    is_correct: false
+  - body: Şəxsi dataları toplamaq və yaymaq
+    is_correct: false
+  - body: RoE qaydalarını nəzərə almamaq
+    is_correct: false
+- type: single
+  body: 'Sual 7: ''C2 və persistence anlayışları'' labında hansı etik qayda məcburidir?'
+  explanation: Hər bir Red Team testi yalnız yazılı icazəli scope və izolyasiyalı
+    lab daxilində aparılır.
+  answers:
+  - body: Yalnız icazəli scope və izolyasiyalı lab daxilində işləmək
+    is_correct: true
+  - body: Real şirkət sistemlərini icazəsiz skan etmək
+    is_correct: false
+  - body: Şəxsi dataları toplamaq və yaymaq
+    is_correct: false
+  - body: RoE qaydalarını nəzərə almamaq
+    is_correct: false
+- type: single
+  body: 'Sual 8: ''C2 və persistence anlayışları'' labında hansı etik qayda məcburidir?'
+  explanation: Hər bir Red Team testi yalnız yazılı icazəli scope və izolyasiyalı
+    lab daxilində aparılır.
+  answers:
+  - body: Yalnız icazəli scope və izolyasiyalı lab daxilində işləmək
+    is_correct: true
+  - body: Real şirkət sistemlərini icazəsiz skan etmək
+    is_correct: false
+  - body: Şəxsi dataları toplamaq və yaymaq
+    is_correct: false
+  - body: RoE qaydalarını nəzərə almamaq
+    is_correct: false

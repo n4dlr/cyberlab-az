@@ -1,0 +1,20 @@
+slug: m01-l01-filesystem-nav
+runtime: docker
+image: cyberlab/m01-linux:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m01-l01-deep-hidden-file
+  category: linux
+  difficulty: 2
+  points: 120
+  flag_mode: dynamic_hmac
+hints:
+  - cost: 10
+    body: "`find`, `stat` və `ln -s` alt mövzularına baxın."
+  - cost: 20
+    body: "`find /lab -name '.*vault*'` ilə gizli faylı tapın və `stat -c '%i' /etc/hosts` ilə inode oxuyun."
+  - cost: 30
+    body: "/workspace/link_to_hosts simvolik linkini yaradın, /workspace/nav_report.json faylında hosts_inode, symlink_target və hidden_secret sahələrini yazın."

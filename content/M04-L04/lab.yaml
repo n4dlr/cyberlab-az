@@ -1,0 +1,20 @@
+slug: m04-l04-js-web
+runtime: docker
+image: cyberlab/m04-dev:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m04-l04-frontend-secret
+  category: programming
+  difficulty: 2
+  points: 130
+  flag_mode: dynamic_hmac
+hints:
+  - cost: 10
+    body: "`DOM` (`textContent`) və `JSON`/frontend sirləri bölmələrinə baxın."
+  - cost: 20
+    body: "`/lab/fixtures/frontend_bundle.js` faylını `node` və ya oxuyaraq içindəki Base64/charCode sirri açın."
+  - cost: 30
+    body: "Təhlükəsiz `/workspace/spa_demo.html` (`textContent` ilə) və tapılan flagı `/workspace/js_report.json` faylına yazın."

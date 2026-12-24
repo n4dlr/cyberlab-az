@@ -1,0 +1,24 @@
+slug: m22-l02-lab
+runtime: docker
+image: cyberlab/m20-redteam:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m22-l02
+  category: crypto
+  difficulty: 4
+  points: 200
+  flag_mode: dynamic_hmac
+hints:
+- cost: 15
+  body: '''Hashcat'' və ''John'' alt mövzularını yenidən oxuyun.'
+- cost: 25
+  body: '`ls -la /lab/fixtures` ilə faylları yoxlayın və `python3 -c "import hashlib;
+    h=open(''/lab/fixtures/target.sha256'').read().strip(); print([w.strip() for w
+    in open(''/lab/fixtures/wordlist.txt'') if hashlib.sha256(w.strip().encode()).hexdigest()==h][0])"`
+    əmrini sınayın.'
+- cost: 35
+  body: Nəticəni `/lab/workspace/answer.txt` faylına yazıb 'Yoxla (Verify)' düyməsini
+    sıxın.

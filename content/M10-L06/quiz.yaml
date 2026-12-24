@@ -1,0 +1,121 @@
+pass_score: 70
+attempt_limit: 5
+questions:
+- type: single
+  body: '''Sorğu dili və dashboard'' kontekstində ''filtr'' anlayışının əsas rolu
+    nədir?'
+  explanation: '''filtr'' Blue Team analizində və müdafiə prosesində düzgün qərar
+    vermək üçün kritik komponentdir.'
+  answers:
+  - body: Sorğu dili və dashboard prosesində dəqiq analiz, aşkarlama və ya nəzarəti
+      təmin etmək
+    is_correct: true
+  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+    is_correct: false
+  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+    is_correct: false
+  - body: Şəbəkə izolyasiyasını ləğv etmək
+    is_correct: false
+- type: single
+  body: '''Sorğu dili və dashboard'' kontekstində ''aqreqasiya'' anlayışının əsas
+    rolu nədir?'
+  explanation: '''aqreqasiya'' Blue Team analizində və müdafiə prosesində düzgün qərar
+    vermək üçün kritik komponentdir.'
+  answers:
+  - body: Sorğu dili və dashboard prosesində dəqiq analiz, aşkarlama və ya nəzarəti
+      təmin etmək
+    is_correct: true
+  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+    is_correct: false
+  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+    is_correct: false
+  - body: Şəbəkə izolyasiyasını ləğv etmək
+    is_correct: false
+- type: single
+  body: '''Sorğu dili və dashboard'' kontekstində ''vaxt pəncərəsi'' anlayışının əsas
+    rolu nədir?'
+  explanation: '''vaxt pəncərəsi'' Blue Team analizində və müdafiə prosesində düzgün
+    qərar vermək üçün kritik komponentdir.'
+  answers:
+  - body: Sorğu dili və dashboard prosesində dəqiq analiz, aşkarlama və ya nəzarəti
+      təmin etmək
+    is_correct: true
+  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+    is_correct: false
+  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+    is_correct: false
+  - body: Şəbəkə izolyasiyasını ləğv etmək
+    is_correct: false
+- type: single
+  body: '''Sorğu dili və dashboard'' kontekstində ''join məntiqi'' anlayışının əsas
+    rolu nədir?'
+  explanation: '''join məntiqi'' Blue Team analizində və müdafiə prosesində düzgün
+    qərar vermək üçün kritik komponentdir.'
+  answers:
+  - body: Sorğu dili və dashboard prosesində dəqiq analiz, aşkarlama və ya nəzarəti
+      təmin etmək
+    is_correct: true
+  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+    is_correct: false
+  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+    is_correct: false
+  - body: Şəbəkə izolyasiyasını ləğv etmək
+    is_correct: false
+- type: single
+  body: '''Sorğu dili və dashboard'' kontekstində ''vizualizasiya'' anlayışının əsas
+    rolu nədir?'
+  explanation: '''vizualizasiya'' Blue Team analizində və müdafiə prosesində düzgün
+    qərar vermək üçün kritik komponentdir.'
+  answers:
+  - body: Sorğu dili və dashboard prosesində dəqiq analiz, aşkarlama və ya nəzarəti
+      təmin etmək
+    is_correct: true
+  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+    is_correct: false
+  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+    is_correct: false
+  - body: Şəbəkə izolyasiyasını ləğv etmək
+    is_correct: false
+- type: single
+  body: '''Sorğu dili və dashboard'' kontekstində ''hesabat'' anlayışının əsas rolu
+    nədir?'
+  explanation: '''hesabat'' Blue Team analizində və müdafiə prosesində düzgün qərar
+    vermək üçün kritik komponentdir.'
+  answers:
+  - body: Sorğu dili və dashboard prosesində dəqiq analiz, aşkarlama və ya nəzarəti
+      təmin etmək
+    is_correct: true
+  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+    is_correct: false
+  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+    is_correct: false
+  - body: Şəbəkə izolyasiyasını ləğv etmək
+    is_correct: false
+- type: single
+  body: 'Sual 7: ''Sorğu dili və dashboard'' labında hansı təhlükəsizlik prinsipi
+    məcburidir?'
+  explanation: Bütün analizlər yalnız icazəli və izolyasiyalı lab daxilində, süni
+    dataset üzərində aparılır.
+  answers:
+  - body: Yalnız izolyasiyalı lab daxilində süni dataset ilə işləmək
+    is_correct: true
+  - body: Xarici sistemləri icazəsiz skan etmək
+    is_correct: false
+  - body: Real istifadəçi datalarını paylaşmaq
+    is_correct: false
+  - body: Konteynerə privileged rejimi vermək
+    is_correct: false
+- type: single
+  body: 'Sual 8: ''Sorğu dili və dashboard'' labında hansı təhlükəsizlik prinsipi
+    məcburidir?'
+  explanation: Bütün analizlər yalnız icazəli və izolyasiyalı lab daxilində, süni
+    dataset üzərində aparılır.
+  answers:
+  - body: Yalnız izolyasiyalı lab daxilində süni dataset ilə işləmək
+    is_correct: true
+  - body: Xarici sistemləri icazəsiz skan etmək
+    is_correct: false
+  - body: Real istifadəçi datalarını paylaşmaq
+    is_correct: false
+  - body: Konteynerə privileged rejimi vermək
+    is_correct: false

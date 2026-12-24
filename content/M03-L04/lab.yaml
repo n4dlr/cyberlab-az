@@ -1,0 +1,20 @@
+slug: m03-l04-powershell
+runtime: docker
+image: cyberlab/m03-windows-sim:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m03-l04-deobfuscate-4104
+  category: windows
+  difficulty: 2
+  points: 130
+  flag_mode: dynamic_hmac
+hints:
+  - cost: 10
+    body: "`ScriptBlock logging` və `UTF-16LE` Base64 bölmələrinə baxın."
+  - cost: 20
+    body: "`/lab/fixtures/ps_4104_obfuscated.json` içindəki `encoded_command` sahəsini Python-da `base64.b64decode(...).decode('utf-16-le')` ilə açın."
+  - cost: 30
+    body: "Açılmış flagı `/workspace/ps_report.json` (`decoded_command`, `flag`) və `/workspace/ps_audit.ps1` audit skriptini yazın."

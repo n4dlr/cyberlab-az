@@ -1,0 +1,103 @@
+pass_score: 70
+attempt_limit: 5
+questions:
+- type: single
+  body: '''Wi-Fi'' kontekstində ''802.11'' anlayışının düzgün rolu nədir?'
+  explanation: '''802.11'' icazəli pentest və müdafiə qiymətləndirməsində əsas komponentdir.'
+  answers:
+  - body: Wi-Fi prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''Wi-Fi'' kontekstində ''WPA2'' anlayışının düzgün rolu nədir?'
+  explanation: '''WPA2'' icazəli pentest və müdafiə qiymətləndirməsində əsas komponentdir.'
+  answers:
+  - body: Wi-Fi prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''Wi-Fi'' kontekstində ''WPA3'' anlayışının düzgün rolu nədir?'
+  explanation: '''WPA3'' icazəli pentest və müdafiə qiymətləndirməsində əsas komponentdir.'
+  answers:
+  - body: Wi-Fi prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''Wi-Fi'' kontekstində ''handshake'' anlayışının düzgün rolu nədir?'
+  explanation: '''handshake'' icazəli pentest və müdafiə qiymətləndirməsində əsas
+    komponentdir.'
+  answers:
+  - body: Wi-Fi prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''Wi-Fi'' kontekstində ''evil twin riski'' anlayışının düzgün rolu nədir?'
+  explanation: '''evil twin riski'' icazəli pentest və müdafiə qiymətləndirməsində
+    əsas komponentdir.'
+  answers:
+  - body: Wi-Fi prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''Wi-Fi'' kontekstində ''qorunma'' anlayışının düzgün rolu nədir?'
+  explanation: '''qorunma'' icazəli pentest və müdafiə qiymətləndirməsində əsas komponentdir.'
+  answers:
+  - body: Wi-Fi prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: 'Sual 7: ''Wi-Fi'' labında hansı etik qayda məcburidir?'
+  explanation: Hər bir Red Team testi yalnız yazılı icazəli scope və izolyasiyalı
+    lab daxilində aparılır.
+  answers:
+  - body: Yalnız icazəli scope və izolyasiyalı lab daxilində işləmək
+    is_correct: true
+  - body: Real şirkət sistemlərini icazəsiz skan etmək
+    is_correct: false
+  - body: Şəxsi dataları toplamaq və yaymaq
+    is_correct: false
+  - body: RoE qaydalarını nəzərə almamaq
+    is_correct: false
+- type: single
+  body: 'Sual 8: ''Wi-Fi'' labında hansı etik qayda məcburidir?'
+  explanation: Hər bir Red Team testi yalnız yazılı icazəli scope və izolyasiyalı
+    lab daxilində aparılır.
+  answers:
+  - body: Yalnız icazəli scope və izolyasiyalı lab daxilində işləmək
+    is_correct: true
+  - body: Real şirkət sistemlərini icazəsiz skan etmək
+    is_correct: false
+  - body: Şəxsi dataları toplamaq və yaymaq
+    is_correct: false
+  - body: RoE qaydalarını nəzərə almamaq
+    is_correct: false

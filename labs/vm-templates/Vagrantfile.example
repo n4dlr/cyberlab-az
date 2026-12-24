@@ -1,0 +1,16 @@
+# CyberLab AZ — İzolyasiyalı VM Template (Vagrant / libvirt / QEMU)
+# Bütün VM labları internet çıxışı olmayan private network-də işləyir.
+Vagrant.configure("2") do |config|
+  config.vm.box = ENV.fetch("CYBERLAB_VM_BOX", "generic/debian12")
+  config.vm.hostname = "cyberlab-vm"
+
+  config.vm.network "private_network",
+    ip: "10.99.0.10",
+    libvirt__forward_mode: "none"
+
+  config.vm.provider "libvirt" do |lv|
+    lv.memory = ENV.fetch("CYBERLAB_VM_RAM_MB", "1024").to_i
+    lv.cpus = ENV.fetch("CYBERLAB_VM_CPUS", "2").to_i
+    lv.nested = false
+  end
+end

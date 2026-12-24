@@ -1,0 +1,20 @@
+slug: m02-l05-tcp-udp
+runtime: docker
+image: cyberlab/m02-network:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m02-l05-tcp-stream-reassembly
+  category: network
+  difficulty: 2
+  points: 130
+  flag_mode: dynamic_hmac
+hints:
+  - cost: 10
+    body: "TCP axını (stream) və `tshark -z follow,tcp,ascii,0` nümunəsinə baxın."
+  - cost: 20
+    body: "`tshark -r /lab/fixtures/tcp_stream.pcap -q -z follow,tcp,ascii,0` icra edin."
+  - cost: 30
+    body: "Çıxan `CYBERLAB-TCP-...` flagını `/workspace/tcp_flag.txt` faylına yazın və `nc` klient-server sınağınızın nəticəsini `/workspace/nc_echo.txt` faylında saxlayın."

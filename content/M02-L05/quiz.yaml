@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "TCP 3-yollu əl sıxmanın (3-Way Handshake) düzgün ardıcıllığı hansıdır?"
+    explanation: "Klient `SYN` göndərir, server `SYN-ACK` qaytarır, klient `ACK` ilə təsdiqləyir."
+    answers:
+      - body: "SYN -> SYN-ACK -> ACK"
+        is_correct: true
+      - body: "ACK -> FIN -> RST"
+        is_correct: false
+      - body: "SYN -> RST -> FIN"
+        is_correct: false
+      - body: "UDP -> TCP -> ACK"
+        is_correct: false
+
+  - type: single
+    body: "Klient açıq olmayan (lakin firewall tərəfindən drop edilməyən) TCP portuna `SYN` göndərdikdə server hansı bayraqla cavab verir?"
+    explanation: "Bağlı port dərhal `RST` (Reset) paketi qaytarır (`CLOSED` vəziyyəti)."
+    answers:
+      - body: "RST"
+        is_correct: true
+      - body: "SYN-ACK"
+        is_correct: false
+      - body: "PSH"
+        is_correct: false
+      - body: "URG"
+        is_correct: false
+
+  - type: single
+    body: "Firewall gələn `SYN` paketini səssizcə `DROP` etdikdə port skaneri portu hansı vəziyyətdə görür?"
+    explanation: "Cavab gəlmədiyi və timeout baş verdiyi üçün port `filtered` kimi qiymətləndirilir."
+    answers:
+      - body: "filtered"
+        is_correct: true
+      - body: "open"
+        is_correct: false
+      - body: "closed"
+        is_correct: false
+      - body: "established"
+        is_correct: false
+
+  - type: single
+    body: "TCP başlığında `Window Size` sahəsi nəyi idarə edir?"
+    explanation: "Window Size alıcının təsdiq gözləmədən qəbul edə biləcəyi bufer ölçüsünü (Flow Control) bildirir."
+    answers:
+      - body: "Axın nəzarətini (Flow Control) — alıcının qəbul buferinin tutumunu"
+        is_correct: true
+      - body: "DNS keşinin TTL müddətini"
+        is_correct: false
+      - body: "TLS sertifikatının açar uzunluğunu"
+        is_correct: false
+      - body: "MAC ünvanının yenilənməsini"
+        is_correct: false
+
+  - type: single
+    body: "SYN Flood (DoS) hücumuna qarşı Linux kernelində əsas müdafiə parametri hansıdır?"
+    explanation: "`net.ipv4.tcp_syncookies=1` yarımçıq bağlantılar üçün server RAM-da növbə saxlamadan kriptoqrafik cookie hesablayır."
+    answers:
+      - body: "net.ipv4.tcp_syncookies=1"
+        is_correct: true
+      - body: "net.ipv4.ip_forward=1"
+        is_correct: false
+      - body: "fs.suid_dumpable=1"
+        is_correct: false
+      - body: "kernel.sysrq=1"
+        is_correct: false
+
+  - type: single
+    body: "UDP protokolunun TCP-dən əsas fərqi hansıdır?"
+    explanation: "UDP bağlantısızdır (handshake yoxdur), başlıq kiçikdir (8 bayt) və çatdırılma zəmanəti vermir."
+    answers:
+      - body: "Bağlantısızdır, 3-yollu handshake etmir və çatdırılma zəmanəti yoxdur"
+        is_correct: true
+      - body: "Həmişə TLS ilə şifrələnir"
+        is_correct: false
+      - body: "Yalnız port 80-də işləyir"
+        is_correct: false
+      - body: "Hər paketdən sonra ACK tələb edir"
+        is_correct: false
+
+  - type: single
+    body: "`tshark` ilə PCAP faylında 0-cı TCP axınını oxunaqlı ASCII kimi birləşdirmək üçün hansı parametr işlədilir?"
+    explanation: "`-z follow,tcp,ascii,0` verilmiş TCP stream-in bütün payload-larını ardıcıl birləşdirib çap edir."
+    answers:
+      - body: "`-z follow,tcp,ascii,0`"
+        is_correct: true
+      - body: "`-Y arp`"
+        is_correct: false
+      - body: "`-i any`"
+        is_correct: false
+      - body: "`-c 1`"
+        is_correct: false
+
+  - type: single
+    body: "`nc -l -p 4455` əmri nə iş görür?"
+    explanation: "`-l` (listen) netcat-ı 4455 TCP portunda dinləyən server rejiminə keçirir."
+    answers:
+      - body: "TCP 4455 portunda gələn bağlantıları dinləyir"
+        is_correct: true
+      - body: "4455 portunu bağlayır"
+        is_correct: false
+      - body: "Bütün DNS sorğularını bloklayır"
+        is_correct: false
+      - body: "RAM dump alır"
+        is_correct: false

@@ -1,0 +1,107 @@
+pass_score: 70
+attempt_limit: 5
+questions:
+- type: single
+  body: '''EDR və XDR'' kontekstində ''sensor'' anlayışının əsas rolu nədir?'
+  explanation: '''sensor'' Blue Team analizində və müdafiə prosesində düzgün qərar
+    vermək üçün kritik komponentdir.'
+  answers:
+  - body: EDR və XDR prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin etmək
+    is_correct: true
+  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+    is_correct: false
+  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+    is_correct: false
+  - body: Şəbəkə izolyasiyasını ləğv etmək
+    is_correct: false
+- type: single
+  body: '''EDR və XDR'' kontekstində ''davranış analizi'' anlayışının əsas rolu nədir?'
+  explanation: '''davranış analizi'' Blue Team analizində və müdafiə prosesində düzgün
+    qərar vermək üçün kritik komponentdir.'
+  answers:
+  - body: EDR və XDR prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin etmək
+    is_correct: true
+  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+    is_correct: false
+  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+    is_correct: false
+  - body: Şəbəkə izolyasiyasını ləğv etmək
+    is_correct: false
+- type: single
+  body: '''EDR və XDR'' kontekstində ''izolyasiya'' anlayışının əsas rolu nədir?'
+  explanation: '''izolyasiya'' Blue Team analizində və müdafiə prosesində düzgün qərar
+    vermək üçün kritik komponentdir.'
+  answers:
+  - body: EDR və XDR prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin etmək
+    is_correct: true
+  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+    is_correct: false
+  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+    is_correct: false
+  - body: Şəbəkə izolyasiyasını ləğv etmək
+    is_correct: false
+- type: single
+  body: '''EDR və XDR'' kontekstində ''exclusion riski'' anlayışının əsas rolu nədir?'
+  explanation: '''exclusion riski'' Blue Team analizində və müdafiə prosesində düzgün
+    qərar vermək üçün kritik komponentdir.'
+  answers:
+  - body: EDR və XDR prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin etmək
+    is_correct: true
+  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+    is_correct: false
+  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+    is_correct: false
+  - body: Şəbəkə izolyasiyasını ləğv etmək
+    is_correct: false
+- type: single
+  body: '''EDR və XDR'' kontekstində ''korrelyasiya'' anlayışının əsas rolu nədir?'
+  explanation: '''korrelyasiya'' Blue Team analizində və müdafiə prosesində düzgün
+    qərar vermək üçün kritik komponentdir.'
+  answers:
+  - body: EDR və XDR prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin etmək
+    is_correct: true
+  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+    is_correct: false
+  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+    is_correct: false
+  - body: Şəbəkə izolyasiyasını ləğv etmək
+    is_correct: false
+- type: single
+  body: 'Sual 6: ''EDR və XDR'' labında hansı təhlükəsizlik prinsipi məcburidir?'
+  explanation: Bütün analizlər yalnız icazəli və izolyasiyalı lab daxilində, süni
+    dataset üzərində aparılır.
+  answers:
+  - body: Yalnız izolyasiyalı lab daxilində süni dataset ilə işləmək
+    is_correct: true
+  - body: Xarici sistemləri icazəsiz skan etmək
+    is_correct: false
+  - body: Real istifadəçi datalarını paylaşmaq
+    is_correct: false
+  - body: Konteynerə privileged rejimi vermək
+    is_correct: false
+- type: single
+  body: 'Sual 7: ''EDR və XDR'' labında hansı təhlükəsizlik prinsipi məcburidir?'
+  explanation: Bütün analizlər yalnız icazəli və izolyasiyalı lab daxilində, süni
+    dataset üzərində aparılır.
+  answers:
+  - body: Yalnız izolyasiyalı lab daxilində süni dataset ilə işləmək
+    is_correct: true
+  - body: Xarici sistemləri icazəsiz skan etmək
+    is_correct: false
+  - body: Real istifadəçi datalarını paylaşmaq
+    is_correct: false
+  - body: Konteynerə privileged rejimi vermək
+    is_correct: false
+- type: single
+  body: 'Sual 8: ''EDR və XDR'' labında hansı təhlükəsizlik prinsipi məcburidir?'
+  explanation: Bütün analizlər yalnız icazəli və izolyasiyalı lab daxilində, süni
+    dataset üzərində aparılır.
+  answers:
+  - body: Yalnız izolyasiyalı lab daxilində süni dataset ilə işləmək
+    is_correct: true
+  - body: Xarici sistemləri icazəsiz skan etmək
+    is_correct: false
+  - body: Real istifadəçi datalarını paylaşmaq
+    is_correct: false
+  - body: Konteynerə privileged rejimi vermək
+    is_correct: false

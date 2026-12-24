@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "OSI modelində IP ünvanı və marşrutlama (Routing) hansı qata aiddir?"
+    explanation: "IP ünvanlaması və router-lər L3 (Network — Şəbəkə) qatında işləyir."
+    answers:
+      - body: "3-cü qat (Network)"
+        is_correct: true
+      - body: "2-ci qat (Data Link)"
+        is_correct: false
+      - body: "4-cü qat (Transport)"
+        is_correct: false
+      - body: "7-ci qat (Application)"
+        is_correct: false
+
+  - type: single
+    body: "TCP/UDP və port nömrələri hansı OSI qatında yerləşir?"
+    explanation: "Transport (L4) qatı TCP/UDP protokolları və 0–65535 portları ilə proseslər arası əlaqəni təmin edir."
+    answers:
+      - body: "4-cü qat (Transport)"
+        is_correct: true
+      - body: "1-ci qat (Physical)"
+        is_correct: false
+      - body: "2-ci qat (Data Link)"
+        is_correct: false
+      - body: "3-cü qat (Network)"
+        is_correct: false
+
+  - type: single
+    body: "Enkapsulyasiya zamanı məlumat L4 (Transport) qatında TCP ilə büküldükdə PDU nə adlanır?"
+    explanation: "L4 TCP PDU = Segment, L4 UDP PDU = Datagram, L3 = Packet, L2 = Frame."
+    answers:
+      - body: "Segment"
+        is_correct: true
+      - body: "Frame"
+        is_correct: false
+      - body: "Packet"
+        is_correct: false
+      - body: "Bit"
+        is_correct: false
+
+  - type: single
+    body: "MAC ünvanı neçə bitdən ibarətdir və hansı qatda işləyir?"
+    explanation: "MAC ünvanı 48-bitdir (6 bayt) və L2 (Data Link) qatında istifadə olunur."
+    answers:
+      - body: "48 bit, L2 (Data Link)"
+        is_correct: true
+      - body: "32 bit, L3 (Network)"
+        is_correct: false
+      - body: "128 bit, L4 (Transport)"
+        is_correct: false
+      - body: "16 bit, L7 (Application)"
+        is_correct: false
+
+  - type: single
+    body: "`ss -tulnp` əmrində `-l` və `-n` bayraqları birlikdə nə göstərir?"
+    explanation: "`-l` dinləyən (`LISTEN`) soketləri seçir, `-n` isə DNS/servis adı yerinə rəqəmsal IP və port göstərir."
+    answers:
+      - body: "Dinləyən soketləri ad həlli etmədən rəqəmsal IP və portla"
+        is_correct: true
+      - body: "Yalnız kəsilmiş bağlantıları"
+        is_correct: false
+      - body: "Disk fayllarının inode siyahısını"
+        is_correct: false
+      - body: "Yalnız IPv6 marşrutlarını"
+        is_correct: false
+
+  - type: single
+    body: "Well-known (standart sistem) portlarının diapazonu hansıdır?"
+    explanation: "0–1023 arası portlar (22, 53, 80, 443) well-known portlardır."
+    answers:
+      - body: "0–1023"
+        is_correct: true
+      - body: "1024–49151"
+        is_correct: false
+      - body: "49152–65535"
+        is_correct: false
+      - body: "65536–99999"
+        is_correct: false
+
+  - type: single
+    body: "Şəbəkə soketi (Socket) anlayışı nədən ibarətdir?"
+    explanation: "Socket əlaqənin son nöqtəsidir: Protokol + IP ünvanı + Port nömrəsi."
+    answers:
+      - body: "IP ünvanı və port nömrəsinin (və protokolun) birləşməsi"
+        is_correct: true
+      - body: "Yalnız MAC ünvanı"
+        is_correct: false
+      - body: "Yalnız DNS adı"
+        is_correct: false
+      - body: "Fiziki RJ-45 kabeli"
+        is_correct: false
+
+  - type: single
+    body: "`tshark -r capture.pcap -V` əmrində `-V` nə edir?"
+    explanation: "`-V` bütün protokol qatlarının (Frame, Ethernet, IP, TCP/UDP, Payload) detallı ağacını açır."
+    answers:
+      - body: "Paketin bütün qatlarını detallı (verbose) şəkildə çap edir"
+        is_correct: true
+      - body: "PCAP faylını silir"
+        is_correct: false
+      - body: "Yalnız HTTP versiyasını göstərir"
+        is_correct: false
+      - body: "Şəbəkə interfeysini söndürür"
+        is_correct: false

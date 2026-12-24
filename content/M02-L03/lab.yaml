@@ -1,0 +1,20 @@
+slug: m02-l03-ethernet-arp-vlan
+runtime: docker
+image: cyberlab/m02-network:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m02-l03-arp-anomaly
+  category: network
+  difficulty: 2
+  points: 130
+  flag_mode: dynamic_hmac
+hints:
+  - cost: 10
+    body: "`ARP` alt mövzusuna və `tshark -Y arp` filtrinə baxın."
+  - cost: 20
+    body: "`tshark -r /lab/fixtures/arp_anomaly.pcap -Y arp` ilə `10.50.0.1` IP-sinin neçə fərqli MAC ünvanına bağlandığını yoxlayın."
+  - cost: 30
+    body: "Sonrakı saxta MAC ünvanını (`spoofed_mac`) və sonrakı paketdəki `flag` dəyərini `/workspace/arp_audit.json` faylına yazın."

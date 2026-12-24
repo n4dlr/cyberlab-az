@@ -1,0 +1,20 @@
+slug: m05-l05-cloud-containers
+runtime: docker
+image: cyberlab/m05-security:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m05-l05-open-bucket
+  category: security
+  difficulty: 2
+  points: 140
+  flag_mode: dynamic_hmac
+hints:
+  - cost: 10
+    body: "`Obyekt saxlama` (S3) və `Image skan` bölmələrinə baxın."
+  - cost: 20
+    body: "`/lab/fixtures/image_sbom.json` içində `CRITICAL` zəifliyi və `/lab/fixtures/s3_buckets.json` içində `public_read: true` bucket-i tapın."
+  - cost: 30
+    body: "Açıq bucket-dəki obyektin flagını və `CRITICAL` CVE kodunu `/workspace/cloud_report.json` (`open_bucket`, `critical_cve`, `flag`) yazın."

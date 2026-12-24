@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "CIA üçlüyündə məlumatın icazəsiz dəyişdirilməməsini təmin edən prinsip hansıdır?"
+    explanation: "Integrity (Bütövlük) məlumatın dəyişdirilmədən düzgün qalmasını təmin edir (HMAC, SHA256, imza)."
+    answers:
+      - body: "Integrity (Bütövlük)"
+        is_correct: true
+      - body: "Confidentiality (Məxfilik)"
+        is_correct: false
+      - body: "Availability (Əlçatanlıq)"
+        is_correct: false
+      - body: "Deterrence"
+        is_correct: false
+
+  - type: single
+    body: "Ransomware hücumundan sonra sistemləri təmiz ehtiyat nüsxədən (Backup) bərpa etmək hansı kontrol növünə aiddir?"
+    explanation: "Backup bərpası baş vermiş hadisədən sonra sistemi normal işə qaytaran **Corrective** kontroldur."
+    answers:
+      - body: "Corrective (Bərpaedici)"
+        is_correct: true
+      - body: "Preventive (Qabaqlayıcı)"
+        is_correct: false
+      - body: "Deterrent"
+        is_correct: false
+      - body: "Transfer"
+        is_correct: false
+
+  - type: single
+    body: "SIEM alertləri və IDS sensorları hansı kontrol kateqoriyasına daxildir?"
+    explanation: "Hadisəni baş verdiyi anda və ya sonra aşkarlayan sistemlər **Detective** kontrollardır."
+    answers:
+      - body: "Detective (Aşkarlayıcı)"
+        is_correct: true
+      - body: "Preventive"
+        is_correct: false
+      - body: "Avoidance"
+        is_correct: false
+      - body: "Physical lock"
+        is_correct: false
+
+  - type: single
+    body: "Kibertəhlükəsizlikdə kəmiyyət/keyfiyyət risk qiymətləndirməsinin əsas düsturu hansıdır?"
+    explanation: "Risk hadisənin baş vermə ehtimalı (Likelihood) ilə biznesə təsirinin (Impact) hasilidir."
+    answers:
+      - body: "Risk = Ehtimal (Likelihood) × Təsir (Impact)"
+        is_correct: true
+      - body: "Risk = CPU + RAM"
+        is_correct: false
+      - body: "Risk = CIA / Hash"
+        is_correct: false
+      - body: "Risk = Firewall - VPN"
+        is_correct: false
+
+  - type: single
+    body: "Şirkət riskli əməliyyatı kiber-sığorta müqaviləsi ilə maliyyə cəhətdən sığorta şirkətinə ötürürsə, bu hansı risk cavabıdır?"
+    explanation: "Riskin maliyyə yükünü üçüncü tərəfə (sığortaya) ötürmək **Risk Transfer** adlanır."
+    answers:
+      - body: "Risk Transfer (Ötürmə)"
+        is_correct: true
+      - body: "Risk Avoidance (Qaçma)"
+        is_correct: false
+      - body: "Risk Acceptance"
+        is_correct: false
+      - body: "Risk Ignorance"
+        is_correct: false
+
+  - type: single
+    body: "DDoS hücumu nəticəsində veb saytın açılmaması CIA üçlüyünün hansı prinsipini pozur?"
+    explanation: "Xidmətin istifadəçilər üçün əlçatmaz olması **Availability (Əlçatanlıq)** prinsipinin pozulmasıdır."
+    answers:
+      - body: "Availability (Əlçatanlıq)"
+        is_correct: true
+      - body: "Confidentiality"
+        is_correct: false
+      - body: "Integrity"
+        is_correct: false
+      - body: "Non-repudiation"
+        is_correct: false
+
+  - type: single
+    body: "Təhdidin istifadə edə biləcəyi sistem boşluğu və ya yanlış konfiqurasiya nə adlanır?"
+    explanation: "Vulnerability (Zəiflik) təhdid aktoru tərəfindən istismar oluna bilən boşluqdur."
+    answers:
+      - body: "Zəiflik (Vulnerability)"
+        is_correct: true
+      - body: "Aktiv (Asset)"
+        is_correct: false
+      - body: "Kontrol"
+        is_correct: false
+      - body: "Playbook"
+        is_correct: false
+
+  - type: single
+    body: "Girişdə MFA (Multi-Factor Authentication) tələb etmək hansı kontrol növüdür?"
+    explanation: "MFA icazəsiz girişin baş verməsinin qarşısını əvvəlcədən aldığı üçün **Preventive** kontroldur."
+    answers:
+      - body: "Preventive (Qabaqlayıcı)"
+        is_correct: true
+      - body: "Corrective"
+        is_correct: false
+      - body: "Detective"
+        is_correct: false
+      - body: "Recovery"
+        is_correct: false

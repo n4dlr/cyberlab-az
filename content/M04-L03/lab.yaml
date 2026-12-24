@@ -1,0 +1,20 @@
+slug: m04-l03-sql-queries
+runtime: docker
+image: cyberlab/m04-dev:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m04-l03-join-flag
+  category: programming
+  difficulty: 2
+  points: 130
+  flag_mode: dynamic_hmac
+hints:
+  - cost: 10
+    body: "`INNER JOIN`, `GROUP BY` və `parametrli sorğu` bölmələrinə baxın."
+  - cost: 20
+    body: "`sqlite3 /lab/fixtures/company.db` daxilində `.tables` və `.schema` ilə cədvəlləri görün."
+  - cost: 30
+    body: "`users`, `departments` və `secrets` cədvəllərini `JOIN` edib `departments.name = 'BlueTeam'`, `users.active = 1`, `users.is_lead = 1` olan sətrin flagını və cəmi aktiv istifadəçi sayını `/workspace/sql_report.json` faylına yazın."

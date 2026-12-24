@@ -1,0 +1,20 @@
+slug: m02-l02-subnetting-ipv6
+runtime: docker
+image: cyberlab/m02-network:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m02-l02-subnet-host-flag
+  category: network
+  difficulty: 2
+  points: 130
+  flag_mode: dynamic_hmac
+hints:
+  - cost: 10
+    body: "CIDR, broadcast və Python `ipaddress` moduluna baxın."
+  - cost: 20
+    body: "`ipaddress.ip_network('10.42.8.0/24').subnets(new_prefix=26)` ilə 4 alt şəbəkəni hesablayın."
+  - cost: 30
+    body: "`/lab/fixtures/hosts_targets.json` içində `10.42.8.128/26` şəbəkəsinə aid olan hostu tapıb `/workspace/subnet_plan.json` yazın."

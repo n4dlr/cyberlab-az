@@ -1,0 +1,22 @@
+slug: m12-l03-lab
+runtime: docker
+image: cyberlab/m10-blueteam:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m12-l03
+  category: forensics
+  difficulty: 3
+  points: 175
+  flag_mode: dynamic_hmac
+hints:
+- cost: 10
+  body: '''NTFS MFT'' və ''silinmiş fayl'' alt mövzularını yenidən nəzərdən keçirin.'
+- cost: 20
+  body: '`ls -la /lab/fixtures` ilə fayllara baxıb `strings /lab/fixtures/disk_slice.raw`
+    əmrini sınayın.'
+- cost: 30
+  body: Tapdığınız konkret dəyəri `/lab/workspace/answer.txt` faylına yazıb 'Yoxla
+    (Verify)' düyməsini sıxın.

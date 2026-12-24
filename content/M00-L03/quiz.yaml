@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "MBR (Master Boot Record) diskin harasında yerləşir və ölçüsü nə qədərdir?"
+    explanation: "MBR diskin ilk sektorunda (LBA 0) yerləşir və cəmi 512 baytdır (446 boot kod + 64 bölmə cədvəli + 2 bayt 0x55AA)."
+    answers:
+      - body: "Diskin ilk sektorunda, 512 bayt"
+        is_correct: true
+      - body: "Diskin son sektorunda, 4096 bayt"
+        is_correct: false
+      - body: "FAT32 ESP bölməsində, 100 MB"
+        is_correct: false
+      - body: "Yalnız RAM-da, 64 KB"
+        is_correct: false
+
+  - type: single
+    body: "UEFI Secure Boot-un əsas təhlükəsizlik funksiyası nədir?"
+    explanation: "Secure Boot yalnız etibarlı (db açarı ilə imzalanmış və dbx-də qadağan edilməmiş) bootloader və kernelin işə düşməsinə icazə verir."
+    answers:
+      - body: "Yalnız kriptoqrafik imzası etibarlı olan boot komponentlərinin icrasına icazə vermək"
+        is_correct: true
+      - body: "İstifadəçi parollarını Argon2id ilə hash etmək"
+        is_correct: false
+      - body: "Diskdəki bütün faylları avtomatik zip etmək"
+        is_correct: false
+      - body: "Şəbəkə firewall qaydalarını konfiqurasiya etmək"
+        is_correct: false
+
+  - type: single
+    body: "2 TB-dan böyük diskləri və 128-ə qədər bölməni CRC32 bütövlük yoxlaması ilə dəstəkləyən standart hansıdır?"
+    explanation: "GPT (GUID Partition Table) 2 TB limitini aradan qaldırır, ehtiyat başlıq və CRC32 yoxlaması saxlayır."
+    answers:
+      - body: "GPT (GUID Partition Table)"
+        is_correct: true
+      - body: "MBR (Master Boot Record)"
+        is_correct: false
+      - body: "POST"
+        is_correct: false
+      - body: "DMA"
+        is_correct: false
+
+  - type: single
+    body: "Linux kerneli işə düşdükdən sonra istifadəçi fəzasında başlatdığı ilk prosesin PID dəyəri nədir?"
+    explanation: "init (və ya systemd) həmişə PID 1 olaraq işə düşür və bütün digər istifadəçi proseslərinin əcdadıdır."
+    answers:
+      - body: "1"
+        is_correct: true
+      - body: "0"
+        is_correct: false
+      - body: "1000"
+        is_correct: false
+      - body: "255"
+        is_correct: false
+
+  - type: single
+    body: "Bootloader-in (məsələn GRUB2) əsas vəzifəsi nədir?"
+    explanation: "Bootloader diskdən OS kernelini və initramfs-i RAM-a yükləyir və kernelə başlanğıc parametrlərini ötürür."
+    answers:
+      - body: "OS kernelini və initramfs-i yaddaşa yükləyib icraya başlamaq"
+        is_correct: true
+      - body: "CPU-nun daxili L1 keşini təmizləmək"
+        is_correct: false
+      - body: "TLS sertifikatı imzalamaq"
+        is_correct: false
+      - body: "DNS sorğularını cavablandırmaq"
+        is_correct: false
+
+  - type: single
+    body: "GRUB menyusu parol ilə qorunmadıqda fiziki girişi olan hücumçu nə edə bilər?"
+    explanation: "Kernel parametrlərinə `init=/bin/sh` və ya `rw` əlavə etməklə parolsuz tək-istifadəçi root shell əldə edə bilər."
+    answers:
+      - body: "Kernel parametrlərini redaktə edib `init=/bin/sh` ilə root shell ala bilər"
+        is_correct: true
+      - body: "CPU nüvələrinin sayını artıra bilər"
+        is_correct: false
+      - body: "Monitorun parlaqlığını məcburi sıfırlayar"
+        is_correct: false
+      - body: "TPM çipini fiziki olaraq dəyişər"
+        is_correct: false
+
+  - type: single
+    body: "UEFI sistemlərində `.efi` bootloader faylları adətən hansı bölmədə saxlanılır?"
+    explanation: "EFI System Partition (ESP) FAT32 formatlı bölmədir və Linux-da adətən `/boot/efi` nöqtəsinə qoşulur."
+    answers:
+      - body: "ESP (EFI System Partition)"
+        is_correct: true
+      - body: "Swap bölməsi"
+        is_correct: false
+      - body: "/tmp tmpfs"
+        is_correct: false
+      - body: "L3 CPU Cache"
+        is_correct: false
+
+  - type: single
+    body: "Secure Boot-da ləğv edilmiş (təhlükəli/zəif) bootloader imzalarının qara siyahısı harada saxlanır?"
+    explanation: "`dbx` (Forbidden Signature Database) etibarsız elan edilmiş imzaları və hash-ləri bloklayır."
+    answers:
+      - body: "dbx verilənlər bazasında"
+        is_correct: true
+      - body: "/etc/hosts faylında"
+        is_correct: false
+      - body: "MBR 446-cı baytında"
+        is_correct: false
+      - body: "Swap faylında"
+        is_correct: false

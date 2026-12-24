@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "AES şifrələmə rejimində niyə `ECB` rejimi istifadə edilməməlidir?"
+    explanation: "ECB eyni açıq mətn bloklarını eyni şifrəli bloka çevirir və məlumatdakı naxışları gizlətmir."
+    answers:
+      - body: "Eyni blokları eyni cür şifrələdiyi üçün naxışları sızdırır (AEAD olan GCM istifadə edilməlidir)"
+        is_correct: true
+      - body: "Çox yavaş olduğu üçün"
+        is_correct: false
+      - body: "Yalnız 8 simvol qəbul etdiyi üçün"
+        is_correct: false
+      - body: "Asimmetrik açar tələb etdiyi üçün"
+        is_correct: false
+
+  - type: single
+    body: "İstifadəçi parollarını verilənlər bazasında saxlamaq üçün hansı alqoritm ən uyğundur?"
+    explanation: "Argon2id yaddaş-çətin (memory-hard) və GPU/ASIC qırma hücumlarına qarşı davamlıdır."
+    answers:
+      - body: "Argon2id (unikal Salt ilə)"
+        is_correct: true
+      - body: "Xalis SHA-256 (saltsız)"
+        is_correct: false
+      - body: "Base64"
+        is_correct: false
+      - body: "MD5"
+        is_correct: false
+
+  - type: single
+    body: "Parol hash-inə unikal təsadüfi `Salt` əlavə edilməsi nəyin qarşısını alır?"
+    explanation: "Salt eyni parolların fərqli hash verməsini təmin edir və əvvəlcədən hesablanmış Rainbow Table hücumlarını yararsız edir."
+    answers:
+      - body: "Rainbow Table (əvvəlcədən hesablanmış hash cədvəli) hücumlarının və eyni parolların görünməsinin"
+        is_correct: true
+      - body: "TLS handshake-in"
+        is_correct: false
+      - body: "Disk dolmasının"
+        is_correct: false
+      - body: "XSS hücumunun"
+        is_correct: false
+
+  - type: single
+    body: "Mesajın həm bütövlüyünü, həm də gizli paylaşılma açarı ilə doğruluğunu yoxlayan mexanizm hansıdır?"
+    explanation: "`HMAC` (məs. HMAC-SHA256) gizli açar + hash birləşməsi ilə mesajın dəyişdirilmədiyini sübut edir."
+    answers:
+      - body: "HMAC (məs. HMAC-SHA256)"
+        is_correct: true
+      - body: "Base64"
+        is_correct: false
+      - body: "CRC32"
+        is_correct: false
+      - body: "ROT13"
+        is_correct: false
+
+  - type: single
+    body: "Rəqəmsal imzada (Digital Signature) sənədi hansı açarla imzalayırlar və hamı hansı açarla yoxlayır?"
+    explanation: "Müəllif öz **Private Key**-i ilə imzalayır, alıcılar isə müəllifin **Public Key**-i ilə imzanı doğrulayır."
+    answers:
+      - body: "Private Key ilə imzalanır, Public Key ilə yoxlanılır"
+        is_correct: true
+      - body: "Public Key ilə imzalanır, Private Key ilə yoxlanılır"
+        is_correct: false
+      - body: "Hər ikisi Base64 ilə açılır"
+        is_correct: false
+      - body: "Açar tələb olunmur"
+        is_correct: false
+
+  - type: single
+    body: "ECC (Elliptic Curve Cryptography) RSA ilə müqayisədə hansı üstünlüyü verir?"
+    explanation: "256-bit ECC təxminən 3072-bit RSA səviyyəsində təhlükəsizlik verir, lakin daha kiçik açar və daha yüksək sürətlə işləyir."
+    answers:
+      - body: "Çox kiçik açar ölçüsü ilə eyni təhlükəsizlik səviyyəsini və yüksək sürəti"
+        is_correct: true
+      - body: "Şifrələməsiz işləməyi"
+        is_correct: false
+      - body: "Private açara ehtiyac olmamasını"
+        is_correct: false
+      - body: "Yalnız XOR əməliyyatından istifadə etməsini"
+        is_correct: false
+
+  - type: single
+    body: "PKI sistemində serverin X.509 sertifikatının etibarlılığını təsdiqləyən imza qurumu nə adlanır?"
+    explanation: "CA (Certificate Authority) server sertifikatını öz kök/aralıq açarı ilə imzalayır."
+    answers:
+      - body: "CA (Certificate Authority)"
+        is_correct: true
+      - body: "DHCP Relay"
+        is_correct: false
+      - body: "ARP Cache"
+        is_correct: false
+      - body: "MBR"
+        is_correct: false
+
+  - type: single
+    body: "Kriptoqrafik açar və ya token yaratmaq üçün Python-da `random` modulunun əvəzinə hansı modul işlədilməlidir?"
+    explanation: "`random` proqnozlaşdırıla bilən PRNG-dir; kriptoqrafik təsadüfilik üçün `secrets` (`os.urandom`) məcburidir."
+    answers:
+      - body: "`secrets` (CSPRNG)"
+        is_correct: true
+      - body: "`math`"
+        is_correct: false
+      - body: "`time`"
+        is_correct: false
+      - body: "`pickle`"
+        is_correct: false

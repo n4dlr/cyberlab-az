@@ -1,0 +1,20 @@
+slug: m01-l02-text-processing
+runtime: docker
+image: cyberlab/m01-linux:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m01-l02-log-filter-flag
+  category: linux
+  difficulty: 2
+  points: 120
+  flag_mode: dynamic_hmac
+hints:
+  - cost: 10
+    body: "`grep`, `awk`, `sort` və `uniq -c` alt mövzularına baxın."
+  - cost: 20
+    body: "`grep AUTH_FAIL /lab/fixtures/events.log | awk ... | sort | uniq -c | sort -nr` zəncirini qurun."
+  - cost: 30
+    body: "`grep -Eo 'SECRET_TOKEN=[A-Z0-9-]+'` ilə tokeni çıxarıb `/workspace/extracted_flag.txt` faylına, IP və sayını `/workspace/log_summary.json` faylına yazın."

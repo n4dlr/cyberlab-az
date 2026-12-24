@@ -1,0 +1,20 @@
+slug: m03-l01-windows-arch
+runtime: docker
+image: cyberlab/m03-windows-sim:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m03-l01-ads-hidden-stream
+  category: windows
+  difficulty: 2
+  points: 130
+  flag_mode: dynamic_hmac
+hints:
+  - cost: 10
+    body: "`NTFS`, `SID` və `ADS` alt mövzularına baxın."
+  - cost: 20
+    body: "`python3 /lab/fixtures/ntfs_sim.py --list` icra edərək fayl və axınları görün."
+  - cost: 30
+    body: "`notes.txt:secret_ads` axınındakı flagı və `SYSTEM` SID-ni (`/lab/fixtures/ntfs_meta.json`) oxuyub `/workspace/win_arch_report.json` yazın."

@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "Marşrutlama cədvəlində eyni IP üçün həm `/16`, həm `/24`, həm də `0.0.0.0/0` uyğun gələrsə, router hansını seçir?"
+    explanation: "Router həmişə **Longest Prefix Match** qaydası ilə ən spesifik (ən uzun) prefiksi (`/24`) seçir."
+    answers:
+      - body: "`/24` marşrutunu (Longest Prefix Match)"
+        is_correct: true
+      - body: "`0.0.0.0/0` marşrutunu"
+        is_correct: false
+      - body: "`/16` marşrutunu"
+        is_correct: false
+      - body: "Təsadüfi birini"
+        is_correct: false
+
+  - type: single
+    body: "Çoxlu daxili özəl IP-nin tək bir ictimai IP və fərqli port nömrələri ilə xaricə çıxması necə adlanır?"
+    explanation: "PAT (Port Address Translation) və ya NAT Overload mənbə portlarını dəyişərək tək IP-ni paylaşmağa imkan verir."
+    answers:
+      - body: "PAT (Port Address Translation / NAT Overload)"
+        is_correct: true
+      - body: "Statik ARP"
+        is_correct: false
+      - body: "STP Root Bridge"
+        is_correct: false
+      - body: "Zone Transfer"
+        is_correct: false
+
+  - type: single
+    body: "`traceroute` aləti yol boyundakı router-ləri aşkarlamaq üçün IP paketinin hansı sahəsindən istifadə edir?"
+    explanation: "`traceroute` TTL (Time To Live) dəyərini 1-dən başlayaraq artırır və hər hopda ICMP Time Exceeded cavabını tutur."
+    answers:
+      - body: "TTL (Time To Live) sahəsini 1-dən başlayaraq artırmaqla"
+        is_correct: true
+      - body: "MAC ünvanını dəyişməklə"
+        is_correct: false
+      - body: "DNS TXT qeydlərini oxumaqla"
+        is_correct: false
+      - body: "Base64 kodlaşdırması ilə"
+        is_correct: false
+
+  - type: single
+    body: "Linux maşınının iki interfeys arasında paket yönləndirməsi (Router funksiyası) üçün hansı kernel parametri `1` olmalıdır?"
+    explanation: "`net.ipv4.ip_forward=1` IPv4 forwarding-i aktivləşdirir."
+    answers:
+      - body: "net.ipv4.ip_forward=1"
+        is_correct: true
+      - body: "fs.protected_symlinks=1"
+        is_correct: false
+      - body: "vm.swappiness=1"
+        is_correct: false
+      - body: "kernel.randomize_va_space=1"
+        is_correct: false
+
+  - type: single
+    body: "Daxili şəbəkədəki `10.10.1.50:80` veb serverini xaricdən gələn `443` portuna yönləndirmək üçün hansı NAT növü işlədilir?"
+    explanation: "Gələn paketin hədəf IP/portunu dəyişmək **DNAT (Destination NAT)** adlanır."
+    answers:
+      - body: "DNAT (Destination NAT)"
+        is_correct: true
+      - body: "SNAT (Source NAT)"
+        is_correct: false
+      - body: "SLAAC"
+        is_correct: false
+      - body: "DHCP Relay"
+        is_correct: false
+
+  - type: single
+    body: "Default Gateway marşrutu IPv4-də hansı CIDR ilə yazılır?"
+    explanation: "`0.0.0.0/0` bütün digər spesifik marşrutlara düşməyən trafiki əhatə edir."
+    answers:
+      - body: "0.0.0.0/0"
+        is_correct: true
+      - body: "127.0.0.1/8"
+        is_correct: false
+      - body: "255.255.255.255/32"
+        is_correct: false
+      - body: "192.168.0.0/16"
+        is_correct: false
+
+  - type: single
+    body: "OSPF marşrutlaşdırma protokolunda ən yaxşı yolun hesablanması hansı alqoritmlə aparılır?"
+    explanation: "OSPF Link-State protokoludur və Dijkstra Shortest Path First (SPF) alqoritmindən istifadə edir."
+    answers:
+      - body: "Dijkstra SPF (Shortest Path First)"
+        is_correct: true
+      - body: "RSA-2048"
+        is_correct: false
+      - body: "Argon2id"
+        is_correct: false
+      - body: "Round Robin"
+        is_correct: false
+
+  - type: single
+    body: "OSPF marşrut inyeksiyası (Route Injection) hücumunun qarşısını almaq üçün hansı tədbir görülməlidir?"
+    explanation: "OSPF router-ləri arasında kriptoqrafik autentifikasiya (HMAC-SHA) aktivləşdirilməlidir."
+    answers:
+      - body: "OSPF qonşuluq əlaqələrində kriptoqrafik autentifikasiya tətbiq etmək"
+        is_correct: true
+      - body: "Default gateway-i silmək"
+        is_correct: false
+      - body: "TTL-i 1 etmək"
+        is_correct: false
+      - body: "DNS-i söndürmək"
+        is_correct: false

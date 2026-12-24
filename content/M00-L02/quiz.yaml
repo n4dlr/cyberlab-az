@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "`0x41` onaltılıq (Hex) dəyəri ASCII cədvəlində hansı simvola uyğundur?"
+    explanation: "0x41 onluqda 65-dir və ASCII cədvəlində böyük 'A' hərfidir."
+    answers:
+      - body: "A"
+        is_correct: true
+      - body: "a"
+        is_correct: false
+      - body: "0"
+        is_correct: false
+      - body: "Z"
+        is_correct: false
+
+  - type: single
+    body: "Base64 haqqında hansı fikir doğrudur?"
+    explanation: "Base64 açarsız kodlaşdırma üsuludur, məxfilik (şifrələmə) təmin etmir."
+    answers:
+      - body: "İkili məlumatı mətn formatına çevirən kodlaşdırmadır, şifrələmə deyil"
+        is_correct: true
+      - body: "AES-256 əsaslı güclü şifrələmədir"
+        is_correct: false
+      - body: "Geri çevrilməyən kriptoqrafik hash-dir"
+        is_correct: false
+      - body: "Yalnız şəkillər üçün istifadə olunur"
+        is_correct: false
+
+  - type: single
+    body: "x86_64 prosessorlarında `0x12345678` (32-bit) yaddaşda Little Endian ilə necə düzülür?"
+    explanation: "Little Endian formatında ən kiçik bayt (0x78) ən aşağı yaddaş ünvanına birinci yazılır."
+    answers:
+      - body: "78 56 34 12"
+        is_correct: true
+      - body: "12 34 56 78"
+        is_correct: false
+      - body: "21 43 65 87"
+        is_correct: false
+      - body: "87 65 43 21"
+        is_correct: false
+
+  - type: single
+    body: "Linux fayl icazələrində `rwxr-x---` oktal (səkkizlik) olaraq neçəyə bərabərdir?"
+    explanation: "rwx = 4+2+1 = 7, r-x = 4+0+1 = 5, --- = 0 -> 750."
+    answers:
+      - body: "750"
+        is_correct: true
+      - body: "755"
+        is_correct: false
+      - body: "640"
+        is_correct: false
+      - body: "700"
+        is_correct: false
+
+  - type: single
+    body: "Bir onaltılıq (Hex) simvol neçə bit məlumat ifadə edir?"
+    explanation: "16 = 2^4 olduğu üçün bir hex rəqəmi (0-F) tam 4 biti təsvir edir."
+    answers:
+      - body: "4 bit"
+        is_correct: true
+      - body: "2 bit"
+        is_correct: false
+      - body: "8 bit"
+        is_correct: false
+      - body: "16 bit"
+        is_correct: false
+
+  - type: single
+    body: "Azərbaycan dilindəki `'ə'` simvolu UTF-8 kodlaşdırmasında neçə bayt yer tutur?"
+    explanation: "ASCII-dən kənar Latın genişlənməsi simvolları UTF-8-də adətən 2 bayt (0xc9 0x99) tutur."
+    answers:
+      - body: "2 bayt"
+        is_correct: true
+      - body: "1 bayt"
+        is_correct: false
+      - body: "8 bayt"
+        is_correct: false
+      - body: "0.5 bayt"
+        is_correct: false
+
+  - type: single
+    body: "Şəbəkə protokollarında (TCP/IP başlıqları) standart bayt sıralaması (Network Byte Order) hansıdır?"
+    explanation: "TCP/IP şəbəkə standartı Big Endian bayt sıralamasını istifadə edir."
+    answers:
+      - body: "Big Endian"
+        is_correct: true
+      - body: "Little Endian"
+        is_correct: false
+      - body: "Mixed Endian"
+        is_correct: false
+      - body: "Base64 Endian"
+        is_correct: false
+
+  - type: single
+    body: "Təhlükəsizlik filtrlərinin (WAF) `Base64` ilə kodlanmış hücum payload-larını qaçırmaması üçün əsas qayda nədir?"
+    explanation: "Yoxlama (validation/inspection) giriş məlumatı canonical/dekodlanmış formaya salındıqdan sonra aparılmalıdır."
+    answers:
+      - body: "Giriş məlumatını normalizasiya/dekod etdikdən sonra təhlükəsizlik yoxlaması aparmaq"
+        is_correct: true
+      - body: "Yalnız Base64 çıxışını ekranda gizlətmək"
+        is_correct: false
+      - body: "UTF-8 dəstəyini tam söndürmək"
+        is_correct: false
+      - body: "Hex simvollarını yalnız kiçik hərflə yazmaq"
+        is_correct: false

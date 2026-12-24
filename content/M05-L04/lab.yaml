@@ -1,0 +1,20 @@
+slug: m05-l04-attack-models
+runtime: docker
+image: cyberlab/m05-security:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m05-l04-mitre-mapping
+  category: security
+  difficulty: 2
+  points: 130
+  flag_mode: dynamic_hmac
+hints:
+  - cost: 10
+    body: "`MITRE ATT&CK` və `STRIDE` alt mövzularına baxın."
+  - cost: 20
+    body: "`/lab/fixtures/incident_trace.json` içindəki 3 hadisə addımını uyğun ATT&CK texnika ID-lərinə (`T1566`, `T1059.001`, `T1053.005`) bağlayın."
+  - cost: 30
+    body: "STRIDE modelini `/workspace/threat_model.json`, ATT&CK xəritəsini və flagı `/workspace/attack_map.json` faylına yazın."

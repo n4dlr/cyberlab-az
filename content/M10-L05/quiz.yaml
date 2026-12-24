@@ -1,0 +1,107 @@
+pass_score: 70
+attempt_limit: 5
+questions:
+- type: single
+  body: '''SIEM Wazuh'' kontekstində ''agent'' anlayışının əsas rolu nədir?'
+  explanation: '''agent'' Blue Team analizində və müdafiə prosesində düzgün qərar
+    vermək üçün kritik komponentdir.'
+  answers:
+  - body: SIEM Wazuh prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin etmək
+    is_correct: true
+  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+    is_correct: false
+  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+    is_correct: false
+  - body: Şəbəkə izolyasiyasını ləğv etmək
+    is_correct: false
+- type: single
+  body: '''SIEM Wazuh'' kontekstində ''decoder'' anlayışının əsas rolu nədir?'
+  explanation: '''decoder'' Blue Team analizində və müdafiə prosesində düzgün qərar
+    vermək üçün kritik komponentdir.'
+  answers:
+  - body: SIEM Wazuh prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin etmək
+    is_correct: true
+  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+    is_correct: false
+  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+    is_correct: false
+  - body: Şəbəkə izolyasiyasını ləğv etmək
+    is_correct: false
+- type: single
+  body: '''SIEM Wazuh'' kontekstində ''rule'' anlayışının əsas rolu nədir?'
+  explanation: '''rule'' Blue Team analizində və müdafiə prosesində düzgün qərar vermək
+    üçün kritik komponentdir.'
+  answers:
+  - body: SIEM Wazuh prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin etmək
+    is_correct: true
+  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+    is_correct: false
+  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+    is_correct: false
+  - body: Şəbəkə izolyasiyasını ləğv etmək
+    is_correct: false
+- type: single
+  body: '''SIEM Wazuh'' kontekstində ''index'' anlayışının əsas rolu nədir?'
+  explanation: '''index'' Blue Team analizində və müdafiə prosesində düzgün qərar
+    vermək üçün kritik komponentdir.'
+  answers:
+  - body: SIEM Wazuh prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin etmək
+    is_correct: true
+  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+    is_correct: false
+  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+    is_correct: false
+  - body: Şəbəkə izolyasiyasını ləğv etmək
+    is_correct: false
+- type: single
+  body: '''SIEM Wazuh'' kontekstində ''dashboard'' anlayışının əsas rolu nədir?'
+  explanation: '''dashboard'' Blue Team analizində və müdafiə prosesində düzgün qərar
+    vermək üçün kritik komponentdir.'
+  answers:
+  - body: SIEM Wazuh prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin etmək
+    is_correct: true
+  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+    is_correct: false
+  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+    is_correct: false
+  - body: Şəbəkə izolyasiyasını ləğv etmək
+    is_correct: false
+- type: single
+  body: '''SIEM Wazuh'' kontekstində ''korrelyasiya'' anlayışının əsas rolu nədir?'
+  explanation: '''korrelyasiya'' Blue Team analizində və müdafiə prosesində düzgün
+    qərar vermək üçün kritik komponentdir.'
+  answers:
+  - body: SIEM Wazuh prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin etmək
+    is_correct: true
+  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+    is_correct: false
+  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+    is_correct: false
+  - body: Şəbəkə izolyasiyasını ləğv etmək
+    is_correct: false
+- type: single
+  body: 'Sual 7: ''SIEM Wazuh'' labında hansı təhlükəsizlik prinsipi məcburidir?'
+  explanation: Bütün analizlər yalnız icazəli və izolyasiyalı lab daxilində, süni
+    dataset üzərində aparılır.
+  answers:
+  - body: Yalnız izolyasiyalı lab daxilində süni dataset ilə işləmək
+    is_correct: true
+  - body: Xarici sistemləri icazəsiz skan etmək
+    is_correct: false
+  - body: Real istifadəçi datalarını paylaşmaq
+    is_correct: false
+  - body: Konteynerə privileged rejimi vermək
+    is_correct: false
+- type: single
+  body: 'Sual 8: ''SIEM Wazuh'' labında hansı təhlükəsizlik prinsipi məcburidir?'
+  explanation: Bütün analizlər yalnız icazəli və izolyasiyalı lab daxilində, süni
+    dataset üzərində aparılır.
+  answers:
+  - body: Yalnız izolyasiyalı lab daxilində süni dataset ilə işləmək
+    is_correct: true
+  - body: Xarici sistemləri icazəsiz skan etmək
+    is_correct: false
+  - body: Real istifadəçi datalarını paylaşmaq
+    is_correct: false
+  - body: Konteynerə privileged rejimi vermək
+    is_correct: false

@@ -1,0 +1,112 @@
+pass_score: 70
+attempt_limit: 5
+questions:
+- type: single
+  body: '''Linux privesc'' kontekstində ''sudo səhvləri'' anlayışının düzgün rolu
+    nədir?'
+  explanation: '''sudo səhvləri'' icazəli pentest və müdafiə qiymətləndirməsində əsas
+    komponentdir.'
+  answers:
+  - body: Linux privesc prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin
+      etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''Linux privesc'' kontekstində ''SUID'' anlayışının düzgün rolu nədir?'
+  explanation: '''SUID'' icazəli pentest və müdafiə qiymətləndirməsində əsas komponentdir.'
+  answers:
+  - body: Linux privesc prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin
+      etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''Linux privesc'' kontekstində ''cron'' anlayışının düzgün rolu nədir?'
+  explanation: '''cron'' icazəli pentest və müdafiə qiymətləndirməsində əsas komponentdir.'
+  answers:
+  - body: Linux privesc prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin
+      etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''Linux privesc'' kontekstində ''capabilities'' anlayışının düzgün rolu nədir?'
+  explanation: '''capabilities'' icazəli pentest və müdafiə qiymətləndirməsində əsas
+    komponentdir.'
+  answers:
+  - body: Linux privesc prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin
+      etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''Linux privesc'' kontekstində ''PATH'' anlayışının düzgün rolu nədir?'
+  explanation: '''PATH'' icazəli pentest və müdafiə qiymətləndirməsində əsas komponentdir.'
+  answers:
+  - body: Linux privesc prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin
+      etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''Linux privesc'' kontekstində ''zəif fayl icazəsi'' anlayışının düzgün rolu
+    nədir?'
+  explanation: '''zəif fayl icazəsi'' icazəli pentest və müdafiə qiymətləndirməsində
+    əsas komponentdir.'
+  answers:
+  - body: Linux privesc prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə təmin
+      etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: 'Sual 7: ''Linux privesc'' labında hansı etik qayda məcburidir?'
+  explanation: Hər bir Red Team testi yalnız yazılı icazəli scope və izolyasiyalı
+    lab daxilində aparılır.
+  answers:
+  - body: Yalnız icazəli scope və izolyasiyalı lab daxilində işləmək
+    is_correct: true
+  - body: Real şirkət sistemlərini icazəsiz skan etmək
+    is_correct: false
+  - body: Şəxsi dataları toplamaq və yaymaq
+    is_correct: false
+  - body: RoE qaydalarını nəzərə almamaq
+    is_correct: false
+- type: single
+  body: 'Sual 8: ''Linux privesc'' labında hansı etik qayda məcburidir?'
+  explanation: Hər bir Red Team testi yalnız yazılı icazəli scope və izolyasiyalı
+    lab daxilində aparılır.
+  answers:
+  - body: Yalnız icazəli scope və izolyasiyalı lab daxilində işləmək
+    is_correct: true
+  - body: Real şirkət sistemlərini icazəsiz skan etmək
+    is_correct: false
+  - body: Şəxsi dataları toplamaq və yaymaq
+    is_correct: false
+  - body: RoE qaydalarını nəzərə almamaq
+    is_correct: false

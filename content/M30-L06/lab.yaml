@@ -1,0 +1,20 @@
+slug: m30-l06-lab
+runtime: docker
+image: cyberlab/m10-blueteam:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m30-l06
+  category: career
+  difficulty: 5
+  points: 250
+  flag_mode: dynamic_hmac
+hints:
+- cost: 15
+  body: '''Security+'' bölməsini yenidən nəzərdən keçirin.'
+- cost: 25
+  body: '`ls -la /lab/fixtures` və `jq -r ''.[]` əmrlərini istifadə edin.'
+- cost: 35
+  body: Nəticəni `/lab/workspace/answer.txt` faylına yazıb yoxlayın.

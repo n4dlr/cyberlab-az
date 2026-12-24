@@ -1,0 +1,118 @@
+pass_score: 70
+attempt_limit: 5
+questions:
+- type: single
+  body: '''Autentifikasiya zəiflikləri'' kontekstində ''enumeration'' anlayışının
+    düzgün rolu nədir?'
+  explanation: '''enumeration'' icazəli pentest və müdafiə qiymətləndirməsində əsas
+    komponentdir.'
+  answers:
+  - body: Autentifikasiya zəiflikləri prosesində düzgün yoxlama, sənədləşdirmə və
+      ya müdafiə təmin etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''Autentifikasiya zəiflikləri'' kontekstində ''rate limit'' anlayışının düzgün
+    rolu nədir?'
+  explanation: '''rate limit'' icazəli pentest və müdafiə qiymətləndirməsində əsas
+    komponentdir.'
+  answers:
+  - body: Autentifikasiya zəiflikləri prosesində düzgün yoxlama, sənədləşdirmə və
+      ya müdafiə təmin etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''Autentifikasiya zəiflikləri'' kontekstində ''reset token'' anlayışının
+    düzgün rolu nədir?'
+  explanation: '''reset token'' icazəli pentest və müdafiə qiymətləndirməsində əsas
+    komponentdir.'
+  answers:
+  - body: Autentifikasiya zəiflikləri prosesində düzgün yoxlama, sənədləşdirmə və
+      ya müdafiə təmin etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''Autentifikasiya zəiflikləri'' kontekstində ''session fixation'' anlayışının
+    düzgün rolu nədir?'
+  explanation: '''session fixation'' icazəli pentest və müdafiə qiymətləndirməsində
+    əsas komponentdir.'
+  answers:
+  - body: Autentifikasiya zəiflikləri prosesində düzgün yoxlama, sənədləşdirmə və
+      ya müdafiə təmin etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''Autentifikasiya zəiflikləri'' kontekstində ''JWT'' anlayışının düzgün rolu
+    nədir?'
+  explanation: '''JWT'' icazəli pentest və müdafiə qiymətləndirməsində əsas komponentdir.'
+  answers:
+  - body: Autentifikasiya zəiflikləri prosesində düzgün yoxlama, sənədləşdirmə və
+      ya müdafiə təmin etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''Autentifikasiya zəiflikləri'' kontekstində ''OAuth səhvləri'' anlayışının
+    düzgün rolu nədir?'
+  explanation: '''OAuth səhvləri'' icazəli pentest və müdafiə qiymətləndirməsində
+    əsas komponentdir.'
+  answers:
+  - body: Autentifikasiya zəiflikləri prosesində düzgün yoxlama, sənədləşdirmə və
+      ya müdafiə təmin etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: 'Sual 7: ''Autentifikasiya zəiflikləri'' labında hansı etik qayda məcburidir?'
+  explanation: Hər bir Red Team testi yalnız yazılı icazəli scope və izolyasiyalı
+    lab daxilində aparılır.
+  answers:
+  - body: Yalnız icazəli scope və izolyasiyalı lab daxilində işləmək
+    is_correct: true
+  - body: Real şirkət sistemlərini icazəsiz skan etmək
+    is_correct: false
+  - body: Şəxsi dataları toplamaq və yaymaq
+    is_correct: false
+  - body: RoE qaydalarını nəzərə almamaq
+    is_correct: false
+- type: single
+  body: 'Sual 8: ''Autentifikasiya zəiflikləri'' labında hansı etik qayda məcburidir?'
+  explanation: Hər bir Red Team testi yalnız yazılı icazəli scope və izolyasiyalı
+    lab daxilində aparılır.
+  answers:
+  - body: Yalnız icazəli scope və izolyasiyalı lab daxilində işləmək
+    is_correct: true
+  - body: Real şirkət sistemlərini icazəsiz skan etmək
+    is_correct: false
+  - body: Şəxsi dataları toplamaq və yaymaq
+    is_correct: false
+  - body: RoE qaydalarını nəzərə almamaq
+    is_correct: false

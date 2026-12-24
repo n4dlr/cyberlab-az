@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "`/26` CIDR prefiksli IPv4 alt şəbəkəsində neçə istifadəyə yararlı host ünvanı var?"
+    explanation: "32 - 26 = 6 host biti -> 2^6 = 64 ünvan, şəbəkə və broadcast çıxıldıqda 62 host qalır."
+    answers:
+      - body: "62"
+        is_correct: true
+      - body: "64"
+        is_correct: false
+      - body: "30"
+        is_correct: false
+      - body: "126"
+        is_correct: false
+
+  - type: single
+    body: "Aşağıdakılardan hansı RFC 1918 özəl (Private) IPv4 diapazonuna daxil DEYİL?"
+    explanation: "172.16.0.0/12 yalnız 172.16.0.0–172.31.255.255 aralığını əhatə edir; 172.32.0.1 ictimai IP-dir."
+    answers:
+      - body: "172.32.10.5"
+        is_correct: true
+      - body: "10.0.5.1"
+        is_correct: false
+      - body: "172.20.4.8"
+        is_correct: false
+      - body: "192.168.100.2"
+        is_correct: false
+
+  - type: single
+    body: "`192.168.1.0/25` alt şəbəkəsinin Broadcast ünvanı hansıdır?"
+    explanation: "`/25` 0-dan 127-yə qədər 128 ünvan tutur; son ünvan `.127` broadcast-dır."
+    answers:
+      - body: "192.168.1.127"
+        is_correct: true
+      - body: "192.168.1.128"
+        is_correct: false
+      - body: "192.168.1.255"
+        is_correct: false
+      - body: "192.168.1.63"
+        is_correct: false
+
+  - type: single
+    body: "VLSM (Variable Length Subnet Masking) nə üçün istifadə olunur?"
+    explanation: "VLSM hər seqmentin ehtiyacına görə müxtəlif maskalar (/26, /30 və s.) təyin edərək IP israfını azaldır."
+    answers:
+      - body: "Şəbəkəni ehtiyaca uyğun müxtəlif ölçülü alt şəbəkələrə bölərək IP israfını azaltmaq"
+        is_correct: true
+      - body: "MAC ünvanlarını gizlətmək"
+        is_correct: false
+      - body: "DNS sorğularını şifrələmək"
+        is_correct: false
+      - body: "IPv4-ü avtomatik IPv6-ya çevirmək"
+        is_correct: false
+
+  - type: single
+    body: "IPv6 ünvanları neçə bitdən ibarətdir və Link-Local prefiksi hansıdır?"
+    explanation: "IPv6 128-bitdir və Link-Local ünvanlar `fe80::/10` prefiksi ilə başlayır."
+    answers:
+      - body: "128 bit, `fe80::/10`"
+        is_correct: true
+      - body: "32 bit, `169.254.0.0/16`"
+        is_correct: false
+      - body: "64 bit, `2000::/3`"
+        is_correct: false
+      - body: "128 bit, `::1/128`"
+        is_correct: false
+
+  - type: single
+    body: "SLAAC (Stateless Address Autoconfiguration) necə işləyir?"
+    explanation: "Host router-dən gələn RA (Router Advertisement) mesajındakı prefikslə öz Interface ID-sini birləşdirərək IPv6 ünvanı alır."
+    answers:
+      - body: "Host router-in RA mesajından şəbəkə prefiksini alıb DHCPv6 olmadan IPv6 ünvanı qurur"
+        is_correct: true
+      - body: "Yalnız ARP sorğusu ilə IPv4 ünvanı alır"
+        is_correct: false
+      - body: "Admin hər hosta əl ilə MAC təyin edir"
+        is_correct: false
+      - body: "DNS serveri IP təyin edir"
+        is_correct: false
+
+  - type: single
+    body: "255.255.255.240 maskası hansı CIDR prefiksinə uyğundur?"
+    explanation: "240 = 11110000 (4 bit), 8+8+8+4 = /28."
+    answers:
+      - body: "/28"
+        is_correct: true
+      - body: "/24"
+        is_correct: false
+      - body: "/26"
+        is_correct: false
+      - body: "/30"
+        is_correct: false
+
+  - type: single
+    body: "Lokal şəbəkədə saxta IPv6 Router Advertisement (RA Spoofing) hücumunun qarşısını hansı müdafiə alır?"
+    explanation: "Switch səviyyəsində RA Guard etibarsız portlardan gələn Router Advertisement paketlərini drop edir."
+    answers:
+      - body: "Switch-lərdə RA Guard aktivləşdirmək"
+        is_correct: true
+      - body: "Broadcast ünvanını .0 etmək"
+        is_correct: false
+      - body: "NAT-ı söndürmək"
+        is_correct: false
+      - body: "Yalnız UDP port 53-ü bağlamaq"
+        is_correct: false

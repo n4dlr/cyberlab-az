@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "SQL Injection hücumuna qarşı əsas və ən etibarlı proqramlaşdırma müdafiəsi hansıdır?"
+    explanation: "Parametrli sorğular (Prepared Statements) SQL kodunu istifadəçi məlumatından tam ayırır."
+    answers:
+      - body: "Parametrli sorğular (Prepared Statements)"
+        is_correct: true
+      - body: "Tək dırnağı (`'`) sadəcə boşluqla əvəz etmək"
+        is_correct: false
+      - body: "Tətbiqi `postgres` superuser ilə işlətmək"
+        is_correct: false
+      - body: "SQL xətalarını ekrana çap etmək"
+        is_correct: false
+
+  - type: single
+    body: "`GROUP BY` ilə qruplaşdırılmış nəticələri (`COUNT(*) > 5` kimi) filtrləmək üçün hansı açar söz işlədilir?"
+    explanation: "`WHERE` qruplaşmadan əvvəl sətirləri, `HAVING` isə `GROUP BY` sonrası aqreqat nəticələri filtrləyir."
+    answers:
+      - body: "`HAVING`"
+        is_correct: true
+      - body: "`WHERE`"
+        is_correct: false
+      - body: "`ORDER BY`"
+        is_correct: false
+      - body: "`DISTINCT`"
+        is_correct: false
+
+  - type: single
+    body: "Hər iki cədvəldə yalnız uyğun gələn (kəsişən) sətirləri qaytaran birləşdirmə növü hansıdır?"
+    explanation: "`INNER JOIN` yalnız hər iki cədvəldə `ON` şərtini ödəyən sətirləri qaytarır."
+    answers:
+      - body: "`INNER JOIN`"
+        is_correct: true
+      - body: "`LEFT JOIN`"
+        is_correct: false
+      - body: "`CROSS JOIN`"
+        is_correct: false
+      - body: "`ROLLBACK`"
+        is_correct: false
+
+  - type: single
+    body: "Tranzaksiyada (`BEGIN ... COMMIT`) xəta baş verdikdə bütün dəyişiklikləri əvvəlki vəziyyətə qaytarmaq üçün nə çağırılır?"
+    explanation: "`ROLLBACK` tranzaksiya daxilində edilmiş bütün natamam dəyişiklikləri ləğv edir."
+    answers:
+      - body: "`ROLLBACK`"
+        is_correct: true
+      - body: "`COMMIT`"
+        is_correct: false
+      - body: "`TRUNCATE`"
+        is_correct: false
+      - body: "`VACUUM`"
+        is_correct: false
+
+  - type: single
+    body: "Veb tətbiqinin verilənlər bazasına qoşulma rolu haqqında hansı qayda doğrudur?"
+    explanation: "Tətbiq yalnız ehtiyacı olan cədvəllərə `SELECT/INSERT/UPDATE` icazəsi olan məhdud roldan istifadə etməlidir (superuser qadağandır)."
+    answers:
+      - body: "Tətbiq superuser deyil, yalnız lazımi cədvəllərə icazəsi olan məhdud rol işlətməlidir"
+        is_correct: true
+      - body: "Həmişə `postgres` superuser rolu işlədilməlidir"
+        is_correct: false
+      - body: "Bütün istifadəçilərə `DROP DATABASE` icazəsi verilməlidir"
+        is_correct: false
+      - body: "Parol boş saxlanmalıdır"
+        is_correct: false
+
+  - type: single
+    body: "Verilənlər bazası cədvəlində `CREATE INDEX` əsasən nəyi yaxşılaşdırır?"
+    explanation: "İndekslər axtarış və `JOIN` sorğularının tam cədvəl skanı etmədən sürətli (`O(log N)`) işləməsini təmin edir."
+    answers:
+      - body: "Axtarış (`WHERE`) və birləşdirmə (`JOIN`) sorğularının sürətini"
+        is_correct: true
+      - body: "Parolların şifrələnməsini"
+        is_correct: false
+      - body: "Diskdə yerin ikiqat azalmasını"
+        is_correct: false
+      - body: "Firewall qaydalarının yaradılmasını"
+        is_correct: false
+
+  - type: single
+    body: "PostgreSQL-də tətbiqin `superuser` rolu ilə işləməsi SQL injection baş verdikdə hansı əlavə riskə yol açır?"
+    explanation: "PostgreSQL superuser `COPY ... FROM PROGRAM` ilə OS səviyyəsində əmr icra edə (RCE) bilər."
+    answers:
+      - body: "`COPY ... FROM PROGRAM` kimi əmrlərlə əməliyyat sistemi səviyyəsində RCE riski"
+        is_correct: true
+      - body: "Yalnız CSS rənglərinin dəyişməsi"
+        is_correct: false
+      - body: "ARP keşinin silinməsi"
+        is_correct: false
+      - body: "Heç bir əlavə risk yoxdur"
+        is_correct: false
+
+  - type: single
+    body: "`LEFT JOIN` istifadə edildikdə sağ cədvəldə uyğun sətir tapılmazsa nə baş verir?"
+    explanation: "Sol cədvəlin sətri qorunur, sağ cədvəlin sütunları isə `NULL` dəyəri alır."
+    answers:
+      - body: "Sol cədvəlin sətri qaytarılır, sağ cədvəl sütunları `NULL` olur"
+        is_correct: true
+      - body: "Bütün sorğu xəta atır"
+        is_correct: false
+      - body: "Sol cədvəlin sətri silinir"
+        is_correct: false
+      - body: "Sağ cədvələ avtomatik sətir əlavə olunur"
+        is_correct: false

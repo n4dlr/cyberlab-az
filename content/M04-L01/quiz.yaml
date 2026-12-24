@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "Bash skriptində `set -euo pipefail` içindəki `-u` bayrağı nə edir?"
+    explanation: "`-u` (`nounset`) təyin olunmamış dəyişənə müraciət edildikdə skripti dərhal xəta ilə dayandırır."
+    answers:
+      - body: "Təyin olunmamış (unset) dəyişən istifadə edildikdə xəta verib skripti dayandırır"
+        is_correct: true
+      - body: "Bütün dəyişənləri qlobal edir"
+        is_correct: false
+      - body: "Skripti root kimi işə salır"
+        is_correct: false
+      - body: "Çıxışı UTF-16-ya çevirir"
+        is_correct: false
+
+  - type: single
+    body: "Pipe zəncirində (`false | true`) sonuncu komanda `0` qaytarsa da əvvəlki xətanı qorumaq üçün hansı parametr lazımdır?"
+    explanation: "`set -o pipefail` pipe daxilindəki istənilən komandanın non-zero exit kodunu bütün pipe-ın nəticəsi kimi qaytarır."
+    answers:
+      - body: "`set -o pipefail`"
+        is_correct: true
+      - body: "`set +e`"
+        is_correct: false
+      - body: "`export PATH`"
+        is_correct: false
+      - body: "`eval`"
+        is_correct: false
+
+  - type: single
+    body: "Linux-da əmr uğurla bitdikdə standart exit code (`$?`) neçə olur?"
+    explanation: "POSIX standartında `0` uğuru, `1–255` isə xətanı bildirir."
+    answers:
+      - body: "0"
+        is_correct: true
+      - body: "1"
+        is_correct: false
+      - body: "200"
+        is_correct: false
+      - body: "-1"
+        is_correct: false
+
+  - type: single
+    body: "Dəyişənin dəyərində boşluq (`my file.txt`) olduqda word-splitting xətasının qarşısını almaq üçün necə yazılmalıdır?"
+    explanation: "Qoşa dırnaq (`\"${file}\"`) dəyişəni genişləndirir, amma boşluğa görə sözlərə bölmür."
+    answers:
+      - body: "`\"${file}\"`"
+        is_correct: true
+      - body: "`$file`"
+        is_correct: false
+      - body: "`'${file}'`"
+        is_correct: false
+      - body: "`eval $file`"
+        is_correct: false
+
+  - type: single
+    body: "Tək dırnaq (`'...'`) və qoşa dırnaq (`\"...\"`) arasındakı fərq nədir?"
+    explanation: "Tək dırnaq `$VAR` daxil heç bir şeyi genişləndirmir; qoşa dırnaq dəyişənləri və `$()` əmrlərini genişləndirir."
+    answers:
+      - body: "Tək dırnaq dəyişənləri genişləndirmir, qoşa dırnaq genişləndirir"
+        is_correct: true
+      - body: "Tək dırnaq yalnız rəqəmlər üçündür"
+        is_correct: false
+      - body: "Qoşa dırnaq şərhlər üçündür"
+        is_correct: false
+      - body: "Fərq yoxdur"
+        is_correct: false
+
+  - type: single
+    body: "Bash funksiyasında dəyişənin qlobal mühitə sızmaması üçün hansı açar söz işlədilir?"
+    explanation: "`local var=...` dəyişənin görünmə sahəsini yalnız funksiya daxili ilə məhdudlaşdırır."
+    answers:
+      - body: "`local`"
+        is_correct: true
+      - body: "`global`"
+        is_correct: false
+      - body: "`export`"
+        is_correct: false
+      - body: "`static`"
+        is_correct: false
+
+  - type: single
+    body: "Bash skriptində `NAME = \"test\"` yazıldıqda niyə xəta baş verir?"
+    explanation: "Bash-da dəyişən təyinatında `=` işarəsinin solunda və sağında boşluq olmamalıdır."
+    answers:
+      - body: "Təyinat operatoru `=` ətrafında boşluq qoyula bilməz"
+        is_correct: true
+      - body: "Dəyişən adı böyük hərflə yazıla bilməz"
+        is_correct: false
+      - body: "Qoşa dırnaq qadağandır"
+        is_correct: false
+      - body: "Bash string dəstəkləmir"
+        is_correct: false
+
+  - type: single
+    body: "Təhlükəli `eval \"$INPUT\"` konstruksiyasının yaratdığı əsas risk nədir?"
+    explanation: "`eval` istifadəçi girişini Bash kodu kimi icra etdiyi üçün Command Injection zəifliyinə səbəb olur."
+    answers:
+      - body: "Command Injection (istifadəçi girişinin shell əmri kimi icra olunması)"
+        is_correct: true
+      - body: "Diskin inode-larının artması"
+        is_correct: false
+      - body: "UTF-8 simvollarının itməsi"
+        is_correct: false
+      - body: "Swap-ın silinməsi"
+        is_correct: false

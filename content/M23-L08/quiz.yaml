@@ -1,0 +1,111 @@
+pass_score: 70
+attempt_limit: 5
+questions:
+- type: single
+  body: '''Pentest hesabatı'' kontekstində ''executive summary'' anlayışının düzgün
+    rolu nədir?'
+  explanation: '''executive summary'' icazəli pentest və müdafiə qiymətləndirməsində
+    əsas komponentdir.'
+  answers:
+  - body: Pentest hesabatı prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə
+      təmin etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''Pentest hesabatı'' kontekstində ''tapıntı'' anlayışının düzgün rolu nədir?'
+  explanation: '''tapıntı'' icazəli pentest və müdafiə qiymətləndirməsində əsas komponentdir.'
+  answers:
+  - body: Pentest hesabatı prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə
+      təmin etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''Pentest hesabatı'' kontekstində ''sübut'' anlayışının düzgün rolu nədir?'
+  explanation: '''sübut'' icazəli pentest və müdafiə qiymətləndirməsində əsas komponentdir.'
+  answers:
+  - body: Pentest hesabatı prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə
+      təmin etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''Pentest hesabatı'' kontekstində ''CVSS'' anlayışının düzgün rolu nədir?'
+  explanation: '''CVSS'' icazəli pentest və müdafiə qiymətləndirməsində əsas komponentdir.'
+  answers:
+  - body: Pentest hesabatı prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə
+      təmin etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''Pentest hesabatı'' kontekstində ''remediation'' anlayışının düzgün rolu
+    nədir?'
+  explanation: '''remediation'' icazəli pentest və müdafiə qiymətləndirməsində əsas
+    komponentdir.'
+  answers:
+  - body: Pentest hesabatı prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə
+      təmin etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: '''Pentest hesabatı'' kontekstində ''retest'' anlayışının düzgün rolu nədir?'
+  explanation: '''retest'' icazəli pentest və müdafiə qiymətləndirməsində əsas komponentdir.'
+  answers:
+  - body: Pentest hesabatı prosesində düzgün yoxlama, sənədləşdirmə və ya müdafiə
+      təmin etmək
+    is_correct: true
+  - body: Scope xaricindəki xarici sistemlərə hücum etmək
+    is_correct: false
+  - body: Bütün təhlükəsizlik nəzarətlərini deaktiv etmək
+    is_correct: false
+  - body: Audit loglarını qəsdən silmək
+    is_correct: false
+- type: single
+  body: 'Sual 7: ''Pentest hesabatı'' labında hansı etik qayda məcburidir?'
+  explanation: Hər bir Red Team testi yalnız yazılı icazəli scope və izolyasiyalı
+    lab daxilində aparılır.
+  answers:
+  - body: Yalnız icazəli scope və izolyasiyalı lab daxilində işləmək
+    is_correct: true
+  - body: Real şirkət sistemlərini icazəsiz skan etmək
+    is_correct: false
+  - body: Şəxsi dataları toplamaq və yaymaq
+    is_correct: false
+  - body: RoE qaydalarını nəzərə almamaq
+    is_correct: false
+- type: single
+  body: 'Sual 8: ''Pentest hesabatı'' labında hansı etik qayda məcburidir?'
+  explanation: Hər bir Red Team testi yalnız yazılı icazəli scope və izolyasiyalı
+    lab daxilində aparılır.
+  answers:
+  - body: Yalnız icazəli scope və izolyasiyalı lab daxilində işləmək
+    is_correct: true
+  - body: Real şirkət sistemlərini icazəsiz skan etmək
+    is_correct: false
+  - body: Şəxsi dataları toplamaq və yaymaq
+    is_correct: false
+  - body: RoE qaydalarını nəzərə almamaq
+    is_correct: false

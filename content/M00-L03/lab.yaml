@@ -1,0 +1,20 @@
+slug: m00-l03-boot-firmware-lab
+runtime: docker
+image: cyberlab/m00-base:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m00-l03-boot-log-trace
+  category: fundamentals
+  difficulty: 1
+  points: 120
+  flag_mode: dynamic_hmac
+hints:
+  - cost: 10
+    body: "GPT və MBR bölmələrində disk imicinin ilk sektorlarındakı sehrli imzalara baxın."
+  - cost: 20
+    body: "qemu-img ilə 16M raw disk yaradın və sfdisk ilə label: gpt formatlayın."
+  - cost: 30
+    body: "/workspace/boot_lab.img imicində LBA 1 (512-ci bayt) mövqeyində 'EFI PART' imzası olmasını və /workspace/boot_audit.json faylını təmin edib verify.py işə salın."

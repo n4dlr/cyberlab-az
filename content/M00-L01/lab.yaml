@@ -1,0 +1,20 @@
+slug: m00-l01-hardware-audit
+runtime: docker
+image: cyberlab/m00-base:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m00-l01-hardware-report
+  category: fundamentals
+  difficulty: 1
+  points: 100
+  flag_mode: dynamic_hmac
+hints:
+  - cost: 10
+    body: "CPU, RAM və Proses icrası bölmələrindəki sistem yoxlama əmrlərinə baxın."
+  - cost: 20
+    body: "Məlumatları /proc/cpuinfo, /proc/meminfo və df -T ilə oxuyub JSON kimi yazın."
+  - cost: 30
+    body: "/workspace/report.json faylında cpu_count, mem_total_kb, root_fs_type və pid açarlarını doldurun, sonra verify.py işə salın."

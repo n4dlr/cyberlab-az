@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "C dilində `int x = 10; int *p = &x;` ifadəsində `&x` nəyi qaytarır?"
+    explanation: "`&` (address-of) operatoru `x` dəyişəninin yaddaşdakı ünvanını qaytarır."
+    answers:
+      - body: "`x` dəyişəninin yaddaş ünvanını"
+        is_correct: true
+      - body: "`x`-in kvadratını"
+        is_correct: false
+      - body: "`x`-in string uzunluğunu"
+        is_correct: false
+      - body: "Heap ölçüsünü"
+        is_correct: false
+
+  - type: single
+    body: "`malloc()` ilə alınmış yaddaş `free()` edildikdən sonra pointer sıfırlanmayıb yenidən istifadə olunarsa hansı zəiflik yaranır?"
+    explanation: "Azad edilmiş yaddaş sahəsinin yenidən oxunması/yazılması **Use-After-Free (UAF)** zəifliyidir."
+    answers:
+      - body: "Use-After-Free (UAF)"
+        is_correct: true
+      - body: "XSS"
+        is_correct: false
+      - body: "ARP Spoofing"
+        is_correct: false
+      - body: "Zone Transfer"
+        is_correct: false
+
+  - type: single
+    body: "`strcpy(buf, user_input)` əvəzinə buffer overflow-dan qorumaq üçün hansı funksiya üstündür?"
+    explanation: "`snprintf(buf, sizeof(buf), \"%s\", user_input)` hədəf buferin ölçüsünü yoxlayır və həmişə null-terminator (`\\0`) qoyur."
+    answers:
+      - body: "`snprintf(buf, sizeof(buf), \"%s\", user_input)`"
+        is_correct: true
+      - body: "`gets(buf)`"
+        is_correct: false
+      - body: "`sprintf(buf, \"%s\", user_input)`"
+        is_correct: false
+      - body: "`strcat(buf, user_input)`"
+        is_correct: false
+
+  - type: single
+    body: "`gcc -g -O0 prog.c -o prog` əmrində `-g` bayrağı nə üçün lazımdır?"
+    explanation: "`-g` binara debug simvollarını (dəyişən və funksiya adları, sətir nömrələri) əlavə edir ki, `gdb` rahat oxuya bilsin."
+    answers:
+      - body: "`gdb` üçün debug simvollarını binara əlavə etmək"
+        is_correct: true
+      - body: "Binarı şifrələmək"
+        is_correct: false
+      - body: "Bütün simvolları silmək (`strip`)"
+        is_correct: false
+      - body: "Proqramı Python-a çevirmək"
+        is_correct: false
+
+  - type: single
+    body: "Stack Buffer Overflow zamanı lokal buferi aşan məlumat adətən hansı kritik dəyəri əzə bilər?"
+    explanation: "Stack frame-də lokal dəyişənlərdən yuxarıda saxlanmış `Saved RBP` və `Return Address (RIP)` yerləşir."
+    answers:
+      - body: "Funksiyanın qayıdış ünvanını (Return Address)"
+        is_correct: true
+      - body: "BIOS saatını"
+        is_correct: false
+      - body: "MAC ünvanını"
+        is_correct: false
+      - body: "`/etc/passwd` icazəsini"
+        is_correct: false
+
+  - type: single
+    body: "Stack-da `Return Address`-in əzilməsini funksiyadan qayıtmazdan əvvəl aşkarlayan kompilyator qoruması hansıdır?"
+    explanation: "Stack Canary (`-fstack-protector-strong`) buferlə qayıdış ünvanı arasına gizli təsadüfi dəyər qoyur və funksiya sonunda yoxlayır."
+    answers:
+      - body: "Stack Canary (`-fstack-protector-strong`)"
+        is_correct: true
+      - body: "HSTS"
+        is_correct: false
+      - body: "CORS"
+        is_correct: false
+      - body: "NAT"
+        is_correct: false
+
+  - type: single
+    body: "`gdb` içində `x/s 0x402000` əmri nə edir?"
+    explanation: "`x` (`examine`) yaddaşı göstərir; `/s` həmin ünvandakı null-terminated string-i çap edir."
+    answers:
+      - body: "Göstərilən yaddaş ünvanındakı mətni (string) oxuyub çap edir"
+        is_correct: true
+      - body: "Proqramı silir"
+        is_correct: false
+      - body: "Yeni heap yaradır"
+        is_correct: false
+      - body: "Faylı kompilyasiya edir"
+        is_correct: false
+
+  - type: single
+    body: "Təhlükəsizlik sınaqları zamanı yaddaş səhvlərini (out-of-bounds, UAF) dərhal tutan GCC/Clang aləti hansıdır?"
+    explanation: "AddressSanitizer (`-fsanitize=address`) test zamanı heap/stack daşmalarını və UAF-i dərhal xəta hesabatı ilə tutur."
+    answers:
+      - body: "AddressSanitizer (`-fsanitize=address`)"
+        is_correct: true
+      - body: "`strip --strip-all`"
+        is_correct: false
+      - body: "`-fno-stack-protector`"
+        is_correct: false
+      - body: "`-z execstack`"
+        is_correct: false

@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "CPU təlimatları hansı əsas dövr (cycle) ardıcıllığı ilə icra edir?"
+    explanation: "Mərkəzi Prosessor (CPU) əvvəl təlimatı yaddaşdan oxuyur (Fetch), deşifrə edir (Decode) və sonra icra edir (Execute)."
+    answers:
+      - body: "Fetch -> Decode -> Execute"
+        is_correct: true
+      - body: "Compile -> Link -> Mount"
+        is_correct: false
+      - body: "Format -> Partition -> Boot"
+        is_correct: false
+      - body: "Swap -> Cache -> Flush"
+        is_correct: false
+
+  - type: single
+    body: "Elektrik enerjisi kəsildikdə tərkibi silinən uçucu (volatile) yaddaş hansıdır?"
+    explanation: "RAM dinamik elektrik yükü/vəziyyəti ilə işlədiyi üçün enerji kəsiləndə verilənləri saxlamır; SSD və HDD daimi yaddaşdır."
+    answers:
+      - body: "RAM (Əməli yaddaş)"
+        is_correct: true
+      - body: "NVMe SSD"
+        is_correct: false
+      - body: "SATA HDD"
+        is_correct: false
+      - body: "UEFI Flash ROM"
+        is_correct: false
+
+  - type: single
+    body: "`free -h -w` əmrində `-h` parametri nə edir?"
+    explanation: "`-h` (--human) bayt rəqəmlərini insan oxuya bilən MiB/GiB formatına çevirir."
+    answers:
+      - body: "Ölçüləri insan oxuya bilən vahidlərlə (Mi, Gi) göstərir"
+        is_correct: true
+      - body: "Gizli kernel proseslərini gizlədir"
+        is_correct: false
+      - body: "Swap sahəsini avtomatik təmizləyir"
+        is_correct: false
+      - body: "Yalnız CPU keşini göstərir"
+        is_correct: false
+
+  - type: single
+    body: "Linux sistemlərində standart xəta çıxışı (stderr) hansı fayl deskriptoruna (FD) uyğundur?"
+    explanation: "0 = stdin, 1 = stdout, 2 = stderr standart fayl deskriptorlarıdır."
+    answers:
+      - body: "2"
+        is_correct: true
+      - body: "0"
+        is_correct: false
+      - body: "1"
+        is_correct: false
+      - body: "255"
+        is_correct: false
+
+  - type: single
+    body: "1 bayt (Byte) neçə bitdən ibarətdir və maksimum neçə fərqli dəyər ala bilər?"
+    explanation: "1 bayt = 8 bit, bu isə 2^8 = 256 fərqli vəziyyət (0..255) deməkdir."
+    answers:
+      - body: "8 bit, 256 fərqli dəyər"
+        is_correct: true
+      - body: "4 bit, 16 fərqli dəyər"
+        is_correct: false
+      - body: "16 bit, 65536 fərqli dəyər"
+        is_correct: false
+      - body: "8 bit, 128 fərqli dəyər"
+        is_correct: false
+
+  - type: single
+    body: "`df -hT /workspace` əmrində `-T` bayrağı nə üçün istifadə olunur?"
+    explanation: "`-T` (--print-type) fayl sisteminin tipini (məsələn ext4, overlay, tmpfs) göstərir."
+    answers:
+      - body: "Fayl sisteminin tipini (Type) göstərmək üçün"
+        is_correct: true
+      - body: "Faylların yaradılma tarixini göstərmək üçün"
+        is_correct: false
+      - body: "Diski avtomatik formatlamaq üçün"
+        is_correct: false
+      - body: "Yalnız müvəqqəti faylları silmək üçün"
+        is_correct: false
+
+  - type: single
+    body: "Bir prosesin valideyn prosesinin identifikatoru hansı sütunla göstərilir?"
+    explanation: "PPID (Parent Process ID) cari prosesi işə salan valideyn prosesin nömrəsidir."
+    answers:
+      - body: "PPID"
+        is_correct: true
+      - body: "UID"
+        is_correct: false
+      - body: "INODE"
+        is_correct: false
+      - body: "DMA"
+        is_correct: false
+
+  - type: single
+    body: "Konteynerdə bir prosesin bütün host RAM-ını tükədib sistemin çökməsinə səbəb olmaması üçün hansı təhlükəsizlik tədbiri tətbiq edilir?"
+    explanation: "Konteyner resurs kvotaları (mem_limit, cpu_limit, pids_limit) DoS və resurs tükənməsinin qarşısını alır."
+    answers:
+      - body: "Yaddaş, CPU və PID limitlərinin (resource limits) qoyulması"
+        is_correct: true
+      - body: "privileged rejiminin aktivləşdirilməsi"
+        is_correct: false
+      - body: "Swap sahəsinin bütün istifadəçilərə açıq yazılması"
+        is_correct: false
+      - body: "docker.sock faylının konteynerə qoşulması"
+        is_correct: false

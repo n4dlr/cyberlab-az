@@ -1,0 +1,115 @@
+pass_score: 70
+attempt_limit: 5
+questions:
+- type: single
+  body: '''Disk forensikası'' kontekstində ''NTFS MFT'' anlayışının əsas rolu nədir?'
+  explanation: '''NTFS MFT'' Blue Team analizində və müdafiə prosesində düzgün qərar
+    vermək üçün kritik komponentdir.'
+  answers:
+  - body: Disk forensikası prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin
+      etmək
+    is_correct: true
+  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+    is_correct: false
+  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+    is_correct: false
+  - body: Şəbəkə izolyasiyasını ləğv etmək
+    is_correct: false
+- type: single
+  body: '''Disk forensikası'' kontekstində ''silinmiş fayl'' anlayışının əsas rolu
+    nədir?'
+  explanation: '''silinmiş fayl'' Blue Team analizində və müdafiə prosesində düzgün
+    qərar vermək üçün kritik komponentdir.'
+  answers:
+  - body: Disk forensikası prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin
+      etmək
+    is_correct: true
+  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+    is_correct: false
+  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+    is_correct: false
+  - body: Şəbəkə izolyasiyasını ləğv etmək
+    is_correct: false
+- type: single
+  body: '''Disk forensikası'' kontekstində ''timeline'' anlayışının əsas rolu nədir?'
+  explanation: '''timeline'' Blue Team analizində və müdafiə prosesində düzgün qərar
+    vermək üçün kritik komponentdir.'
+  answers:
+  - body: Disk forensikası prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin
+      etmək
+    is_correct: true
+  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+    is_correct: false
+  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+    is_correct: false
+  - body: Şəbəkə izolyasiyasını ləğv etmək
+    is_correct: false
+- type: single
+  body: '''Disk forensikası'' kontekstində ''Autopsy'' anlayışının əsas rolu nədir?'
+  explanation: '''Autopsy'' Blue Team analizində və müdafiə prosesində düzgün qərar
+    vermək üçün kritik komponentdir.'
+  answers:
+  - body: Disk forensikası prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin
+      etmək
+    is_correct: true
+  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+    is_correct: false
+  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+    is_correct: false
+  - body: Şəbəkə izolyasiyasını ləğv etmək
+    is_correct: false
+- type: single
+  body: '''Disk forensikası'' kontekstində ''carving'' anlayışının əsas rolu nədir?'
+  explanation: '''carving'' Blue Team analizində və müdafiə prosesində düzgün qərar
+    vermək üçün kritik komponentdir.'
+  answers:
+  - body: Disk forensikası prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin
+      etmək
+    is_correct: true
+  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+    is_correct: false
+  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+    is_correct: false
+  - body: Şəbəkə izolyasiyasını ləğv etmək
+    is_correct: false
+- type: single
+  body: '''Disk forensikası'' kontekstində ''brauzer izləri'' anlayışının əsas rolu
+    nədir?'
+  explanation: '''brauzer izləri'' Blue Team analizində və müdafiə prosesində düzgün
+    qərar vermək üçün kritik komponentdir.'
+  answers:
+  - body: Disk forensikası prosesində dəqiq analiz, aşkarlama və ya nəzarəti təmin
+      etmək
+    is_correct: true
+  - body: Bütün təhlükəsizlik loglarını deaktiv etmək
+    is_correct: false
+  - body: İstifadəçi parollarını açıq mətnlə saxlamaq
+    is_correct: false
+  - body: Şəbəkə izolyasiyasını ləğv etmək
+    is_correct: false
+- type: single
+  body: 'Sual 7: ''Disk forensikası'' labında hansı təhlükəsizlik prinsipi məcburidir?'
+  explanation: Bütün analizlər yalnız icazəli və izolyasiyalı lab daxilində, süni
+    dataset üzərində aparılır.
+  answers:
+  - body: Yalnız izolyasiyalı lab daxilində süni dataset ilə işləmək
+    is_correct: true
+  - body: Xarici sistemləri icazəsiz skan etmək
+    is_correct: false
+  - body: Real istifadəçi datalarını paylaşmaq
+    is_correct: false
+  - body: Konteynerə privileged rejimi vermək
+    is_correct: false
+- type: single
+  body: 'Sual 8: ''Disk forensikası'' labında hansı təhlükəsizlik prinsipi məcburidir?'
+  explanation: Bütün analizlər yalnız icazəli və izolyasiyalı lab daxilində, süni
+    dataset üzərində aparılır.
+  answers:
+  - body: Yalnız izolyasiyalı lab daxilində süni dataset ilə işləmək
+    is_correct: true
+  - body: Xarici sistemləri icazəsiz skan etmək
+    is_correct: false
+  - body: Real istifadəçi datalarını paylaşmaq
+    is_correct: false
+  - body: Konteynerə privileged rejimi vermək
+    is_correct: false

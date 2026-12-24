@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "Prosesi məcburi və dərhal (proses tərəfindən bloklana bilməyən şəkildə) dayandıran siqnal hansıdır?"
+    explanation: "`SIGKILL` (`9`) siqnalı kernel tərəfindən dərhal tətbiq olunur və proses onu tuta bilməz."
+    answers:
+      - body: "SIGKILL (9)"
+        is_correct: true
+      - body: "SIGTERM (15)"
+        is_correct: false
+      - body: "SIGHUP (1)"
+        is_correct: false
+      - body: "SIGCONT (18)"
+        is_correct: false
+
+  - type: single
+    body: "`systemd` servisinin `status=203/EXEC` xətası adətən nəyi bildirir?"
+    explanation: "`203/EXEC` `ExecStart` komandasının tapılmadığını, icra icazəsinin (`+x`) olmadığını və ya shebang-ın səhv olduğunu göstərir."
+    answers:
+      - body: "`ExecStart` faylının tapılmadığını və ya icra icazəsinin olmadığını"
+        is_correct: true
+      - body: "Şəbəkə portunun artıq tutulmuş olduğunu"
+        is_correct: false
+      - body: "RAM-ın 100% dolduğunu"
+        is_correct: false
+      - body: "DNS serverinin cavab vermədiyini"
+        is_correct: false
+
+  - type: single
+    body: "`journalctl -u nginx.service -p err --no-pager` əmrində `-p err` nəyi filtrləyir?"
+    explanation: "`-p err` priority səviyyəsi `err` və ondan yüksək (crit, alert, emerg) logları göstərir."
+    answers:
+      - body: "Yalnız xəta (error) və daha kritik səviyyəli logları"
+        is_correct: true
+      - body: "Yalnız uğurlu HTTP 200 sorğularını"
+        is_correct: false
+      - body: "Proseslərin PID siyahısını"
+        is_correct: false
+      - body: "Bütün fayl icazələrini"
+        is_correct: false
+
+  - type: single
+    body: "`*/15 * * * * /opt/sync.sh` cron sətri skripti nə tezliklə işə salır?"
+    explanation: "Birinci sahə dəqiqədir (`*/15` = hər 15 dəqiqədən bir)."
+    answers:
+      - body: "Hər 15 dəqiqədən bir"
+        is_correct: true
+      - body: "Hər 15 saatdan bir"
+        is_correct: false
+      - body: "Ayın 15-i gecə yarısı"
+        is_correct: false
+      - body: "Hər 15 saniyədən bir"
+        is_correct: false
+
+  - type: single
+    body: "`top -b -n 1` əmrində `-b` bayrağı nə üçün istifadə olunur?"
+    explanation: "`-b` (batch mode) `top` çıxışını interaktiv ekran olmadan fayla və ya pipe-a ötürməyə imkan verir."
+    answers:
+      - body: "Skript və pipe üçün qeyri-interaktiv batch rejimində çıxış almaq"
+        is_correct: true
+      - body: "Yalnız arxa plan servislərini silmək"
+        is_correct: false
+      - body: "Binary faylları compile etmək"
+        is_correct: false
+      - body: "CPU tezliyini iki dəfə artırmaq"
+        is_correct: false
+
+  - type: single
+    body: "`.service` unit faylında `NoNewPrivileges=true` əlavə edilməsinin məqsədi nədir?"
+    explanation: "`NoNewPrivileges=true` servisin və övlad proseslərin SUID/SGID vasitəsilə əlavə imtiyaz qazanmasını bloklayır."
+    answers:
+      - body: "Servisin SUID/capabilities vasitəsilə əlavə imtiyaz almasını bloklamaq"
+        is_correct: true
+      - body: "Servisi root kimi işlətmək"
+        is_correct: false
+      - body: "Log yazmağı söndürmək"
+        is_correct: false
+      - body: "Cron tapşırıqlarını silmək"
+        is_correct: false
+
+  - type: single
+    body: "`ps aux` çıxışında `STAT` sütununda `Z` hərfi nəyi göstərir?"
+    explanation: "`Z` (Zombie) icrasını bitirmiş, lakin valideyn proses tərəfindən hələ `wait()` ilə toplanmamış prosesdir."
+    answers:
+      - body: "İcrası bitmiş, lakin valideyni tərəfindən toplanmamış Zombie prosesi"
+        is_correct: true
+      - body: "Sıxışdırılmış (zip) prosesi"
+        is_correct: false
+      - body: "Ən yüksək prioritetli kernel axınını"
+        is_correct: false
+      - body: "Şəbəkə dinləyən soketi"
+        is_correct: false
+
+  - type: single
+    body: "Hücumçunun qalıcı (persistence) olmaq üçün `cron` əlavə etdiyindən şübhələnirsinizsə, hansı yerləri yoxlamalısınız?"
+    explanation: "`/etc/crontab`, `/etc/cron.d/`, `/etc/cron.hourly|daily/` və `/var/spool/cron/crontabs/` bütün sistem və istifadəçi cron işlərini saxlayır."
+    answers:
+      - body: "`/etc/crontab`, `/etc/cron.d/*` və `/var/spool/cron/crontabs/*`"
+        is_correct: true
+      - body: "`/etc/resolv.conf` və `/etc/hosts`"
+        is_correct: false
+      - body: "`/boot/grub` qovluğu"
+        is_correct: false
+      - body: "`/usr/share/doc`"
+        is_correct: false

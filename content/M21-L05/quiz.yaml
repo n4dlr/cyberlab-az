@@ -1,0 +1,110 @@
+pass_score: 70
+attempt_limit: 5
+questions:
+- type: single
+  body: Tələbə `GET /api/notes/101` sorğusunu `102`-yə dəyişərək başqa istifadəçinin
+    qeydini oxuyursa, bu hansı zəiflikdir?
+  explanation: Obyekt səviyyəsində sahiblik yoxlanmadıqda başqasının ID-sini yazmaqla
+    məlumat sızır.
+  answers:
+  - body: IDOR / BOLA (Broken Object Level Authorization)
+    is_correct: true
+  - body: Cross-Site Request Forgery (CSRF)
+    is_correct: false
+  - body: DNS Zone Transfer
+    is_correct: false
+  - body: ARP Spoofing
+    is_correct: false
+- type: single
+  body: IDOR/BOLA zəifliyinin düzgün server-tərəfli həlli hansıdır?
+  explanation: Təhlükəsizlik gizliliklə (obscurity) deyil, hər backend sorğusunda
+    məcburi authorization ilə təmin edilir.
+  answers:
+  - body: Hər sorğuda `auth()->id() === $note->owner_id` (və ya rol/policy) yoxlaması
+      aparmaq
+    is_correct: true
+  - body: Integer ID-ni Base64 ilə kodlaşdırıb göndərmək
+    is_correct: false
+  - body: Endpoint URL-ni frontend-də gizlətmək
+    is_correct: false
+  - body: Yalnız UI-da başqa istifadəçinin düyməsini silmək
+    is_correct: false
+- type: single
+  body: '`User::create($request->all())` yazan Laravel controller hansı zəifliyə risklidir?'
+  explanation: Həmişə `$request->validated()` və modeldə `$fillable` allowlist istifadə
+    olunmalıdır.
+  answers:
+  - body: 'Mass Assignment (məsələn, istifadəçi `role: ''admin''` göndərə bilər)'
+    is_correct: true
+  - body: Buffer Overflow
+    is_correct: false
+  - body: ICMP Redirect
+    is_correct: false
+  - body: Clickjacking
+    is_correct: false
+- type: single
+  body: '`GET /download?file=../../etc/passwd` sorğusunun qarşısını necə almaq olar?'
+  explanation: '`....//` kimi payloadlar tək dəfəlik `str_replace`-dən keçə bilir;
+    canonical path + prefix yoxlaması şərtdir.'
+  answers:
+  - body: '`basename()` / realpath yoxlaması ilə faylın icazəli qovluq daxilində olduğunu
+      təsdiqləmək'
+    is_correct: true
+  - body: Fayl adını yalnız `str_replace('../', '', $file)` ilə bir dəfə silmək
+    is_correct: false
+  - body: 'İstifadəçidən `Accept: application/pdf` headeri tələb etmək'
+    is_correct: false
+  - body: Portu 80-dən 8080-ə dəyişmək
+    is_correct: false
+- type: single
+  body: UUID istifadə etmək IDOR zəifliyini tam aradan qaldırırmı?
+  explanation: UUID sızarsa (log, referrer, API list), authorization olmadıqda yenə
+    məlumat ələ keçirilir.
+  answers:
+  - body: Xeyr — UUID təxmini çətinləşdirir, amma icazə yoxlamasının yerini tutmur
+    is_correct: true
+  - body: Bəli, UUID varsa ownership yoxlaması lazım deyil
+    is_correct: false
+  - body: Bəli, yalnız PostgreSQL-də
+    is_correct: false
+  - body: Yalnız HTTP/2 üzərində
+    is_correct: false
+- type: single
+  body: Üfüqi (Horizontal) vs Şaquli (Vertical) icazə pozuntusu arasındakı fərq nədir?
+  explanation: Hər ikisi OWASP A01 (Broken Access Control) kateqoriyasına daxildir.
+  answers:
+  - body: 'Horizontal: eyni roldakı başqa istifadəçiyə çatmaq; Vertical: adi tələbənin
+      admin funksiyasına çatması'
+    is_correct: true
+  - body: Horizontal yalnız şəbəkədə, Vertical yalnız diskdə olur
+    is_correct: false
+  - body: Heç bir fərqi yoxdur
+    is_correct: false
+  - body: Vertical yalnız GET, Horizontal yalnız POST sorğusudur
+    is_correct: false
+- type: single
+  body: İcazə yoxlaması uğursuz olduqda API hansı HTTP status kodunu qaytarmalıdır?
+  explanation: Düzgün HTTP statusları monitorinq və klient məntiqi üçün vacibdir.
+  answers:
+  - body: 403 Forbidden (və ya obyektin varlığını gizlətmək üçün 404 Not Found)
+    is_correct: true
+  - body: 200 OK boş JSON ilə
+    is_correct: false
+  - body: 302 Redirect ana səhifəyə
+    is_correct: false
+  - body: 500 Internal Server Error
+    is_correct: false
+- type: single
+  body: Access control testlərində hansı yanaşma ən effektivdir?
+  explanation: İcazəsiz cəhdlərin 403/404 qaytardığı avtomatlaşdırılmış testlərlə
+    sübut edilməlidir.
+  answers:
+  - body: İki fərqli rol/hesab (Alice/Bob, tələbə/admin) ilə pozitiv və neqativ API
+      testləri yazmaq
+    is_correct: true
+  - body: Yalnız admin hesabı ilə UI-ı klikləmək
+    is_correct: false
+  - body: Yalnız HTML mənbə koduna baxmaq
+    is_correct: false
+  - body: Rate limiti söndürüb stres test etmək
+    is_correct: false

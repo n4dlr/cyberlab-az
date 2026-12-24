@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "Birbaşa fiziki aparat üzərində işləyən (host əməliyyat sistemi olmadan) hipervizor hansı tipə aiddir?"
+    explanation: "Type 1 (Bare-metal) hipervizorlar (məs. KVM, ESXi, Proxmox) birbaşa aparat üzərində işləyir."
+    answers:
+      - body: "Type 1 (Bare-metal)"
+        is_correct: true
+      - body: "Type 2 (Hosted)"
+        is_correct: false
+      - body: "Type 0 (User-space script)"
+        is_correct: false
+      - body: "Container-only"
+        is_correct: false
+
+  - type: single
+    body: "VM ilə Docker konteyneri arasındakı əsas memarlıq fərqi nədir?"
+    explanation: "Hər VM-in öz kerneli var, konteynerlər isə host Linux kernelini namespaces/cgroups ilə paylaşır."
+    answers:
+      - body: "VM-in öz ayrı əməliyyat sistemi kerneli var, konteynerlər isə host kernelini paylaşır"
+        is_correct: true
+      - body: "Konteynerlərin RAM istifadə etməyə ehtiyacı yoxdur"
+        is_correct: false
+      - body: "VM-lərdə disk olmur"
+        is_correct: false
+      - body: "Konteynerlər yalnız Windows-da işləyir"
+        is_correct: false
+
+  - type: single
+    body: "`qemu-img create -f qcow2 -b base.qcow2 -F qcow2 overlay.qcow2` əmrində `-F qcow2` niyə vacibdir?"
+    explanation: "Baza imicinin formatını açıq göstərmək (auto-detect-dən imtina) host fayllarının təsadüfi/zərərli format kimi oxunması riskini aradan qaldırır."
+    answers:
+      - body: "Baza faylın formatını açıq göstərərək format-təxmini təhlükəsizlik riskinin qarşısını alır"
+        is_correct: true
+      - body: "Diski avtomatik olaraq RAM-a köçürür"
+        is_correct: false
+      - body: "İnternet bağlantısını açır"
+        is_correct: false
+      - body: "Şifrələmə parolunu sıfırlayır"
+        is_correct: false
+
+  - type: single
+    body: "Zəif və ya zərərli proqram analizi üçün hazırlanmış lab VM-i hansı şəbəkə rejimində işləməlidir?"
+    explanation: "Isolated / Internal şəbəkə rejimi həm internetə, həm də yerli LAN-a çıxışı bağlayaraq yayılma riskini sıfırlayır."
+    answers:
+      - body: "İzolyasiyalı daxili şəbəkə (Internal / Isolated)"
+        is_correct: true
+      - body: "Bridge (Fiziki LAN-a birbaşa qoşulma)"
+        is_correct: false
+      - body: "Public IP ilə DMZ"
+        is_correct: false
+      - body: "Host Network (--network host)"
+        is_correct: false
+
+  - type: single
+    body: "VM `Bridge` rejimində qoşulduqda əsas təhlükəsizlik riski nədir?"
+    explanation: "Bridge rejimində VM birbaşa fiziki L2 şəbəkəsinə çıxır və yerli şəbəkədəki digər cihazlara hücum/yayılma baş verə bilər."
+    answers:
+      - body: "Lab VM-i fiziki LAN-dakı digər cihazlara birbaşa çata və ya onlardan təsirlənə bilər"
+        is_correct: true
+      - body: "CPU sürəti 10 dəfə azalır"
+        is_correct: false
+      - body: "Snapshot almaq qeyri-mümkün olur"
+        is_correct: false
+      - body: "UTF-8 simvolları işləmir"
+        is_correct: false
+
+  - type: single
+    body: "Linux sistemlərində `/proc/cpuinfo` faylında Intel aparat virtualizasiyası hansı bayraqla göstərilir?"
+    explanation: "`vmx` Intel VT-x dəstəyini, `svm` isə AMD-V dəstəyini göstərir."
+    answers:
+      - body: "vmx"
+        is_correct: true
+      - body: "avx2"
+        is_correct: false
+      - body: "aes"
+        is_correct: false
+      - body: "sse4"
+        is_correct: false
+
+  - type: single
+    body: "`qcow2` disk formatının əsas üstünlüyü nədir?"
+    explanation: "qcow2 thin-provisioning (dinamik böyümə), backing files və daxili snapshot funksiyalarını dəstəkləyir."
+    answers:
+      - body: "Snapshot, backing file və istifadə edildikcə yer tutma (thin provisioning) dəstəyi"
+        is_correct: true
+      - body: "Yalnız CD-ROM kimi oxunması"
+        is_correct: false
+      - body: "İnternetdən avtomatik paket yükləməsi"
+        is_correct: false
+      - body: "BIOS-u tamamilə əvəz etməsi"
+        is_correct: false
+
+  - type: single
+    body: "Linux cgroups v2 mühitində konteynerin maksimum RAM limitini yoxlamaq üçün hansı fayla baxılır?"
+    explanation: "cgroups v2-də yaddaş limiti `/sys/fs/cgroup/memory.max` faylında saxlanılır."
+    answers:
+      - body: "/sys/fs/cgroup/memory.max"
+        is_correct: true
+      - body: "/etc/resolv.conf"
+        is_correct: false
+      - body: "/boot/grub/grub.cfg"
+        is_correct: false
+      - body: "/proc/uptime"
+        is_correct: false

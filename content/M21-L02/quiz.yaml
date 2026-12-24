@@ -1,0 +1,112 @@
+pass_score: 70
+attempt_limit: 5
+questions:
+- type: single
+  body: 'Aşağıdakı Python kodunda hansı sətir SQL Injection-a yol açır?
+
+    `sql = f"SELECT * FROM users WHERE email = ''{email}''"`'
+  explanation: İstifadəçi girişi SQL məntiqindən ayrılmadıqda `' OR '1'='1` kimi payloadlar
+    sorğunun strukturunu dəyişir.
+  answers:
+  - body: İstifadəçi girişinin birbaşa SQL sətrinə birləşdirilməsi (string interpolation)
+    is_correct: true
+  - body: SELECT * əvəzinə sütun adlarının yazılmaması
+    is_correct: false
+  - body: Tək dırnaq əvəzinə qoşa dırnaq işlədilməməsi
+    is_correct: false
+  - body: WHERE şərtinin indeks olmadan işlədilməsi
+    is_correct: false
+- type: single
+  body: SQL Injection-a qarşı ən etibarlı əsas müdafiə üsulu hansıdır?
+  explanation: Prepared statement SQL strukturunu datadan tam ayırır və input heç
+    vaxt SQL kodu kimi icra edilmir.
+  answers:
+  - body: Parametrli sorğular (Prepared Statements / Bind Parameters)
+    is_correct: true
+  - body: Yalnız frontend-də JavaScript ilə boşluqları silmək
+    is_correct: false
+  - body: Xəta mesajlarını gizlədib string birləşdirməyə davam etmək
+    is_correct: false
+  - body: HTTP metodu olaraq GET yerinə POST istifadə etmək
+    is_correct: false
+- type: single
+  body: Tətbiq SQL xətasını göstərmir, lakin `SLEEP(5)` payloadı cavabı 5 saniyə gecikdirirsə,
+    bu hansı SQLi növüdür?
+  explanation: Cavabda data və ya xəta görünmədikdə vaxt gecikməsi ilə məntiq yoxlanışı
+    Time-based Blind SQLi adlanır.
+  answers:
+  - body: Time-based Blind SQL Injection
+    is_correct: true
+  - body: Error-based SQL Injection
+    is_correct: false
+  - body: UNION-based SQL Injection
+    is_correct: false
+  - body: Second-order XSS
+    is_correct: false
+- type: single
+  body: '`UNION SELECT` hücumunun uğurlu olması üçün hansı texniki şərt ödənməlidir?'
+  explanation: SQL standartına görə UNION yalnız eyni sütun sayına və uyğun tiplərə
+    malik nəticə çoxluqlarını birləşdirir.
+  answers:
+  - body: İki SELECT sorğusunda sütun sayı və uyğun data tipləri eyni olmalıdır
+    is_correct: true
+  - body: Cədvəldə mütləq primary key olmalıdır
+    is_correct: false
+  - body: Server HTTPS işlətməməlidir
+    is_correct: false
+  - body: Baza yalnız PostgreSQL olmalıdır
+    is_correct: false
+- type: single
+  body: WAF (Web Application Firewall) SQLi-yə qarşı niyə təkbaşına kifayət deyil?
+  explanation: WAF dərininə müdafiə qatıdır (defense in depth), lakin zəif kodu əvəz
+    etmir.
+  answers:
+  - body: Obfuskasiya və encoding ilə qayda bazası keçilə bilər; əsas düzəliş kod
+      səviyyəsində olmalıdır
+    is_correct: true
+  - body: WAF yalnız TCP port 22-ni yoxlaya bilir
+    is_correct: false
+  - body: WAF prepared statement-ləri pozur
+    is_correct: false
+  - body: WAF yalnız GET sorğularını bloklayır
+    is_correct: false
+- type: single
+  body: Verilənlər bazası hesabına `least privilege` tətbiq etmək SQLi zamanı nəyi
+    azaldır?
+  explanation: Tətbiq DB istifadəçisinin yalnız lazım olan cədvəllərdə `SELECT/INSERT/UPDATE`
+    icazəsi olmalıdır.
+  answers:
+  - body: Hücumçunun `DROP TABLE`, fayl oxuma və ya sistem əmri icra etmə təsirini
+      (blast radius)
+    is_correct: true
+  - body: HTTP TLS handshake müddətini
+    is_correct: false
+  - body: CSS fayllarının ölçüsünü
+    is_correct: false
+  - body: Brauzer cookie ölçüsünü
+    is_correct: false
+- type: single
+  body: Aşağıdakı sorğulardan hansı `id` parametri üçün təhlükəsizdir?
+  explanation: Placeholder (`?` və ya `:id`) istifadəsi dəyərin yalnız literal data
+    kimi emalını təmin edir.
+  answers:
+  - body: '`SELECT id, name FROM products WHERE id = ?` (parametr kimi `[id]`)'
+    is_correct: true
+  - body: '`SELECT id, name FROM products WHERE id = ` + id'
+    is_correct: false
+  - body: '`SELECT id, name FROM products WHERE name LIKE ''%` + q + `%''`'
+    is_correct: false
+  - body: '`EXEC(''SELECT * FROM products WHERE id='' + @id)`'
+    is_correct: false
+- type: single
+  body: SQLi yoxlaması zamanı hansı etik və texniki qayda məcburidir?
+  explanation: İcazəsiz sistemlərdə SQLi testi qanunsuz və etikaya ziddir.
+  answers:
+  - body: Yalnız yazılı icazəli (RoE) və izolyasiyalı lab hədəfində test aparmaq
+    is_correct: true
+  - body: İstənilən ictimai saytda `UNION SELECT` sınağı etmək
+    is_correct: false
+  - body: İstifadəçi parollarını açıq formada hesabatda paylaşmaq
+    is_correct: false
+  - body: Audit loglarını testdən sonra silmək
+    is_correct: false

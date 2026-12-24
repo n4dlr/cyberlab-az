@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "Linux sistemlərində `root` istifadəçisinin UID dəyəri neçədir?"
+    explanation: "`UID 0` həmişə super-istifadəçi (`root`) hesabına məxsusdur."
+    answers:
+      - body: "0"
+        is_correct: true
+      - body: "1"
+        is_correct: false
+      - body: "1000"
+        is_correct: false
+      - body: "999"
+        is_correct: false
+
+  - type: single
+    body: "Şəxsi SSH açarı (`id_ed25519`) üçün tövsiyə edilən oktal icazə hansıdır?"
+    explanation: "Yalnız sahibinin oxuyub-yaza bilməsi üçün `0600` (`-rw-------`) tələb olunur."
+    answers:
+      - body: "0600"
+        is_correct: true
+      - body: "0777"
+        is_correct: false
+      - body: "0644"
+        is_correct: false
+      - body: "4755"
+        is_correct: false
+
+  - type: single
+    body: "`umask 0027` aktiv olduqda yeni yaradılan adi faylın (`666` baza) icazəsi necə olacaq?"
+    explanation: "666 maskalanmış 027 ilə (rwxr-x--- bitlərindən x çıxılmaqla): 666 & ~027 = 640 (`-rw-r-----`)."
+    answers:
+      - body: "640 (-rw-r-----)"
+        is_correct: true
+      - body: "777 (-rwxrwxrwx)"
+        is_correct: false
+      - body: "666 (-rw-rw-rw-)"
+        is_correct: false
+      - body: "755 (-rwxr-xr-x)"
+        is_correct: false
+
+  - type: single
+    body: "Bir icra olunan binarda SUID (`4xxx`) biti aktivdirsə, o icra ediləndə hansı UID ilə işləyir?"
+    explanation: "SUID biti prosesə onu işə salan istifadəçinin deyil, faylın sahibinin effektiv UID-sini (EUID) verir."
+    answers:
+      - body: "Faylın sahibinin UID-si ilə (effective UID)"
+        is_correct: true
+      - body: "Həmişə guest istifadəçisi ilə"
+        is_correct: false
+      - body: "Yalnız qrupun adı ilə"
+        is_correct: false
+      - body: "Heç bir UID olmadan"
+        is_correct: false
+
+  - type: single
+    body: "`/tmp` qovluğundakı `1777` icazəsində `1` (Sticky bit — `t`) nə iş görür?"
+    explanation: "Sticky bit istifadəçilərin bir-birinin faylını silməsinin və ya adını dəyişməsinin qarşısını alır."
+    answers:
+      - body: "İstifadəçilərin yalnız öz sahib olduqları faylları silə bilməsini təmin edir"
+        is_correct: true
+      - body: "Faylları avtomatik şifrələyir"
+        is_correct: false
+      - body: "Hər faylı SUID edir"
+        is_correct: false
+      - body: "Qovluğu read-only edir"
+        is_correct: false
+
+  - type: single
+    body: "Qovluq üzərində SGID (`2xxx`) biti qoyulduqda nə baş verir?"
+    explanation: "SGID qovluqda yaradılan yeni fayl və alt qovluqların qrup sahibinin valideyn qovluqdan miras alınmasını təmin edir."
+    answers:
+      - body: "Qovluq daxilində yaradılan yeni fayllar valideyn qovluğun qrupunu miras alır"
+        is_correct: true
+      - body: "Qovluq daxilindəki bütün fayllar silinir"
+        is_correct: false
+      - body: "Yalnız root istifadəçisi oxuya bilir"
+        is_correct: false
+      - body: "Fayllar şəbəkəyə paylaşılır"
+        is_correct: false
+
+  - type: single
+    body: "`ls -l` çıxışında icazələrin sonunda `+` işarəsi (`-rw-r-----+`) nəyi göstərir?"
+    explanation: "`+` simvolu faylda standart POSIX icazələrindən əlavə ACL (Access Control List) qaydasının olduğunu bildirir."
+    answers:
+      - body: "Fayl üzərində əlavə ACL (Access Control List) qaydalarının mövcud olduğunu"
+        is_correct: true
+      - body: "Faylın SUID olduğunu"
+        is_correct: false
+      - body: "Faylın zədələndiyini"
+        is_correct: false
+      - body: "Faylın hard link olduğunu"
+        is_correct: false
+
+  - type: single
+    body: "Docker konteynerlərində `--security-opt no-new-privileges:true` parametri hansı hücumun qarşısını alır?"
+    explanation: "`no-new-privileges` execve zamanı SUID/SGID və ya fayl capabilities vasitəsilə imtiyaz yüksəltməsini bloklayır."
+    answers:
+      - body: "SUID/SGID və capabilities vasitəsilə konteyner daxilində imtiyaz yüksəltməsinin"
+        is_correct: true
+      - body: "DNS sorğularının göndərilməsinin"
+        is_correct: false
+      - body: "RAM istifadəsinin ölçülməsinin"
+        is_correct: false
+      - body: "Mətn fayllarının `cat` ilə oxunmasının"
+        is_correct: false

@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "`nftables` konfiqurasiyasında `Deny-by-Default` siyasəti hansı sətirlə təyin olunur?"
+    explanation: "Chain başlığında `policy drop;` yazıldıqda uyğun `accept` qaydası olmayan bütün paketlər atılır."
+    answers:
+      - body: "`policy drop;`"
+        is_correct: true
+      - body: "`policy accept;`"
+        is_correct: false
+      - body: "`allow all;`"
+        is_correct: false
+      - body: "`forward off;`"
+        is_correct: false
+
+  - type: single
+    body: "`ct state established,related accept` qaydası nə edir?"
+    explanation: "Stateful conntrack mexanizmi ilə artıq icazə verilmiş aktiv bağlantıların cavab paketlərini buraxır."
+    answers:
+      - body: "Artıq qurulmuş bağlantıların cavab paketlərinə stateful icazə verir"
+        is_correct: true
+      - body: "Bütün yeni gələn SSH cəhdlərini qəbul edir"
+        is_correct: false
+      - body: "Loopback interfeysini bağlayır"
+        is_correct: false
+      - body: "DNS keşini təmizləyir"
+        is_correct: false
+
+  - type: single
+    body: "İctimai internetə xidmət edən Reverse Proxy (Nginx) hansı şəbəkə zonasında yerləşdirilməlidir?"
+    explanation: "Xaricə açıq servislər daxili korporativ şəbəkədən təcrid olunmuş DMZ zonasında yerləşir."
+    answers:
+      - body: "DMZ (Demilitarized Zone)"
+        is_correct: true
+      - body: "Domain Controller ilə eyni seqmentdə"
+        is_correct: false
+      - body: "Database Master qovluğunda"
+        is_correct: false
+      - body: "Bridge LAN 0-da"
+        is_correct: false
+
+  - type: single
+    body: "WireGuard VPN-in ənənəvi VPN-lərə nisbətən əsas üstünlüyü nədir?"
+    explanation: "WireGuard müasir kriptoqrafiya (Curve25519/ChaCha20), kiçik kod bazası və səssiz/stateless əl sıxması ilə yüksək sürət və təhlükəsizlik verir."
+    answers:
+      - body: "Kiçik kod bazası, müasir kriptoqrafiya (ChaCha20/Curve25519) və kernel səviyyəli performans"
+        is_correct: true
+      - body: "Şifrələməsiz plain-text tunel"
+        is_correct: false
+      - body: "Yalnız TCP 80 üzərindən işləməsi"
+        is_correct: false
+      - body: "Sertifikat və açar tələb etməməsi"
+        is_correct: false
+
+  - type: single
+    body: "Forward Proxy və Reverse Proxy arasındakı əsas fərq hansıdır?"
+    explanation: "Forward proxy klientlərin çıxışını, Reverse proxy isə serverlərə gələn girişi idarə edir."
+    answers:
+      - body: "Forward proxy klientlər adından xaricə çıxır, Reverse proxy serverlər adından gələn sorğuları qarşılayır"
+        is_correct: true
+      - body: "İkisi tam eyni şeydir"
+        is_correct: false
+      - body: "Reverse proxy yalnız UDP paketlərini bloklayır"
+        is_correct: false
+      - body: "Forward proxy yalnız kerneldə işləyir"
+        is_correct: false
+
+  - type: single
+    body: "Firewall zəncirində (chain) qaydalar hansı ardıcıllıqla yoxlanılır?"
+    explanation: "Firewall qaydaları yuxarıdan aşağıya oxunur və ilk uyğun gələn qayda tətbiq edilir."
+    answers:
+      - body: "Yuxarıdan aşağıya, ilk uyğun gələn qayda (First Match)"
+        is_correct: true
+      - body: "Təsadüfi sıra ilə"
+        is_correct: false
+      - body: "Aşağıdan yuxarıya"
+        is_correct: false
+      - body: "Port nömrəsinə görə azalan sıra ilə"
+        is_correct: false
+
+  - type: single
+    body: "DMZ seqmentindən daxili verilənlər bazası (DB) zonasına firewall siyasəti necə olmalıdır?"
+    explanation: "DMZ-dən daxili zonaya yalnız konkret tətbiqin ehtiyac duyduğu tək port (məs. DB 5432) və mənbə IP icazəli olmalıdır."
+    answers:
+      - body: "Yalnız müəyyən edilmiş tətbiq portuna və konkret hostlara icazə, qalan hər şey DROP"
+        is_correct: true
+      - body: "Bütün portlara `accept`"
+        is_correct: false
+      - body: "DB-nin özünü internetə açmaq"
+        is_correct: false
+      - body: "Firewall-ı söndürmək"
+        is_correct: false
+
+  - type: single
+    body: "`nftables`-da `iif \"lo\" accept` qaydasını unutsanız nə baş verər?"
+    explanation: "`policy drop` aktivdirsə, öz daxili `127.0.0.1` loopback əlaqələri belə bloklanar."
+    answers:
+      - body: "Sistem daxili `127.0.0.1` (loopback) trafikini belə bloklaya bilər"
+        is_correct: true
+      - body: "Bütün Wi-Fi şəbəkələri açılar"
+        is_correct: false
+      - body: "RAM ikiqat artar"
+        is_correct: false
+      - body: "SSH açarı silinər"
+        is_correct: false

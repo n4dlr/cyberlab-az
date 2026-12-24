@@ -1,0 +1,67 @@
+# Environment & Secrets (NEVER commit real secrets or certs)
+.env
+.env.*
+!.env.example
+infra/nginx/certs/*
+!infra/nginx/certs/.gitkeep
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Backups & Database Dumps
+backups/
+*.sql
+*.sql.gz
+*.sql.gz.sha256
+*.sqlite
+*.sqlite3
+*.db
+
+# Python / FastAPI Orchestrator / Tests
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+htmlcov/
+.coverage
+
+# Laravel / Node (complementing apps/web/.gitignore)
+apps/web/vendor/
+apps/web/node_modules/
+apps/web/public/build/
+apps/web/public/hot
+apps/web/storage/*.key
+apps/web/storage/logs/*
+apps/web/storage/framework/cache/*
+apps/web/storage/framework/sessions/*
+apps/web/storage/framework/views/*
+apps/web/.phpunit.result.cache
+apps/web/bootstrap/cache/*.php
+
+# Playwright / E2E Artifacts
+test-results/
+playwright-report/
+.playwright/
+
+# VM Disk Images
+*.qcow2
+*.vmdk
+*.vdi
+*.iso
+.vagrant/
+
+# OS & IDE Files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/

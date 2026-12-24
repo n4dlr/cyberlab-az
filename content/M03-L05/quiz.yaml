@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "Active Directory memarlığında əsas təhlükəsizlik sərhədi (Security Boundary) hansı struktur hesab olunur?"
+    explanation: "AD-də əsas təhlükəsizlik sərhədi Domain deyil, Forest-dir (çünki eyni Forest içində Enterprise Admins bütün domenlərə nəzarət edir)."
+    answers:
+      - body: "Forest (Meşə)"
+        is_correct: true
+      - body: "OU (Organizational Unit)"
+        is_correct: false
+      - body: "GPO"
+        is_correct: false
+      - body: "Yalnız bircə iş stansiyası"
+        is_correct: false
+
+  - type: single
+    body: "Kerberos autentifikasiyasında istifadəçi ilk olaraq KDC-dən hansı bileti alır və sonra servislərə daxil olmaq üçün nə alır?"
+    explanation: "İstifadəçi əvvəl TGT (Ticket Granting Ticket) alır, sonra TGT ilə hər servis üçün TGS (Service Ticket) əldə edir."
+    answers:
+      - body: "Əvvəl TGT, sonra servis üçün TGS"
+        is_correct: true
+      - body: "Əvvəl TGS, sonra DHCP"
+        is_correct: false
+      - body: "Yalnız açıq mətnlə parol"
+        is_correct: false
+      - body: "Yalnız NTLM v1 hash"
+        is_correct: false
+
+  - type: single
+    body: "Kerberos protokolunun işləməsi üçün klient və Domain Controller arasında saat fərqi adətən maksimum neçə dəqiqə ola bilər?"
+    explanation: "Kerberos replay hücumlarının qarşısını almaq üçün standart olaraq maksimum 5 dəqiqə saat fərqinə icazə verir."
+    answers:
+      - body: "5 dəqiqə"
+        is_correct: true
+      - body: "24 saat"
+        is_correct: false
+      - body: "30 gün"
+        is_correct: false
+      - body: "Saat fərqi əhəmiyyətsizdir"
+        is_correct: false
+
+  - type: single
+    body: "LDAP və şifrələnmiş LDAPS standart olaraq hansı TCP portlarında işləyir?"
+    explanation: "LDAP port `389`, TLS ilə qorunan LDAPS isə port `636` üzərində işləyir."
+    answers:
+      - body: "389 (LDAP) və 636 (LDAPS)"
+        is_correct: true
+      - body: "80 və 443"
+        is_correct: false
+      - body: "22 və 21"
+        is_correct: false
+      - body: "5985 və 5986"
+        is_correct: false
+
+  - type: single
+    body: "AD-də mərkəzi təhlükəsizlik siyasətlərini tətbiq edən obyekt və onun bağlandığı struktur hansıdır?"
+    explanation: "GPO (Group Policy Object) Domain və ya OU-lara bağlanır; siyasətlər SYSVOL paylaşımında saxlanır."
+    answers:
+      - body: "GPO (Group Policy Object) — Domain və OU-lara bağlanır"
+        is_correct: true
+      - body: "ARP — MAC cədvəlinə bağlanır"
+        is_correct: false
+      - body: "TGT — Swap bölməsinə bağlanır"
+        is_correct: false
+      - body: "SAM — yalnız brauzerə bağlanır"
+        is_correct: false
+
+  - type: single
+    body: "Linux sistemlərində Active Directory Domain Controller qurmaq üçün açıq mənbəli əsas həll hansıdır?"
+    explanation: "Samba AD DC Linux üzərində Kerberos KDC, LDAP və SMB/SYSVOL təqdim edən rəsmi AD DC uyğunluğudur."
+    answers:
+      - body: "Samba AD DC"
+        is_correct: true
+      - body: "Apache HTTPd"
+        is_correct: false
+      - body: "Nginx Proxy"
+        is_correct: false
+      - body: "Cron"
+        is_correct: false
+
+  - type: single
+    body: "NTLM-in Kerberos-a nisbətən əsas təhlükəsizlik zəifliyi nədir?"
+    explanation: "NTLM Pass-the-Hash və NTLM Relay hücumlarına həssasdır və qarşılıqlı (mutual) server autentifikasiyası zəifdir."
+    answers:
+      - body: "Pass-the-Hash və NTLM Relay hücumlarına açıq olması"
+        is_correct: true
+      - body: "NTP saat sinxronizasiyası tələb etməsi"
+        is_correct: false
+      - body: "Yalnız AES-256 işlətməsi"
+        is_correct: false
+      - body: "LDAP sorğularını bloklaması"
+        is_correct: false
+
+  - type: single
+    body: "LDAP-da Man-in-the-Middle və Relay hücumlarının qarşısını almaq üçün hansı iki müdafiə aktivləşdirilməlidir?"
+    explanation: "LDAP Signing və LDAP Channel Binding (LDAPS üzərində) LDAP trafikinin dəyişdirilməsini və relay edilməsini bloklayır."
+    answers:
+      - body: "LDAP Signing və LDAP Channel Binding (LDAPS)"
+        is_correct: true
+      - body: "Anonymous LDAP Bind"
+        is_correct: false
+      - body: "NTLMv1 aktivləşdirilməsi"
+        is_correct: false
+      - body: "Port 88-in bağlanması"
+        is_correct: false

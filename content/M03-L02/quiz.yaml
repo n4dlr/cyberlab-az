@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "Adi istifadəçinin Administrator hüququ olmadan persistence yaratmaq üçün ən çox istifadə etdiyi Registry bölməsi hansıdır?"
+    explanation: "`HKEY_CURRENT_USER` (`HKCU`) yalnız cari istifadəçiyə məxsusdur və admin hüququ olmadan yazıla bilər."
+    answers:
+      - body: "`HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run`"
+        is_correct: true
+      - body: "`HKLM\\SAM\\Domains`"
+        is_correct: false
+      - body: "`HKLM\\SECURITY\\Policy`"
+        is_correct: false
+      - body: "`/etc/cron.d`"
+        is_correct: false
+
+  - type: single
+    body: "Bir Windows servisinin icra yolunu (`BINARY_PATH_NAME`) və hansı hesabla işlədiyini görmək üçün hansı `sc` komandası istifadə olunur?"
+    explanation: "`sc qc <ServisAdı>` (Query Config) servisin konfiqurasiyasını göstərir."
+    answers:
+      - body: "`sc qc <ServisAdı>`"
+        is_correct: true
+      - body: "`sc delete <ServisAdı>`"
+        is_correct: false
+      - body: "`sc pause <ServisAdı>`"
+        is_correct: false
+      - body: "`sc lock`"
+        is_correct: false
+
+  - type: single
+    body: "Bütün açılış nöqtələrini (Run açarları, Servislər, Scheduled Tasks) rəqəmsal imza yoxlaması ilə göstərən Sysinternals aləti hansıdır?"
+    explanation: "Sysinternals `Autoruns` bütün persistence məkanlarını skan edib imzasız/şübhəli qeydləri işarələyir."
+    answers:
+      - body: "Autoruns"
+        is_correct: true
+      - body: "Notepad"
+        is_correct: false
+      - body: "Diskpart"
+        is_correct: false
+      - body: "Ping"
+        is_correct: false
+
+  - type: single
+    body: "Legitim Windows `svchost.exe` prosesinin normal yolu və valideyn prosesi necə olmalıdır?"
+    explanation: "Həqiqi `svchost.exe` yalnız `C:\\Windows\\System32\\svchost.exe` yolunda olur və `services.exe` tərəfindən işə salınır."
+    answers:
+      - body: "`C:\\Windows\\System32\\svchost.exe`, valideyn prosesi `services.exe`"
+        is_correct: true
+      - body: "`C:\\Users\\Public\\svchost.exe`, valideyn `cmd.exe`"
+        is_correct: false
+      - body: "`C:\\Temp\\svchost.exe`, valideyn `explorer.exe`"
+        is_correct: false
+      - body: "İstənilən qovluqda ola bilər"
+        is_correct: false
+
+  - type: single
+    body: "`Run` və `RunOnce` Registry açarları arasındakı fərq nədir?"
+    explanation: "`RunOnce` açarındakı əmr sistemə girişdə bir dəfə icra olunduqdan sonra silinir, `Run` isə hər girişdə qalır."
+    answers:
+      - body: "`RunOnce` bir dəfə icra olunub silinir, `Run` hər girişdə işləyir"
+        is_correct: true
+      - body: "`RunOnce` yalnız Linux-da işləyir"
+        is_correct: false
+      - body: "`Run` yalnız sistem sönəndə işləyir"
+        is_correct: false
+      - body: "Heç bir fərq yoxdur"
+        is_correct: false
+
+  - type: single
+    body: "Windows-da planlı tapşırıqları (Scheduled Tasks) əmr sətrindən sorğulamaq üçün hansı alət işlədilir?"
+    explanation: "`schtasks /query /fo LIST /v` planlı tapşırıqları detallı göstərir."
+    answers:
+      - body: "`schtasks`"
+        is_correct: true
+      - body: "`fdisk`"
+        is_correct: false
+      - body: "`ifconfig`"
+        is_correct: false
+      - body: "`chmod`"
+        is_correct: false
+
+  - type: single
+    body: "Registry `HKLM` hive faylları (`SYSTEM`, `SOFTWARE`, `SAM`) diskdə hansı qovluqda saxlanır?"
+    explanation: "Sistem hive faylları `C:\\Windows\\System32\\config` qovluğunda yerləşir."
+    answers:
+      - body: "`C:\\Windows\\System32\\config`"
+        is_correct: true
+      - body: "`C:\\Temp\\registry`"
+        is_correct: false
+      - body: "`C:\\Program Files\\Hives`"
+        is_correct: false
+      - body: "`C:\\Users\\Default\\Desktop`"
+        is_correct: false
+
+  - type: single
+    body: "İstifadəçinin `%APPDATA%` və ya `%TEMP%` qovluğundan imzasız icra fayllarını işə salmasının qarşısını almaq üçün hansı Windows müdafiəsi tətbiq edilir?"
+    explanation: "AppLocker və ya WDAC (Windows Defender Application Control) yalnız etibarlı/imzalı və standart qovluqlardakı proqramların icrasına icazə verir."
+    answers:
+      - body: "AppLocker və ya Windows Defender Application Control (WDAC)"
+        is_correct: true
+      - body: "UAC-ı tam söndürmək"
+        is_correct: false
+      - body: "Guest hesabını aktivləşdirmək"
+        is_correct: false
+      - body: "Task Manager-i silmək"
+        is_correct: false

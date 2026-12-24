@@ -1,0 +1,111 @@
+pass_score: 70
+attempt_limit: 5
+questions:
+- type: single
+  body: SOC L1 analitikinin əsas gündəlik vəzifəsi hansıdır?
+  explanation: 'L1 ilk müdafiə xəttidir: sürətli triage və düzgün eskalasiya MTTR-i
+    (cavab vaxtını) aşağı salır.'
+  answers:
+  - body: Alert növbəsində ilkin triage aparmaq, false positive-ləri ayırmaq və real
+      insidentləri L2-yə eskalasiya etmək
+    is_correct: true
+  - body: Şirkətin bütün firewall-larını silmək
+    is_correct: false
+  - body: Yalnız malware reverse engineering etmək
+    is_correct: false
+  - body: Serverlərin RAM modullarını dəyişmək
+    is_correct: false
+- type: single
+  body: Planlı, icazəli zəiflik skanerinin yaratdığı alert hansı kateqoriyaya düşür?
+  explanation: Təsdiqlənmiş skan IP-si və zaman pəncərəsi yoxlanıldıqdan sonra ticket
+    bağlanır və ya tuning edilir.
+  answers:
+  - body: Benign Positive / False Positive (təhlükəli hücum deyil, təsdiqlənmiş fəaliyyətdir)
+    is_correct: true
+  - body: Critical Ransomware Active
+    is_correct: false
+  - body: Data Exfiltration Confirmed
+    is_correct: false
+  - body: Zero-Day Kernel Exploit
+    is_correct: false
+- type: single
+  body: 'Aşağıdakı alertlərdən hansı ən yüksək prioritetlə (Severity: Critical) eskalasiya
+    edilməlidir?'
+  explanation: Encoded PowerShell + LSASS access credential dumping əlamətidir və
+    dərhal araşdırılmalıdır.
+  answers:
+  - body: Xarici IP-dən gələn encoded PowerShell və `lsass.exe` yaddaşına giriş
+    is_correct: true
+  - body: İnternal healthcheck `/up` endpointinə HTTP 200 sorğusu
+    is_correct: false
+  - body: Planlı gecə ehtiyat nüsxəsi (backup) tamamlanması
+    is_correct: false
+  - body: İstifadəçinin normal iş saatında bir dəfə səhv parol yazması
+    is_correct: false
+- type: single
+  body: SOC-da `Playbook` nə üçündür?
+  explanation: Playbook-lar növbətçi analitiklərin ardıcıl və sürətli qərar verməsini
+    təmin edir.
+  answers:
+  - body: Konkret alert növü üçün standart, təkrarlanan araşdırma və cavab addımlarını
+      müəyyən etmək
+    is_correct: true
+  - body: Bütün alertləri avtomatik ignore etmək
+    is_correct: false
+  - body: İstifadəçi parollarını Excel-də saxlamaq
+    is_correct: false
+  - body: Server CPU tezliyini artırmaq
+    is_correct: false
+- type: single
+  body: SLA (Service Level Agreement) SOC kontekstində nəyi ölçür?
+  explanation: Critical alertlər üçün reaksiya SLA-sı adətən dəqiqələrlə ölçülür (məsələn,
+    15 dəqiqə).
+  answers:
+  - body: Alertin aşkarlanmasından sonra ilk reaksiya (MTTD/MTTA) və həll vaxtı hədəflərini
+    is_correct: true
+  - body: Yalnız internet sürətini
+    is_correct: false
+  - body: CPU nüvələrinin sayını
+    is_correct: false
+  - body: DNS TTL dəyərini
+    is_correct: false
+- type: single
+  body: Yüksək sayda False Positive alertlərin əsas riski nədir?
+  explanation: SIEM qaydaları dövri olaraq tuning edilməlidir ki, səs-küy azalsın.
+  answers:
+  - body: Alert fatigue — analitiklərin real kritik hücumları gözdən qaçırması
+    is_correct: true
+  - body: Diskin şifrlənməsi
+    is_correct: false
+  - body: DNS serverinin silinməsi
+    is_correct: false
+  - body: HTTPS sertifikatının ləğvi
+    is_correct: false
+- type: single
+  body: İnsidenti L2-yə eskalasiya edərkən hansı məlumatlar mütləq ticket-ə əlavə
+    edilməlidir?
+  explanation: Kontekst tam olduqda L2 araşdırmaya sıfırdan başlamaq məcburiyyətində
+    qalmır.
+  answers:
+  - body: UTC vaxt damğası, mənbə/hədəf IP, host, istifadəçi, proses/log sübutu və
+      görülən ilkin addımlar
+    is_correct: true
+  - body: Yalnız 'təcili baxın' mesajı
+    is_correct: false
+  - body: Şəxsi parollar və tam açıq flaglar
+    is_correct: false
+  - body: Səbəbsiz screenshot kəsimi
+    is_correct: false
+- type: single
+  body: True Positive alert aşkarlandıqda ilk doğru addım hansıdır?
+  explanation: Loglar forensika və hücum zəncirini (timeline) qurmaq üçün əsas sübutdur.
+  answers:
+  - body: Sübutu qoruyub konteksti yoxlamaq və playbook-a uyğun containment / eskalasiya
+      başlatmaq
+    is_correct: true
+  - body: Log faylını dərhal silmək
+    is_correct: false
+  - body: Serveri yoxlamadan internetə açmaq
+    is_correct: false
+  - body: Alert qaydasını söndürmək
+    is_correct: false

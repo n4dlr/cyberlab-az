@@ -1,0 +1,20 @@
+slug: m04-l07-assembly-basics
+runtime: docker
+image: cyberlab/m04-dev:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m04-l07-asm-cmp-condition
+  category: programming
+  difficulty: 2
+  points: 140
+  flag_mode: dynamic_hmac
+hints:
+  - cost: 10
+    body: "`cmp`, `jmp` və `objdump -d -M intel` bölmələrinə baxın."
+  - cost: 20
+    body: "`objdump -d -M intel /lab/fixtures/asm_gate` çıxışında `<check_pin>:` funksiyasında `cmp` edilən hex ədədi onluğa çevirin."
+  - cost: 30
+    body: "Tapılan PIN ilə `/lab/fixtures/asm_gate <PIN>` işə salın və alınan nəticəni `/workspace/asm_report.json` (`pin`, `flag`) faylına yazın."

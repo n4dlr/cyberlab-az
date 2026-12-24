@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "DOM-a etibarsız istifadəçi mətni yazarkən DOM XSS hücumundan qoruyan təhlükəsiz xassə hansıdır?"
+    explanation: "`textContent` mətni HTML kimi parse etmir, adi mətn kimi yerləşdirir; `innerHTML` isə HTML/JS icra edə bilir."
+    answers:
+      - body: "`element.textContent`"
+        is_correct: true
+      - body: "`element.innerHTML`"
+        is_correct: false
+      - body: "`document.write()`"
+        is_correct: false
+      - body: "`eval()`"
+        is_correct: false
+
+  - type: single
+    body: "Same-Origin Policy (SOP) baxımından `https://app.az:443` ünvanı ilə hansı ünvan eyni Origin sayılır?"
+    explanation: "Origin yalnız `protokol + domen + port` tam eyni olduqda bərabərdir."
+    answers:
+      - body: "`https://app.az/dashboard`"
+        is_correct: true
+      - body: "`http://app.az/dashboard`"
+        is_correct: false
+      - body: "`https://api.app.az/v1`"
+        is_correct: false
+      - body: "`https://app.az:8443/dashboard`"
+        is_correct: false
+
+  - type: single
+    body: "Sessiya tokenini `localStorage` əvəzinə `HttpOnly` cookie-də saxlamağın əsas səbəbi nədir?"
+    explanation: "`localStorage` bütün JavaScript kodlarına açıqdır (XSS zamanı dərhal oğurlanır); `HttpOnly` cookie-ni JS oxuya bilmir."
+    answers:
+      - body: "XSS zamanı JavaScript-in tokeni oxumasının qarşısını almaq"
+        is_correct: true
+      - body: "`localStorage`-in yalnız 10 bayt tutması"
+        is_correct: false
+      - body: "Cookie-lərin şifrəsiz olması"
+        is_correct: false
+      - body: "CORS-u ləğv etmək"
+        is_correct: false
+
+  - type: single
+    body: "Serverin gələn `Origin` başlığını yoxlamadan `Access-Control-Allow-Origin`-də geri qaytarması və `Allow-Credentials: true` verməsi nəyə səbəb olur?"
+    explanation: "İstənilən zərərli sayt istifadəçinin cookie-si ilə autentifikasiyalı API məlumatlarını cross-origin oxuya bilər."
+    answers:
+      - body: "İstənilən kənar saytın autentifikasiyalı istifadəçi məlumatlarını oxumasına (CORS misconfiguration)"
+        is_correct: true
+      - body: "Bütün XSS-lərin tam bağlanmasına"
+        is_correct: false
+      - body: "TLS 1.3-ün aktivləşməsinə"
+        is_correct: false
+      - body: "SQL injection-un qarşısının alınmasına"
+        is_correct: false
+
+  - type: single
+    body: "CSP (`Content-Security-Policy`) başlığının əsas funksiyası nədir?"
+    explanation: "CSP brauzerə hansı mənbələrdən skript, stil və resurs yükləməyə icazə verildiyini bildirərək XSS təsirini azaldır."
+    answers:
+      - body: "Brauzerdə icra oluna bilən skript və resurs mənbələrini məhdudlaşdıraraq XSS-i bloklamaq"
+        is_correct: true
+      - body: "Verilənlər bazası indekslərini yaratmaq"
+        is_correct: false
+      - body: "DNS zone transfer etmək"
+        is_correct: false
+      - body: "SSH açarlarını saxlamaq"
+        is_correct: false
+
+  - type: single
+    body: "Frontend JavaScript koduna (`bundle.js`) gizli API açarı yazmaq niyə təhlükəlidir?"
+    explanation: "Frontend kodu istifadəçinin brauzerinə göndərilir və DevTools / View Source ilə hər kəs tərəfindən oxuna bilir."
+    answers:
+      - body: "Brauzerə göndərilən bütün JS kodu hər bir istifadəçi tərəfindən oxuna bilir"
+        is_correct: true
+      - body: "JavaScript sətirləri saxlaya bilmir"
+        is_correct: false
+      - body: "JSON.parse() açarı silir"
+        is_correct: false
+      - body: "Yalnız Linux-da işləyir"
+        is_correct: false
+
+  - type: single
+    body: "JSON mətnini JavaScript obyektinə çevirməyin təhlükəsiz standart yolu hansıdır?"
+    explanation: "`JSON.parse()` yalnız data parse edir, kod icra etmir (`eval` təhlükəlidir)."
+    answers:
+      - body: "`JSON.parse(str)`"
+        is_correct: true
+      - body: "`eval('(' + str + ')')`"
+        is_correct: false
+      - body: "`new Function(str)`"
+        is_correct: false
+      - body: "`document.write(str)`"
+        is_correct: false
+
+  - type: single
+    body: "Brauzer sorğu göndərməzdən əvvəl serverin CORS icazəsini yoxlamaq üçün hansı HTTP metodu ilə preflight sorğusu göndərir?"
+    explanation: "Sadə olmayan cross-origin sorğulardan əvvəl brauzer `OPTIONS` preflight sorğusu göndərir."
+    answers:
+      - body: "`OPTIONS`"
+        is_correct: true
+      - body: "`TRACE`"
+        is_correct: false
+      - body: "`CONNECT`"
+        is_correct: false
+      - body: "`HEAD`"
+        is_correct: false

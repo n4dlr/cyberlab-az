@@ -1,0 +1,106 @@
+pass_score: 75
+attempt_limit: 5
+questions:
+  - type: single
+    body: "Uğursuz və uğurlu giriş hadisələrini göstərən Windows Security Event ID cütlüyü hansıdır?"
+    explanation: "`4625` uğursuz giriş (Failed Logon), `4624` isə uğurlu giriş (Successful Logon) hadisəsidir."
+    answers:
+      - body: "4625 (uğursuz) və 4624 (uğurlu)"
+        is_correct: true
+      - body: "7045 və 1102"
+        is_correct: false
+      - body: "4688 və 4720"
+        is_correct: false
+      - body: "4104 və 4103"
+        is_correct: false
+
+  - type: single
+    body: "Yeni Windows servisinin quraşdırıldığını (`Service Installed`) göstərən Event ID hansıdır və hansı jurnalda yazılır?"
+    explanation: "Event ID `7045` `System` jurnalında yeni servis quraşdırıldıqda qeydə alınır."
+    answers:
+      - body: "`7045`, `System` jurnalında"
+        is_correct: true
+      - body: "`4624`, `Security` jurnalında"
+        is_correct: false
+      - body: "`4720`, `Application` jurnalında"
+        is_correct: false
+      - body: "`15`, `DNS` jurnalında"
+        is_correct: false
+
+  - type: single
+    body: "Event ID `4624` daxilində `LogonType = 10` hansı giriş növünü bildirir?"
+    explanation: "LogonType 2 = Lokal, 3 = Network (SMB/WinRM), 10 = RemoteInteractive (RDP)."
+    answers:
+      - body: "RemoteInteractive (RDP — Uzaq Masaüstü)"
+        is_correct: true
+      - body: "Sistem açılışı (Boot)"
+        is_correct: false
+      - body: "Yalnız USB qoşulması"
+        is_correct: false
+      - body: "Printer paylaşımı"
+        is_correct: false
+
+  - type: single
+    body: "Yeni proses yaradılmasını izləyən Event ID hansıdır?"
+    explanation: "Event ID `4688` (`A new process has been created`) proses və valideyn proses adlarını yazır."
+    answers:
+      - body: "4688"
+        is_correct: true
+      - body: "4625"
+        is_correct: false
+      - body: "4720"
+        is_correct: false
+      - body: "7045"
+        is_correct: false
+
+  - type: single
+    body: "Sistemdə yeni lokal istifadəçi hesabı yaradıldıqda hansı Event ID yaranır?"
+    explanation: "Event ID `4720` (`A user account was created`) yeni hesab yaradılmasını qeyd edir."
+    answers:
+      - body: "4720"
+        is_correct: true
+      - body: "4624"
+        is_correct: false
+      - body: "4688"
+        is_correct: false
+      - body: "7045"
+        is_correct: false
+
+  - type: single
+    body: "Hücumçu `Security` event loglarını təmizlədikdə (`wevtutil cl Security`) hansı kritik xəbərdarlıq hadisəsi yaranır?"
+    explanation: "Security log təmizləndikdə Event ID `1102` (`The audit log was cleared`) qeydə düşür."
+    answers:
+      - body: "Event ID 1102 (The audit log was cleared)"
+        is_correct: true
+      - body: "Event ID 4624"
+        is_correct: false
+      - body: "Event ID 200"
+        is_correct: false
+      - body: "Heç bir iz qalmır"
+        is_correct: false
+
+  - type: single
+    body: "`4688` hadisəsində işə salınan əmrin tam arqumentlərini görmək üçün hansı siyasət aktiv olmalıdır?"
+    explanation: "Default olaraq `CommandLine` boş olur; GPO-da 'Include command line in process creation events' aktiv edilməlidir."
+    answers:
+      - body: "Include command line in process creation events (Audit Process Creation)"
+        is_correct: true
+      - body: "Network Discovery"
+        is_correct: false
+      - body: "Hibernation"
+        is_correct: false
+      - body: "Anonymous SMB"
+        is_correct: false
+
+  - type: single
+    body: "Windows Event Log fayllarının diskdə standart yerləşdiyi qovluq və uzantı hansıdır?"
+    explanation: "Müasir Windows logları `C:\\Windows\\System32\\winevt\\Logs\\` qovluğunda `.evtx` formatında saxlanır."
+    answers:
+      - body: "`C:\\Windows\\System32\\winevt\\Logs\\*.evtx`"
+        is_correct: true
+      - body: "`C:\\Temp\\*.log`"
+        is_correct: false
+      - body: "`/var/log/syslog`"
+        is_correct: false
+      - body: "`C:\\ProgramData\\registry.dat`"
+        is_correct: false

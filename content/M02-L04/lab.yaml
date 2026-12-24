@@ -1,0 +1,20 @@
+slug: m02-l04-routing-nat
+runtime: docker
+image: cyberlab/m02-network:latest
+cpu_limit: 0.5
+mem_limit: 256
+ttl_minutes: 60
+network_profile: isolated_internal
+challenge:
+  slug: ctf-m02-l04-fix-broken-route
+  category: network
+  difficulty: 2
+  points: 130
+  flag_mode: dynamic_hmac
+hints:
+  - cost: 10
+    body: "Statik route, default gateway və Longest Prefix Match qaydalarına baxın."
+  - cost: 20
+    body: "`/lab/fixtures/routing_table.json` faylını oxuyun; `10.99.0.0/24` şəbəkəsi səhv `via` ünvanına (`10.0.0.254` blackhole) göndərilib."
+  - cost: 30
+    body: "`10.99.0.0/24` üçün `via` dəyərini `10.10.0.2` (router-b) edib `/workspace/fixed_routes.json` yazın."
