@@ -275,6 +275,10 @@ make test-e2e       # Playwright E2E testləri (canlı stack üzərində)
 
 ## 🔒 Təhlükəsizlik Nəzarətləri
 
+<p align="center">
+  <img src="docs/assets/security.svg" alt="CyberLab AZ 5-qatlı müdafiə modeli" width="100%" />
+</p>
+
 - **Şəbəkə izolyasiyası:** Hər lab instansiyası ayrıca `internal: true` Docker şəbəkəsində işləyir; internet, host və platforma DB-si əlçatmazdır.
 - **Konteyner sərtləşdirməsi:** `privileged`, host network/PID və `docker.sock` qadağandır; `cap_drop: ALL`, `no-new-privileges: true`, CPU/RAM/PID limitləri və qeyri-root `student` istifadəçisi məcburidir.
 - **Kənar yoxlama (`Externalized Verify`):** `verify.py` və `solution.md` konteynerə köçürülmür. Orchestrator yalnız workspace arxivini `safe_extract_tar` (2 MiB limit; symlink, hardlink, device fayl və path traversal bloklanır) ilə çıxarır və etibarlı server `verify.py` skriptini ayrıca subprocess-də (`timeout=10s`) icra edir.
@@ -285,6 +289,10 @@ make test-e2e       # Playwright E2E testləri (canlı stack üzərində)
 ---
 
 ## ✅ Son Yoxlama Nəticələri
+
+<p align="center">
+  <img src="docs/assets/metrics.svg" alt="CyberLab AZ Lighthouse və Test Metrikləri" width="100%" />
+</p>
 
 | Yoxlama | Nəticə |
 | :--- | :--- |

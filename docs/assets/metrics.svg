@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="1200" height="220" role="img" aria-label="CyberLab AZ Lighthouse və Test Metrikləri">
+  <defs>
+    <linearGradient id="mbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070b11"/>
+      <stop offset="100%" stop-color="#0d1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="220" rx="16" fill="url(#mbg)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="36" y="36" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" letter-spacing="1.8">LIGHTHOUSE MOBİL AUDİT &amp; DOĞRULAMA METRİKLƏRİ</text>
+
+  <!-- Ring 1: Performance 98 (circumference 2*pi*42 = 263.9, 98% = 258.6) -->
+  <g transform="translate(120,126)">
+    <circle r="42" fill="none" stroke="#1e293b" stroke-width="8"/>
+    <circle r="42" fill="none" stroke="#34d399" stroke-width="8" stroke-linecap="round"
+            stroke-dasharray="258.6 263.9" transform="rotate(-90)"/>
+    <text y="7" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="22" font-weight="800">98</text>
+    <text y="68" text-anchor="middle" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">Performance</text>
+  </g>
+
+  <!-- Ring 2: Accessibility 100 -->
+  <g transform="translate(300,126)">
+    <circle r="42" fill="none" stroke="#1e293b" stroke-width="8"/>
+    <circle r="42" fill="none" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"
+            stroke-dasharray="263.9 263.9" transform="rotate(-90)"/>
+    <text y="7" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="22" font-weight="800">100</text>
+    <text y="68" text-anchor="middle" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">Accessibility</text>
+  </g>
+
+  <!-- Ring 3: Best Practices 100 -->
+  <g transform="translate(480,126)">
+    <circle r="42" fill="none" stroke="#1e293b" stroke-width="8"/>
+    <circle r="42" fill="none" stroke="#818cf8" stroke-width="8" stroke-linecap="round"
+            stroke-dasharray="263.9 263.9" transform="rotate(-90)"/>
+    <text y="7" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="22" font-weight="800">100</text>
+    <text y="68" text-anchor="middle" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">Best Practices</text>
+  </g>
+
+  <!-- Ring 4: SEO 100 -->
+  <g transform="translate(660,126)">
+    <circle r="42" fill="none" stroke="#1e293b" stroke-width="8"/>
+    <circle r="42" fill="none" stroke="#a78bfa" stroke-width="8" stroke-linecap="round"
+            stroke-dasharray="263.9 263.9" transform="rotate(-90)"/>
+    <text y="7" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="22" font-weight="800">100</text>
+    <text y="68" text-anchor="middle" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">SEO</text>
+  </g>
+
+  <!-- Divider -->
+  <line x1="762" y1="54" x2="762" y2="190" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Right Test Bars -->
+  <g transform="translate(794,64)" font-family="ui-monospace, monospace" font-size="12.5">
+    <text x="0" y="14" fill="#cbd5e1">Docker Labs (External Verify)</text>
+    <text x="366" y="14" text-anchor="end" fill="#34d399" font-weight="700">91/91</text>
+    <rect x="0" y="22" width="366" height="8" rx="4" fill="#1e293b"/>
+    <rect x="0" y="22" width="366" height="8" rx="4" fill="#34d399"/>
+
+    <text x="0" y="54" fill="#cbd5e1">PHPUnit (462 assertions)</text>
+    <text x="366" y="54" text-anchor="end" fill="#38bdf8" font-weight="700">24/24</text>
+    <rect x="0" y="62" width="366" height="8" rx="4" fill="#1e293b"/>
+    <rect x="0" y="62" width="366" height="8" rx="4" fill="#38bdf8"/>
+
+    <text x="0" y="94" fill="#cbd5e1">Orchestrator Pytest</text>
+    <text x="366" y="94" text-anchor="end" fill="#818cf8" font-weight="700">29/29</text>
+    <rect x="0" y="102" width="366" height="8" rx="4" fill="#1e293b"/>
+    <rect x="0" y="102" width="366" height="8" rx="4" fill="#818cf8"/>
+
+    <text x="0" y="134" fill="#cbd5e1">Playwright E2E (360px + Desktop)</text>
+    <text x="366" y="134" text-anchor="end" fill="#a78bfa" font-weight="700">5/5</text>
+    <rect x="0" y="142" width="366" height="8" rx="4" fill="#1e293b"/>
+    <rect x="0" y="142" width="366" height="8" rx="4" fill="#a78bfa"/>
+  </g>
+</svg>

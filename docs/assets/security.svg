@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 185" width="1200" height="185" role="img" aria-label="CyberLab AZ 5-qatlı müdafiə (Defense in Depth) modeli">
+  <defs>
+    <linearGradient id="sbg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#070b11"/>
+      <stop offset="100%" stop-color="#0e1420"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="185" rx="14" fill="url(#sbg)" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="32" y="34" fill="#34d399" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" letter-spacing="1.6">DEFENSE IN DEPTH — 5 QATLI LAB &amp; PLATFORM İZOLYASİYASI</text>
+
+  <g transform="translate(30,52)">
+    <rect width="214" height="106" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.5"/>
+    <text x="16" y="28" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11" font-weight="700">QAT 01 · WEB</text>
+    <text x="16" y="54" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Strict CSP + 2FA</text>
+    <text x="16" y="76" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">Argon2id, CSRF, TOTP</text>
+    <text x="16" y="92" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">replay + recovery kod</text>
+  </g>
+
+  <g transform="translate(262,52)">
+    <rect width="214" height="106" rx="10" fill="#0f172a" stroke="#60a5fa" stroke-opacity="0.5"/>
+    <text x="16" y="28" fill="#60a5fa" font-family="ui-monospace, monospace" font-size="11" font-weight="700">QAT 02 · WS &amp; LOCK</text>
+    <text x="16" y="54" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Single-Use Ticket</text>
+    <text x="16" y="76" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">Origin yoxlaması və</text>
+    <text x="16" y="92" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">FOR UPDATE Start kilidi</text>
+  </g>
+
+  <g transform="translate(494,52)">
+    <rect width="214" height="106" rx="10" fill="#0f172a" stroke="#818cf8" stroke-opacity="0.5"/>
+    <text x="16" y="28" fill="#818cf8" font-family="ui-monospace, monospace" font-size="11" font-weight="700">QAT 03 · POLICY</text>
+    <text x="16" y="54" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">docker_policy.py</text>
+    <text x="16" y="76" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">Allowlist, no privileged,</text>
+    <text x="16" y="92" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">CPU / RAM / PID limiti</text>
+  </g>
+
+  <g transform="translate(726,52)">
+    <rect width="214" height="106" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-opacity="0.5"/>
+    <text x="16" y="28" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="11" font-weight="700">QAT 04 · SANDBOX</text>
+    <text x="16" y="54" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">internal: true</text>
+    <text x="16" y="76" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">cap_drop: ALL, non-root</text>
+    <text x="16" y="92" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">student, internet yoxdur</text>
+  </g>
+
+  <g transform="translate(958,52)">
+    <rect width="212" height="106" rx="10" fill="#0f172a" stroke="#34d399" stroke-opacity="0.55"/>
+    <text x="16" y="28" fill="#34d399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">QAT 05 · VERIFY</text>
+    <text x="16" y="54" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">External Subprocess</text>
+    <text x="16" y="76" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">safe_extract_tar (2 MiB),</text>
+    <text x="16" y="92" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">0 sızan cavab / verify.py</text>
+  </g>
+</svg>
