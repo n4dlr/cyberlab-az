@@ -29,14 +29,14 @@
 
     <div class="lg:col-span-5">
         <div class="terminal-mock overflow-hidden font-mono text-xs text-slate-200">
-            <div class="flex items-center justify-between px-4 py-2.5 border-b" style="border-color: var(--border-color); background: #0d141d;">
-                <div class="flex items-center gap-1.5" aria-hidden="true">
+            <div class="flex items-center justify-between gap-2 px-3 sm:px-4 py-2.5 border-b" style="border-color: var(--border-color); background: #0d141d;">
+                <div class="flex items-center gap-1.5 shrink-0" aria-hidden="true">
                     <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
                     <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
                 </div>
-                <span class="text-[11px] text-slate-400">student@cyberlab-m21-l02</span>
-                <span class="text-[10px] text-slate-400">NÜMUNƏ (EXAMPLE)</span>
+                <span class="text-[11px] text-slate-400 truncate min-w-0">student@cyberlab-m21-l02</span>
+                <span class="text-[10px] text-slate-400 whitespace-nowrap shrink-0">NÜMUNƏ (EXAMPLE)</span>
             </div>
             <div class="p-4 sm:p-5 space-y-2.5 leading-relaxed">
                 <p><span class="text-emerald-400">student@lab</span>:<span class="text-sky-400">~/workspace</span>$ curl -s http://127.0.0.1:8088/health</p>

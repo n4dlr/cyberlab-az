@@ -77,11 +77,72 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
+    let ctrlArmed = false;
+    const ctrlBtn = document.getElementById('term-ctrl-toggle');
+    if (ctrlBtn) {
+        ctrlBtn.addEventListener('click', () => {
+            ctrlArmed = !ctrlArmed;
+            ctrlBtn.setAttribute('aria-pressed', ctrlArmed ? 'true' : 'false');
+            ctrlBtn.classList.toggle('ring-2', ctrlArmed);
+            term.focus();
+        });
+    }
+
+    document.querySelectorAll('[data-term-key]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            if (!socket || socket.readyState !== WebSocket.OPEN) return;
+            const raw = btn.getAttribute('data-term-key') || '';
+            socket.send(raw);
+            term.focus();
+        });
+    });
+
     term.onData((data) => {
         if (socket && socket.readyState === WebSocket.OPEN) {
+            if (ctrlArmed && data.length === 1) {
+                const code = data.toUpperCase().charCodeAt(0);
+                ctrlArmed = false;
+                if (ctrlBtn) {
+                    ctrlBtn.setAttribute('aria-pressed', 'false');
+                    ctrlBtn.classList.remove('ring-2');
+                }
+                if (code >= 64 && code <= 95) {
+                    socket.send(String.fromCharCode(code - 64));
+                    return;
+                }
+            }
             socket.send(data);
         }
     });
+
+    // Resizable desktop split-screen handle
+    const splitContainer = document.getElementById('lab-split-container');
+    const leftPane = document.getElementById('lab-pane-left');
+    const splitHandle = document.getElementById('lab-split-handle');
+    if (splitContainer && leftPane && splitHandle) {
+        let dragging = false;
+        const onMove = (ev) => {
+            if (!dragging) return;
+            const rect = splitContainer.getBoundingClientRect();
+            const pct = Math.max(25, Math.min(65, ((ev.clientX - rect.left) / rect.width) * 100));
+            leftPane.style.width = `${pct.toFixed(1)}%`;
+            fitAddon.fit();
+            if (socket && socket.readyState === WebSocket.OPEN) {
+                socket.send(JSON.stringify({ type: 'resize', cols: term.cols, rows: term.rows }));
+            }
+        };
+        splitHandle.addEventListener('mousedown', () => {
+            dragging = true;
+            document.body.style.userSelect = 'none';
+        });
+        window.addEventListener('mouseup', () => {
+            if (dragging) {
+                dragging = false;
+                document.body.style.userSelect = '';
+            }
+        });
+        window.addEventListener('mousemove', onMove);
+    }
 
     window.addEventListener('resize', () => {
         fitAddon.fit();

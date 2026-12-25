@@ -18,8 +18,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 RUN useradd -m -s /bin/bash student \
-    && mkdir -p /lab /workspace \
-    && chown -R student:student /workspace
+    && mkdir -p /lab/workspace /lab/fixtures /workspace \
+    && chown -R student:student /lab /workspace
 
 WORKDIR /workspace
 USER student

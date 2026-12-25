@@ -10,8 +10,8 @@
     <a href="{{ route('lessons.show', $lab->lesson->slug) }}" class="btn-secondary text-xs">Dərsə qayıt</a>
 </div>
 
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-    <section class="lg:col-span-5 space-y-4">
+<div id="lab-split-container" class="flex flex-col lg:flex-row gap-4 lg:gap-0">
+    <section id="lab-pane-left" class="w-full lg:w-[42%] min-w-0 space-y-4 lg:pr-3">
         <div class="surface rounded-xl p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <h2 class="font-bold text-base">Lab İdarəetməsi</h2>
@@ -92,7 +92,16 @@
         @endif
     </section>
 
-    <section class="lg:col-span-7">
+    <div id="lab-split-handle"
+         role="separator"
+         aria-orientation="vertical"
+         aria-label="Təlimat və terminal bölməsini genişlət və ya daralt"
+         tabindex="0"
+         class="hidden lg:flex items-center justify-center w-2 shrink-0 cursor-col-resize rounded hover:bg-sky-500/20 transition-colors">
+        <span class="w-0.5 h-12 rounded bg-slate-500/50"></span>
+    </div>
+
+    <section id="lab-pane-right" class="flex-1 min-w-0 lg:pl-3">
         <div class="surface rounded-xl p-4 h-full flex flex-col">
             <div class="flex items-center justify-between gap-2 mb-3">
                 <div>
@@ -113,6 +122,18 @@
                      data-ticket-url="{{ route('lab_instances.terminal', $instance->id) }}"
                      aria-label="İnteraktiv lab terminalı"
                      class="rounded-none overflow-hidden bg-slate-950 p-2 min-h-[380px] flex-1"></div>
+                <div id="terminal-mobile-keys" aria-label="Terminal köməkçi düymələri"
+                     class="flex flex-wrap gap-1.5 pt-2.5 mt-2 border-t" style="border-color: var(--border-color);">
+                    <button type="button" data-term-key="&#9;" class="elevated px-2.5 py-2 text-xs font-mono min-h-[38px] min-w-[42px]">Tab</button>
+                    <button type="button" id="term-ctrl-toggle" class="elevated px-2.5 py-2 text-xs font-mono min-h-[38px] min-w-[42px]" aria-pressed="false">Ctrl</button>
+                    <button type="button" data-term-key="&#27;" class="elevated px-2.5 py-2 text-xs font-mono min-h-[38px] min-w-[42px]">Esc</button>
+                    <button type="button" data-term-key="&#27;[A" class="elevated px-2.5 py-2 text-xs font-mono min-h-[38px] min-w-[38px]" aria-label="Yuxarı ox">↑</button>
+                    <button type="button" data-term-key="&#27;[B" class="elevated px-2.5 py-2 text-xs font-mono min-h-[38px] min-w-[38px]" aria-label="Aşağı ox">↓</button>
+                    <button type="button" data-term-key="&#27;[D" class="elevated px-2.5 py-2 text-xs font-mono min-h-[38px] min-w-[38px]" aria-label="Sol ox">←</button>
+                    <button type="button" data-term-key="&#27;[C" class="elevated px-2.5 py-2 text-xs font-mono min-h-[38px] min-w-[38px]" aria-label="Sağ ox">→</button>
+                    <button type="button" data-term-key="|" class="elevated px-2.5 py-2 text-xs font-mono min-h-[38px] min-w-[38px]">|</button>
+                    <button type="button" data-term-key="/" class="elevated px-2.5 py-2 text-xs font-mono min-h-[38px] min-w-[38px]">/</button>
+                </div>
             @else
                 <div class="elevated rounded-lg p-8 text-center text-sm text-muted min-h-[380px] flex items-center justify-center">
                     Soldakı "Labı Başlat (Start)" düyməsini sıxaraq izolyasiyalı konteynerinizi işə salın.

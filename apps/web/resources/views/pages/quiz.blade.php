@@ -22,14 +22,20 @@
         </div>
     @endif
 
-    <form action="{{ route('quizzes.attempts', $quiz->id) }}" method="POST" class="space-y-4">
+    <form id="quiz-stepper-form" action="{{ route('quizzes.attempts', $quiz->id) }}" method="POST" class="space-y-4">
         @csrf
+        <div id="quiz-progress-bar-wrap" class="hidden surface p-3 flex items-center justify-between gap-3 text-xs">
+            <span id="quiz-step-label" class="font-semibold">Sual 1 / {{ $quiz->questions->count() }}</span>
+            <div class="flex-1 h-2 rounded bg-slate-700/40 overflow-hidden max-w-xs">
+                <div id="quiz-progress-fill" class="h-full transition-all duration-200" style="width: 0%; background: var(--accent);"></div>
+            </div>
+        </div>
         @foreach($quiz->questions as $idx => $question)
-            <fieldset class="surface rounded-xl p-4">
+            <fieldset data-quiz-step="{{ $idx }}" class="surface rounded-xl p-5">
                 <legend class="font-semibold text-sm mb-3">{{ $idx + 1 }}. {{ $question->body }}</legend>
                 <div class="space-y-2 text-sm">
                     @foreach($question->answers as $answer)
-                        <label class="flex items-start gap-2">
+                        <label class="flex items-start gap-2.5 p-2 rounded hover:bg-slate-500/10 cursor-pointer">
                             <input type="radio" name="answers[{{ $question->id }}]" value="{{ $answer->id }}" required class="mt-1">
                             <span>{{ $answer->body }}</span>
                         </label>
@@ -37,7 +43,13 @@
                 </div>
             </fieldset>
         @endforeach
-        <button type="submit" class="btn-primary">Testi təhvil ver</button>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <button id="quiz-prev-btn" type="button" class="btn-secondary hidden">← Əvvəlki</button>
+            <div class="flex items-center gap-2 ml-auto">
+                <button id="quiz-next-btn" type="button" class="btn-primary hidden">Növbəti →</button>
+                <button id="quiz-submit-btn" type="submit" class="btn-primary">Testi təhvil ver</button>
+            </div>
+        </div>
     </form>
 </div>
 @endsection

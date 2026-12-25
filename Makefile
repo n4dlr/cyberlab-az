@@ -1,7 +1,7 @@
 .PHONY: up down build logs test test-web test-orch test-security test-e2e import-content
 
 up:
-	cp -n .env.example .env || true
+	./scripts/init-env.sh
 	docker compose up -d --build
 
 down:

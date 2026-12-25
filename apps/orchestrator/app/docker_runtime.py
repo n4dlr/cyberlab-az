@@ -16,6 +16,7 @@ import docker
 from docker.errors import APIError, NotFound
 
 from app.config import Settings
+from app.docker_policy import validate_container_spec
 
 MAX_WORKSPACE_BYTES = 2 * 1024 * 1024  # 2 MiB hard cap for extracted /lab/workspace
 LESSON_CODE_RE = re.compile(r"^M\d{2}-L\d{2}$")
@@ -188,27 +189,34 @@ class DockerLabDriver:
         if read_only_rootfs:
             tmpfs_mounts["/workspace"] = "rw,nosuid,size=128m"
 
-        container = self.client.containers.run(
-            image=image,
-            name=ctr_name,
-            detach=True,
-            network=net_name,
-            cap_drop=["ALL"],
-            security_opt=["no-new-privileges:true"],
-            nano_cpus=int(cpu_limit * 1_000_000_000),
-            mem_limit=f"{mem_limit_mb}m",
-            memswap_limit=f"{mem_limit_mb}m",
-            pids_limit=64,
-            read_only=read_only_rootfs,
-            tmpfs=tmpfs_mounts,
-            labels={
+        run_spec: dict[str, Any] = {
+            "image": image,
+            "name": ctr_name,
+            "detach": True,
+            "network": net_name,
+            "cap_drop": ["ALL"],
+            "security_opt": ["no-new-privileges:true"],
+            "nano_cpus": int(cpu_limit * 1_000_000_000),
+            "mem_limit": f"{mem_limit_mb}m",
+            "memswap_limit": f"{mem_limit_mb}m",
+            "pids_limit": 64,
+            "read_only": read_only_rootfs,
+            "tmpfs": tmpfs_mounts,
+            "labels": {
                 "cyberlab.managed": "true",
                 "cyberlab.instance_id": str(instance_id),
                 "cyberlab.user_id": str(user_id),
                 "cyberlab.lesson_code": lesson_code,
                 "cyberlab.expires_at": expires_at.isoformat(),
             },
+        }
+        validate_container_spec(
+            run_spec,
+            allowed_images=self.settings.allowed_images,
+            max_cpu_limit=self.settings.max_cpu_limit,
+            max_mem_limit_mb=self.settings.max_mem_limit_mb,
         )
+        container = self.client.containers.run(**run_spec)
 
         tar_bytes = self._build_lab_tar(lesson_code)
         if tar_bytes:
@@ -275,43 +283,67 @@ class DockerLabDriver:
         )
 
     def verify_instance(self, container_ref: str) -> dict[str, Any]:
-        """External verification: extracts /lab/workspace safely (no symlinks/traversal/2MiB cap)
+        """External verification: extracts student workspace safely (no symlinks/traversal/2MiB cap)
         and executes trusted server-side verify.py in an isolated subprocess outside the container.
+        Supports both /lab/workspace (56 labs) and /workspace (35 labs) conventions.
         """
         container = self.client.containers.get(container_ref)
         lesson_code = (container.labels or {}).get("cyberlab.lesson_code", "")
         if not LESSON_CODE_RE.match(lesson_code):
             return {"passed": False, "exit_code": 1, "stdout": "", "stderr": "Etibarsız dərs kodu."}
 
-        verify_src_path = Path(self.settings.content_path) / lesson_code / "verify.py"
+        lesson_dir = Path(self.settings.content_path) / lesson_code
+        verify_src_path = lesson_dir / "verify.py"
         if not verify_src_path.is_file():
             return {"passed": False, "exit_code": 1, "stdout": "", "stderr": "verify.py tapılmadı."}
 
         with tempfile.TemporaryDirectory(prefix="cyberlab_verify_") as tmp:
             tmp_path = Path(tmp)
-            try:
-                tar_stream, _ = container.get_archive("/lab/workspace")
-                safe_extract_tar(tar_stream, tmp_path)
-            except Exception as exc:
-                return {"passed": False, "exit_code": 1, "stdout": "", "stderr": f"Workspace oxunmadı: {exc}"}
+            extracted_lab_ws: Path | None = None
+            extracted_root_ws: Path | None = None
 
-            ws_dir = tmp_path / "workspace"
-            if not ws_dir.is_dir():
-                ws_dir = tmp_path
+            for container_ws, sub_name in (("/lab/workspace", "lab_ws"), ("/workspace", "root_ws")):
+                sub_dir = tmp_path / sub_name
+                sub_dir.mkdir(parents=True, exist_ok=True)
+                try:
+                    tar_stream, _ = container.get_archive(container_ws)
+                    safe_extract_tar(tar_stream, sub_dir)
+                    candidate = sub_dir / "workspace"
+                    actual = candidate if candidate.is_dir() else sub_dir
+                    if sub_name == "lab_ws":
+                        extracted_lab_ws = actual
+                    else:
+                        extracted_root_ws = actual
+                except NotFound:
+                    continue
+                except ValueError as exc:
+                    return {"passed": False, "exit_code": 1, "stdout": "", "stderr": f"Workspace təhlükəsizlik xətası: {exc}"}
+                except Exception:
+                    continue
 
-            # Rewrite absolute workspace references in trusted verify.py to temp dir for external check
+            if extracted_lab_ws is None and extracted_root_ws is None:
+                return {"passed": False, "exit_code": 1, "stdout": "", "stderr": "Workspace qovluğu (/lab/workspace və ya /workspace) tapılmadı."}
+
             verify_code = verify_src_path.read_text(encoding="utf-8")
-            verify_code = verify_code.replace("/lab/workspace", str(ws_dir))
-            verify_code = verify_code.replace('"/workspace/', f'"{ws_dir}/')
-            verify_code = verify_code.replace("'/workspace/", f"'{ws_dir}/")
+            if extracted_lab_ws is not None:
+                verify_code = verify_code.replace("/lab/workspace", str(extracted_lab_ws))
+            if extracted_root_ws is not None:
+                verify_code = verify_code.replace("/workspace", str(extracted_root_ws))
+            elif extracted_lab_ws is not None:
+                verify_code = verify_code.replace("/workspace", str(extracted_lab_ws))
 
+            fixtures_dir = lesson_dir / "fixtures"
+            if fixtures_dir.is_dir():
+                verify_code = verify_code.replace("/lab/fixtures", str(fixtures_dir))
+
+            cwd_dir = extracted_lab_ws or extracted_root_ws or tmp_path
             runner_path = tmp_path / "_runner_verify.py"
             runner_path.write_text(verify_code, encoding="utf-8")
 
             try:
                 proc = subprocess.run(
                     ["python3", str(runner_path)],
-                    cwd=str(ws_dir),
+                    cwd=str(cwd_dir),
                     capture_output=True,
                     text=True,
                     timeout=10,

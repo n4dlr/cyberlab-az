@@ -22,6 +22,15 @@
                 </span>
                 <span>CyberLab <span style="color: var(--accent);">AZ</span></span>
             </a>
+            @auth
+                <button id="sidebar-toggle" type="button"
+                        class="hidden lg:inline-flex btn-secondary text-xs px-2.5 min-h-[36px]"
+                        aria-label="Yan paneli aç və ya yığ"
+                        aria-expanded="false"
+                        aria-controls="desktop-sidebar">
+                    ☰ Panel
+                </button>
+            @endauth
 
             <nav aria-label="Əsas naviqasiya" class="hidden md:flex items-center gap-1 text-sm">
                 @auth
@@ -95,7 +104,32 @@
         </nav>
     </header>
 
-    <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-24 md:pb-8">
+    <div class="flex-1 flex max-w-7xl w-full mx-auto">
+        @auth
+            <aside id="desktop-sidebar" aria-label="Sürətli bölmələr"
+                   class="hidden lg:flex flex-col w-52 shrink-0 border-r px-3 py-6 gap-1 text-xs"
+                   style="border-color: var(--border-color); background-color: var(--bg-surface);">
+                <p class="eyebrow px-2 mb-2">Bölmələr</p>
+                <a href="{{ route('dashboard') }}" class="px-2 py-2 rounded hover:bg-slate-500/10 {{ request()->routeIs('dashboard') ? 'font-bold text-sky-400' : 'text-muted' }}">Şəxsi Panel</a>
+                <a href="{{ route('roadmap') }}" class="px-2 py-2 rounded hover:bg-slate-500/10 {{ request()->routeIs('roadmap', 'lessons.*') ? 'font-bold text-sky-400' : 'text-muted' }}">Yol Xəritəsi (91)</a>
+                <a href="{{ route('challenges.index') }}" class="px-2 py-2 rounded hover:bg-slate-500/10 {{ request()->routeIs('challenges.*') ? 'font-bold text-sky-400' : 'text-muted' }}">CTF Kataloqu</a>
+                <a href="{{ route('review') }}" class="px-2 py-2 rounded hover:bg-slate-500/10 {{ request()->routeIs('review') ? 'font-bold text-sky-400' : 'text-muted' }}">Təkrar Kartları</a>
+                <a href="{{ route('glossary') }}" class="px-2 py-2 rounded hover:bg-slate-500/10 {{ request()->routeIs('glossary') ? 'font-bold text-sky-400' : 'text-muted' }}">Lüğət</a>
+                <a href="{{ route('cheatsheets') }}" class="px-2 py-2 rounded hover:bg-slate-500/10 {{ request()->routeIs('cheatsheets') ? 'font-bold text-sky-400' : 'text-muted' }}">Cheat Sheets</a>
+                <a href="{{ route('reports.index') }}" class="px-2 py-2 rounded hover:bg-slate-500/10 {{ request()->routeIs('reports.*') ? 'font-bold text-sky-400' : 'text-muted' }}">Hesabat Redaktoru</a>
+                <a href="{{ route('teams.index') }}" class="px-2 py-2 rounded hover:bg-slate-500/10 {{ request()->routeIs('teams.*') ? 'font-bold text-sky-400' : 'text-muted' }}">Komandalar</a>
+                <a href="{{ route('certificate.show') }}" class="px-2 py-2 rounded hover:bg-slate-500/10 {{ request()->routeIs('certificate.*') ? 'font-bold text-sky-400' : 'text-muted' }}">Sertifikat (PDF)</a>
+                @if(auth()->user()->isInstructor() || auth()->user()->isAdmin())
+                    <a href="{{ route('instructor.index') }}" class="px-2 py-2 rounded hover:bg-slate-500/10 {{ request()->routeIs('instructor.*') ? 'font-bold text-sky-400' : 'text-muted' }}">Müəllim Paneli</a>
+                @endif
+                @if(auth()->user()->isAdmin())
+                    <a href="{{ route('admin.index') }}" class="px-2 py-2 rounded hover:bg-slate-500/10 {{ request()->routeIs('admin.*') ? 'font-bold text-sky-400' : 'text-muted' }}">Admin Paneli</a>
+                @endif
+                <p class="mt-auto px-2 pt-4 text-[11px] text-muted">Sürətli axtarış: <kbd class="elevated px-1.5 py-0.5">Ctrl+K</kbd></p>
+            </aside>
+        @endauth
+
+        <main id="main-content" class="flex-1 min-w-0 px-4 sm:px-6 py-6 sm:py-8 pb-24 md:pb-8">
         @if(session('status'))
             <div role="status" class="surface px-4 py-3 mb-6 text-sm font-medium flex items-start gap-2" style="border-color: var(--success);">
                 <span class="shrink-0 font-bold" style="color: var(--success);" aria-hidden="true">✓</span>
@@ -117,7 +151,8 @@
         @endif
 
         @yield('content')
-    </main>
+        </main>
+    </div>
 
     <footer class="border-t mt-8 py-6 pb-24 md:pb-6 text-xs text-muted" style="border-color: var(--border-color); background-color: var(--bg-surface);">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">

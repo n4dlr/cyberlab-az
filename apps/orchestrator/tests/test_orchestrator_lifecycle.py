@@ -11,7 +11,7 @@ from fastapi.testclient import TestClient
 from app.config import get_settings
 from app.main import app, set_runtime_driver_for_tests
 
-HEADERS = {"X-Service-Token": "change-me-orchestrator-token"}
+HEADERS = {"X-Service-Token": get_settings().service_token}
 
 
 class FakeDriver:

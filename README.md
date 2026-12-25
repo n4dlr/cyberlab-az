@@ -62,13 +62,13 @@ Nginx (Reverse Proxy, CSP, Security Headers, WS Proxy)
 ```bash
 git clone https://github.com/n4dlr/cyberlab-az.git
 cd cyberlab-az
-cp .env.example .env
+./scripts/init-env.sh
 docker compose up -d --build
 ```
 
-Platforma lokal olaraq bu ünvanda açılır: **`http://127.0.0.1:8080`**
+Platforma lokal olaraq bu ünvanda açılır: **`http://127.0.0.1:8080`** (lokal e-poçt sınağı üçün `Mailpit` UI: **`http://127.0.0.1:8025`**)
 
-> İlk açılışda `web` konteyneri PostgreSQL migrasiyalarını icra edir və `content/` qovluğundakı bütün dərsləri (`M00–M30`, **91 dərs**, **16 modul**, `glossary.yaml`) avtomatik import edir.
+> İlk açılışda `./scripts/init-env.sh` güclü təsadüfi `APP_KEY`, `DB_PASSWORD`, `ORCH_SERVICE_TOKEN`, `ORCH_TERMINAL_SECRET` və `FLAG_HMAC_SECRET` dəyərlərini `.env` faylına (`chmod 600`) yazır. `web` konteyneri PostgreSQL migrasiyalarını icra edir və `content/` qovluğundakı bütün dərsləri (`M00–M30`, **91 dərs**, **16 modul**, `glossary.yaml`) avtomatik import edir.
 
 ### 2. Lab Docker obrazlarını build edin (istifadə etməzdən əvvəl)
 
@@ -164,7 +164,10 @@ make test-e2e       # Playwright E2E testləri (canlı Docker stack üzərində)
 - **Şəbəkə izolyasiyası:** Hər lab instansiyası ayrıca `internal: true` Docker şəbəkəsində; internet, host və platforma DB-si əlçatmazdır.
 - **Konteyner sərtləşdirməsi:** `privileged`, host network/PID və lab daxilində `docker.sock` qadağandır; `cap_drop: ALL`, `no-new-privileges: true`, CPU/RAM/PID limitləri və qeyri-root `student` istifadəçisi məcburidir. `lab_setup.sh` qeyri-root `student` istifadəçisi ilə icra olunur, xəta olduqda instansiya `failed` statusu alır və konteyner/şəbəkə dərhal silinir.
 - **Kənar yoxlama (Externalized Verify):** `verify.py` və `solution.md` tələbə konteynerinə ümumiyyətlə köçürülmür. Orchestrator `verify_instance` zamanı yalnız `/lab/workspace` arxivini `safe_extract_tar` ilə (2 MiB limit; symlink, hardlink, device fayl və path traversal bloklanır) kənara çıxarır və etibarlı server `verify.py` skriptini ayrıca subprocess-də (`timeout=10s`) icra edir.
-- **Socket və WS təhlükəsizliyi:** `orchestrator` Docker API ilə yalnız `tecnativa/docker-socket-proxy` (`PRIVILEGED: 0`, daxili `docker_proxy_net`) üzərindən danışır; yalnız allowlist-dəki obrazlar qəbul edilir. Terminal WebSocket biletləri **bir dəfəlikdir (single-use)** və `Origin` başlığı yoxlanılır.
+- **Socket və WS təhlükəsizliyi:** `orchestrator` Docker API ilə yalnız `tecnativa/docker-socket-proxy` (`PRIVILEGED: 0`, daxili `docker_proxy_net`) üzərindən danışır; yalnız allowlist-dəki obrazlar qəbul edilir və hər konteyner yaradılmadan əvvəl [`apps/orchestrator/app/docker_policy.py`](apps/orchestrator/app/docker_policy.py) avtorizasiya qatı (`cap_drop=ALL`, `no-new-privileges`, `privileged=false`, qadağan edilmiş mount/namespace və CPU/RAM/PID limitləri) tərəfindən yoxlanılır. İstehsalatda rootless Docker daemon üçün [`infra/compose/docker-compose.rootless.yml`](infra/compose/docker-compose.rootless.yml) overlay-ı mövcuddur. Terminal WebSocket biletləri **bir dəfəlikdir (single-use)** və `Origin` başlığı yoxlanılır.
+- **Secret-lər və Mailpit:** `docker-compose.yml` və `.env.example` fayllarından standart/zəif secret-lər silinib; [`scripts/init-env.sh`](scripts/init-env.sh) kriptoqrafik təsadüfi açarlar yaradır, `production`/`staging` rejimində Orchestrator zəif/boş secret ilə başlamır. Lokal e-poçt (parol bərpası) sınağı üçün `Mailpit` (`127.0.0.1:8025`) Compose-a əlavə edilib.
+- **Rəsmi Docker obrazlarının pinlənməsi:** `postgres:17-alpine`, `redis:8-alpine`, `tecnativa/docker-socket-proxy` obrazları `sha256` digest ilə pinlənib; `axllent/mailpit:v1.21.8` konkret versiya ilə sabitləşdirilib.
+- **Paralel `Start` qoruması:** `LabController::start` əməliyyatı `DB::transaction` + `lockForUpdate()` istifadə edir; `starting` instansiyaları təkrar istifadə olunur və aktiv limit aşılmır (`LabStartConcurrencyTest`).
 - **Web və Auth təhlükəsizliyi:** Argon2id parol hash-i, CSRF, strict CSP (`script-src 'self'` — `'unsafe-inline'` silinib), rate limiting, admin üçün məcburi TOTP 2FA (aktiv və təsdiqlənməmiş sessiyada `/2fa/setup` və `/auth/2fa/enable` `403` qaytarır, müştəri `secret`-i rədd edilir, TOTP replay qoruması və 8 bir dəfəlik hash-lı recovery kod əlavə edilib), parol bərpası tokenlərinin e-poçtla göndərilməsi, ilk girişdə etik qaydalar qəbulu, HMAC-imzalı dinamik flaglar (loglarda və DB-də açıq flag saxlanılmır).
 - **Lab və Quiz düzgünlüyü:** TTL `reaper` və aktiv instansiya yoxlamaları `running` ilə yanaşı `starting` statusunu da nəzərə alır. Quiz cavabları hər cəhddə server tərəfində qarışdırılır (`shuffle()`).
 - **Lokal defolt:** Platforma ilkin olaraq yalnız `127.0.0.1:8080` üzərində bind olunur.
@@ -175,10 +178,11 @@ make test-e2e       # Playwright E2E testləri (canlı Docker stack üzərində)
 
 | Yoxlama | Nəticə |
 |---|---|
-| `cd apps/web && php artisan test` | **23/23 passed** (`457 assertions`, o cümlədən `TwoFactorSecurityTest`) |
-| `orchestrator` pytest | **14/14 passed** (allowlist, lifecycle, single-use WS ticket, `safe_extract_tar`, VM runtime) |
-| `tests/e2e/` (PHASE 1–5, Playwright) | **5/5 passed** (`37.25s`, sonda artıq `cyberlab-inst-*` konteyneri yoxdur) |
-| Strict CSP yoxlaması (`Nginx` + `Laravel`) | `script-src 'self'` (`'unsafe-inline'` yoxdur) |
+| `cd apps/web && php artisan test` | **24/24 passed** (`462 assertions`, o cümlədən `TwoFactorSecurityTest`, `LabStartConcurrencyTest`) |
+| `orchestrator` pytest | **29/29 passed** (`docker_policy`, `validate_runtime_secrets`, allowlist, lifecycle, single-use WS ticket, `safe_extract_tar`, VM runtime) |
+| **91 lab real Docker external-verify sweep** | **91/91 passed** (`0` sızdırılmış `verify.py`/`solution.md`, `0` həllsiz keçən lab, `0` qalıq konteyner; `m00–m05` base obrazlarında `/lab/fixtures` icazə xətası kök səbəbindən düzəldildi) |
+| `tests/e2e/` (PHASE 1–5, Playwright) | **5/5 passed** (`35.93s`, sonda artıq `cyberlab-inst-*` konteyneri yoxdur) |
+| Mailpit & Strict CSP yoxlaması | `MAILPIT_HTTP=200` (`127.0.0.1:8025`), `MAIL_HOST=mailpit:1025`, `script-src 'self'` (`'unsafe-inline'` yoxdur) |
 | Responsiv üfüqi overflow (`360px / 768px / 1440px`) | Hamısı `False` (ekran şəkilləri vizual yoxlanılıb) |
 | `tests/security/test_vulnerable_web_app.py` | **1 passed** (SQLi, IDOR, XSS, SSRF — `--network none`) |
 | `tests/security/` (PHASE 3–5, əvvəlki yoxlama) | PHASE 3: **2 passed**, PHASE 4: **2 passed**, PHASE 5: **2 passed** |
@@ -194,11 +198,8 @@ API OpenAPI spesifikasiyası canlı stack-də mövcuddur: `http://127.0.0.1:8080
 ## Təhlükəsizlik Qeydi & Məlum Məhdudiyyətlər
 
 - Windows, AD, kernel/privesc və VM qeydli dərslərin defolt runtime-ı host təhlükəsizliyi üçün izolyasiyalı Docker simulyatorlarında saxlanılıb. KVM/QEMU dəstəkli ayrıca hostda VM işə salmaq üçün [`apps/orchestrator/app/vm_runtime.py`](apps/orchestrator/app/vm_runtime.py) və [`labs/vm-templates/`](labs/vm-templates/) (`Vagrantfile.example`, `qemu-launch.sh`) mövcuddur.
-- `docker-socket-proxy` sorğu gövdəsini yoxlamır; istehsalat mühiti üçün ayrıca rootless Docker daemon və ya VM sərhədi hələ qurulmayıb və Docker obrazları `sha256` digest ilə pin edilməyib (`:latest` istifadə olunur).
-- `docker-compose.yml` və `.env.example` fayllarında dev üçün standart secret dəyərləri qalır; lokal e-poçt sınağı üçün `Mailpit` servisi hələ Compose-a əlavə edilməyib.
-- Paralel `Start` sorğularında PostgreSQL `SELECT ... FOR UPDATE` kilidi hələ tətbiq edilməyib.
-- Bütün **91 labın** yeni kənar `verify_instance` (`get_archive` + `safe_extract_tar` + subprocess) axını ilə yenidən tam Docker testindən keçirilməsi bu sessiyada hələ icra olunmayıb.
-- UI/UX üzrə xırda qeydlər: `360px` mobil görünüşdə ana səhifədəki terminal önizləmə başlığı (`student@cyberlab-m21-l02`) `NÜMUNƏ (EXAMPLE)` etiketinin yanında 2 sətirə bükülür; yığılan desktop sidebar, ölçüsü dəyişən lab split-screen, mobil klaviatura paneli (`Tab`/`Ctrl`/`Esc`/oxlar), bir ekranda bir sual quiz axını və Lighthouse 85+/95+ auditi hələ əlavə edilməyib.
+- İstehsalatda rootless Docker daemon üçün [`infra/compose/docker-compose.rootless.yml`](infra/compose/docker-compose.rootless.yml) overlay-ı və `docker_policy.py` avtorizasiya qatı əlavə edilib; yerli hostda build olunan `cyberlab/*:latest` obrazları lokal Docker registry olmadığı üçün tag ilə istifadə olunur (xarici baza obrazları `postgres`, `redis`, `docker-socket-proxy` `sha256` digest ilə pinlənib).
+- Əlavə edilmiş UI/UX yeniləmələri: `360px` terminal önizləmə başlığında `truncate`/`whitespace-nowrap` düzəlişi, yığılan desktop sidebar (`#sidebar-toggle`), ölçüsü dəyişən lab split-screen (`#lab-split-handle`), mobil terminal klaviatura paneli (`Tab`, `Ctrl`, `Esc`, oxlar, `|`, `/`) və bir ekranda bir sual quiz stepper-i. Rəsmi Lighthouse CLI auditi bu mühitdə hələ icra olunmayıb.
 
 ## Lisenziya
 

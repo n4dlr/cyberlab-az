@@ -1,11 +1,11 @@
 services:
   postgres:
-    image: postgres:17-alpine
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${DB_DATABASE:-cyberlab}
       POSTGRES_USER: ${DB_USERNAME:-cyberlab}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-cyberlab_dev_password_change_me}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Run ./scripts/init-env.sh first}
     volumes:
       - pg_data:/var/lib/postgresql/data
     healthcheck:
@@ -17,7 +17,7 @@ services:
       - platform_internal
 
   redis:
-    image: redis:8-alpine
+    image: redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
     restart: unless-stopped
     command: ["redis-server", "--appendonly", "yes"]
     volumes:
@@ -30,8 +30,16 @@ services:
     networks:
       - platform_internal
 
+  mailpit:
+    image: axllent/mailpit:v1.21.8
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${MAILPIT_UI_PORT:-8025}:8025"
+    networks:
+      - platform_internal
+
   docker-socket-proxy:
-    image: tecnativa/docker-socket-proxy:latest
+    image: tecnativa/docker-socket-proxy@sha256:2cfd6b651b35e7721f16a1c7920e2892ba1d24f534c66395881e3777b6335774
     restart: unless-stopped
     environment:
       CONTAINERS: 1
@@ -65,8 +73,8 @@ services:
       - docker-socket-proxy
     environment:
       ORCH_ENVIRONMENT: ${APP_ENV:-local}
-      ORCH_SERVICE_TOKEN: ${ORCH_SERVICE_TOKEN:-change-me-orchestrator-token}
-      ORCH_TERMINAL_SECRET: ${ORCH_TERMINAL_SECRET:-change-me-terminal-secret}
+      ORCH_SERVICE_TOKEN: ${ORCH_SERVICE_TOKEN:?Run ./scripts/init-env.sh first}
+      ORCH_TERMINAL_SECRET: ${ORCH_TERMINAL_SECRET:?Run ./scripts/init-env.sh first}
       ORCH_DOCKER_HOST: tcp://docker-socket-proxy:2375
       ORCH_CONTENT_PATH: /var/www/content
     volumes:
@@ -94,7 +102,7 @@ services:
     environment:
       APP_NAME: ${APP_NAME:-CyberLab AZ}
       APP_ENV: ${APP_ENV:-local}
-      APP_KEY: ${APP_KEY:-base64:Q3liZXJMYWJBekRldktleUN5YmVyTGFiQXpEZXZLZXk=}
+      APP_KEY: ${APP_KEY:?Run ./scripts/init-env.sh first}
       APP_DEBUG: ${APP_DEBUG:-false}
       APP_URL: ${APP_URL:-http://127.0.0.1:8080}
       APP_TIMEZONE: ${APP_TIMEZONE:-Asia/Baku}
@@ -104,7 +112,7 @@ services:
       DB_PORT: 5432
       DB_DATABASE: ${DB_DATABASE:-cyberlab}
       DB_USERNAME: ${DB_USERNAME:-cyberlab}
-      DB_PASSWORD: ${DB_PASSWORD:-cyberlab_dev_password_change_me}
+      DB_PASSWORD: ${DB_PASSWORD:?Run ./scripts/init-env.sh first}
       REDIS_CLIENT: predis
       REDIS_HOST: redis
       REDIS_PORT: 6379
@@ -112,10 +120,15 @@ services:
       CACHE_STORE: redis
       QUEUE_CONNECTION: redis
       HASH_DRIVER: argon2id
+      MAIL_MAILER: ${MAIL_MAILER:-smtp}
+      MAIL_HOST: ${MAIL_HOST:-mailpit}
+      MAIL_PORT: ${MAIL_PORT:-1025}
+      MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:-noreply@cyberlab.local}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-CyberLab AZ}
       ORCHESTRATOR_URL: http://orchestrator:8000
-      ORCH_SERVICE_TOKEN: ${ORCH_SERVICE_TOKEN:-change-me-orchestrator-token}
-      ORCH_TERMINAL_SECRET: ${ORCH_TERMINAL_SECRET:-change-me-terminal-secret}
-      FLAG_HMAC_SECRET: ${FLAG_HMAC_SECRET:-change-me-flag-hmac-secret-32bytes}
+      ORCH_SERVICE_TOKEN: ${ORCH_SERVICE_TOKEN:?Run ./scripts/init-env.sh first}
+      ORCH_TERMINAL_SECRET: ${ORCH_TERMINAL_SECRET:?Run ./scripts/init-env.sh first}
+      FLAG_HMAC_SECRET: ${FLAG_HMAC_SECRET:?Run ./scripts/init-env.sh first}
       CONTENT_PATH: /var/www/content
       RUN_MIGRATIONS: "true"
       IMPORT_CONTENT_ON_BOOT: "true"
@@ -141,24 +154,29 @@ services:
     environment:
       APP_NAME: ${APP_NAME:-CyberLab AZ}
       APP_ENV: ${APP_ENV:-local}
-      APP_KEY: ${APP_KEY:-base64:Q3liZXJMYWJBekRldktleUN5YmVyTGFiQXpEZXZLZXk=}
+      APP_KEY: ${APP_KEY:?Run ./scripts/init-env.sh first}
       APP_DEBUG: ${APP_DEBUG:-false}
       DB_CONNECTION: pgsql
       DB_HOST: postgres
       DB_PORT: 5432
       DB_DATABASE: ${DB_DATABASE:-cyberlab}
       DB_USERNAME: ${DB_USERNAME:-cyberlab}
-      DB_PASSWORD: ${DB_PASSWORD:-cyberlab_dev_password_change_me}
+      DB_PASSWORD: ${DB_PASSWORD:?Run ./scripts/init-env.sh first}
       REDIS_CLIENT: predis
       REDIS_HOST: redis
       REDIS_PORT: 6379
       CACHE_STORE: redis
       QUEUE_CONNECTION: redis
       HASH_DRIVER: argon2id
+      MAIL_MAILER: ${MAIL_MAILER:-smtp}
+      MAIL_HOST: ${MAIL_HOST:-mailpit}
+      MAIL_PORT: ${MAIL_PORT:-1025}
+      MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:-noreply@cyberlab.local}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-CyberLab AZ}
       ORCHESTRATOR_URL: http://orchestrator:8000
-      ORCH_SERVICE_TOKEN: ${ORCH_SERVICE_TOKEN:-change-me-orchestrator-token}
-      ORCH_TERMINAL_SECRET: ${ORCH_TERMINAL_SECRET:-change-me-terminal-secret}
-      FLAG_HMAC_SECRET: ${FLAG_HMAC_SECRET:-change-me-flag-hmac-secret-32bytes}
+      ORCH_SERVICE_TOKEN: ${ORCH_SERVICE_TOKEN:?Run ./scripts/init-env.sh first}
+      ORCH_TERMINAL_SECRET: ${ORCH_TERMINAL_SECRET:?Run ./scripts/init-env.sh first}
+      FLAG_HMAC_SECRET: ${FLAG_HMAC_SECRET:?Run ./scripts/init-env.sh first}
       CONTENT_PATH: /var/www/content
       RUN_MIGRATIONS: "false"
     volumes:
@@ -177,14 +195,14 @@ services:
     environment:
       APP_NAME: ${APP_NAME:-CyberLab AZ}
       APP_ENV: ${APP_ENV:-local}
-      APP_KEY: ${APP_KEY:-base64:Q3liZXJMYWJBekRldktleUN5YmVyTGFiQXpEZXZLZXk=}
+      APP_KEY: ${APP_KEY:?Run ./scripts/init-env.sh first}
       APP_DEBUG: ${APP_DEBUG:-false}
       DB_CONNECTION: pgsql
       DB_HOST: postgres
       DB_PORT: 5432
       DB_DATABASE: ${DB_DATABASE:-cyberlab}
       DB_USERNAME: ${DB_USERNAME:-cyberlab}
-      DB_PASSWORD: ${DB_PASSWORD:-cyberlab_dev_password_change_me}
+      DB_PASSWORD: ${DB_PASSWORD:?Run ./scripts/init-env.sh first}
       REDIS_CLIENT: predis
       REDIS_HOST: redis
       REDIS_PORT: 6379
@@ -192,9 +210,9 @@ services:
       QUEUE_CONNECTION: redis
       HASH_DRIVER: argon2id
       ORCHESTRATOR_URL: http://orchestrator:8000
-      ORCH_SERVICE_TOKEN: ${ORCH_SERVICE_TOKEN:-change-me-orchestrator-token}
-      ORCH_TERMINAL_SECRET: ${ORCH_TERMINAL_SECRET:-change-me-terminal-secret}
-      FLAG_HMAC_SECRET: ${FLAG_HMAC_SECRET:-change-me-flag-hmac-secret-32bytes}
+      ORCH_SERVICE_TOKEN: ${ORCH_SERVICE_TOKEN:?Run ./scripts/init-env.sh first}
+      ORCH_TERMINAL_SECRET: ${ORCH_TERMINAL_SECRET:?Run ./scripts/init-env.sh first}
+      FLAG_HMAC_SECRET: ${FLAG_HMAC_SECRET:?Run ./scripts/init-env.sh first}
       CONTENT_PATH: /var/www/content
       RUN_MIGRATIONS: "false"
     volumes:

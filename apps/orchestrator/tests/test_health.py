@@ -1,8 +1,13 @@
 from fastapi.testclient import TestClient
 
+from app.config import get_settings
 from app.main import app
 
 client = TestClient(app)
+
+
+def _headers() -> dict[str, str]:
+    return {"X-Service-Token": get_settings().service_token}
 
 
 def test_health_endpoint() -> None:
@@ -30,7 +35,7 @@ def test_allowlist_requires_service_token() -> None:
 def test_allowlist_rejects_unapproved_image() -> None:
     response = client.post(
         "/v1/allowlist/validate",
-        headers={"X-Service-Token": "change-me-orchestrator-token"},
+        headers=_headers(),
         json={"image": "evil/privileged:latest", "network_profile": "isolated_internal"},
     )
     assert response.status_code == 403
@@ -39,7 +44,7 @@ def test_allowlist_rejects_unapproved_image() -> None:
 def test_allowlist_accepts_approved_image() -> None:
     response = client.post(
         "/v1/allowlist/validate",
-        headers={"X-Service-Token": "change-me-orchestrator-token"},
+        headers=_headers(),
         json={
             "image": "cyberlab/m00-base:latest",
             "network_profile": "isolated_internal",

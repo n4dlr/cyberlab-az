@@ -6,6 +6,7 @@ use App\Models\Challenge;
 use App\Models\Lab;
 use App\Models\LabEvent;
 use App\Models\LabInstance;
+use App\Models\User;
 use App\Models\XpEvent;
 use App\Services\AuditService;
 use App\Services\FlagService;
@@ -15,6 +16,7 @@ use App\Services\OrchestratorClient;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class LabController extends Controller
@@ -71,14 +73,43 @@ class LabController extends Controller
             return response()->json(['message' => 'Əvvəlki ilkin tələb dərslərini tamamlamalısınız.'], 403);
         }
 
-        $existing = LabInstance::query()
-            ->where('lab_id', $lab->id)
-            ->where('user_id', $user->id)
-            ->where('status', 'running')
-            ->where('expires_at', '>', now())
-            ->first();
+        $lockedOutcome = DB::transaction(function () use ($user, $lab): array {
+            // Row-level lock serializes parallel Start requests for the same user on PostgreSQL.
+            User::query()->whereKey($user->id)->lockForUpdate()->first();
 
-        if ($existing) {
+            $existing = LabInstance::query()
+                ->where('lab_id', $lab->id)
+                ->where('user_id', $user->id)
+                ->whereIn('status', ['starting', 'running'])
+                ->where('expires_at', '>', now())
+                ->first();
+
+            if ($existing) {
+                return ['state' => 'reused', 'instance' => $existing];
+            }
+
+            $activeCount = LabInstance::query()
+                ->where('user_id', $user->id)
+                ->whereIn('status', ['starting', 'running'])
+                ->count();
+
+            if ($activeCount >= config('cyberlab.max_active_labs_per_user', 2)) {
+                return ['state' => 'limit_reached'];
+            }
+
+            $instance = LabInstance::create([
+                'lab_id' => $lab->id,
+                'user_id' => $user->id,
+                'status' => 'starting',
+                'started_at' => now(),
+                'expires_at' => now()->addMinutes($lab->ttl_minutes),
+            ]);
+
+            return ['state' => 'created', 'instance' => $instance];
+        });
+
+        if ($lockedOutcome['state'] === 'reused') {
+            $existing = $lockedOutcome['instance'];
             if ($request->expectsJson()) {
                 return response()->json(['instance' => $existing, 'reused' => true]);
             }
@@ -86,12 +117,7 @@ class LabController extends Controller
             return redirect()->route('labs.show', $lab->id);
         }
 
-        $activeCount = LabInstance::query()
-            ->where('user_id', $user->id)
-            ->whereIn('status', ['starting', 'running'])
-            ->count();
-
-        if ($activeCount >= config('cyberlab.max_active_labs_per_user', 2)) {
+        if ($lockedOutcome['state'] === 'limit_reached') {
             $msg = 'Eyni vaxtda aktiv lab limitinə çatmısınız. Əvvəl mövcud labı dayandırın.';
             if ($request->expectsJson()) {
                 return response()->json(['message' => $msg], 422);
@@ -100,13 +126,8 @@ class LabController extends Controller
             return back()->withErrors(['lab' => $msg]);
         }
 
-        $instance = LabInstance::create([
-            'lab_id' => $lab->id,
-            'user_id' => $user->id,
-            'status' => 'starting',
-            'started_at' => now(),
-            'expires_at' => now()->addMinutes($lab->ttl_minutes),
-        ]);
+        /** @var LabInstance $instance */
+        $instance = $lockedOutcome['instance'];
 
         try {
             $remote = $this->orchestrator->startInstance($instance, $lab);

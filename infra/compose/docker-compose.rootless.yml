@@ -1,0 +1,14 @@
+# Optional overlay for running lab containers against a dedicated rootless Docker daemon.
+# Usage:
+#   ROOTLESS_DOCKER_SOCK=/run/user/1000/docker.sock \
+#     docker compose -f docker-compose.yml -f infra/compose/docker-compose.rootless.yml up -d
+services:
+  docker-socket-proxy:
+    volumes:
+      - ${ROOTLESS_DOCKER_SOCK:-/run/user/1000/docker.sock}:/var/run/docker.sock:ro
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /run
+      - /tmp

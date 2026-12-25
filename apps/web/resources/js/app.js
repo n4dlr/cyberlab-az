@@ -127,4 +127,65 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
     });
+
+    // 6. Collapsible desktop sidebar
+    const sidebar = document.getElementById('desktop-sidebar');
+    const sidebarToggle = document.getElementById('sidebar-toggle');
+    if (sidebar && sidebarToggle) {
+        const applySidebarState = (collapsed) => {
+            sidebar.classList.toggle('lg:hidden', collapsed);
+            sidebar.classList.toggle('lg:flex', !collapsed);
+            sidebarToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        };
+        const storedCollapsed = localStorage.getItem('cyberlab_sidebar_collapsed') === '1';
+        applySidebarState(storedCollapsed);
+        sidebarToggle.addEventListener('click', () => {
+            const nextCollapsed = !sidebar.classList.contains('lg:hidden');
+            localStorage.setItem('cyberlab_sidebar_collapsed', nextCollapsed ? '1' : '0');
+            applySidebarState(nextCollapsed);
+        });
+    }
+
+    // 7. Single-question-per-screen Quiz Stepper
+    const quizForm = document.getElementById('quiz-stepper-form');
+    if (quizForm) {
+        const steps = Array.from(quizForm.querySelectorAll('[data-quiz-step]'));
+        const prevBtn = document.getElementById('quiz-prev-btn');
+        const nextBtn = document.getElementById('quiz-next-btn');
+        const submitBtn = document.getElementById('quiz-submit-btn');
+        const wrap = document.getElementById('quiz-progress-bar-wrap');
+        const label = document.getElementById('quiz-step-label');
+        const fill = document.getElementById('quiz-progress-fill');
+        if (steps.length > 1 && prevBtn && nextBtn && submitBtn && wrap && label && fill) {
+            let current = 0;
+            wrap.classList.remove('hidden');
+            const renderStep = () => {
+                steps.forEach((el, idx) => el.classList.toggle('hidden', idx !== current));
+                label.textContent = `Sual ${current + 1} / ${steps.length}`;
+                fill.style.width = `${Math.round(((current + 1) / steps.length) * 100)}%`;
+                prevBtn.classList.toggle('hidden', current === 0);
+                nextBtn.classList.toggle('hidden', current === steps.length - 1);
+                submitBtn.classList.toggle('hidden', current !== steps.length - 1);
+            };
+            prevBtn.addEventListener('click', () => {
+                if (current > 0) {
+                    current -= 1;
+                    renderStep();
+                }
+            });
+            nextBtn.addEventListener('click', () => {
+                const checked = steps[current].querySelector('input[type="radio"]:checked');
+                if (!checked) {
+                    const first = steps[current].querySelector('input[type="radio"]');
+                    first?.reportValidity();
+                    return;
+                }
+                if (current < steps.length - 1) {
+                    current += 1;
+                    renderStep();
+                }
+            });
+            renderStep();
+        }
+    }
 });
