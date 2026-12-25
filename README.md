@@ -112,6 +112,10 @@ flowchart LR
     DP --> L["İzolyasiyalı Lab Konteynerləri<br/>internal: true · cap_drop: ALL · non-root"]
 ```
 
+<p align="center">
+  <img src="docs/assets/lab-flow.svg" alt="CyberLab AZ Lab Lifecycle Axını" width="100%" />
+</p>
+
 ### Texnologiya Yığını
 
 | Qat | Texnologiyalar |
@@ -310,11 +314,36 @@ make test-e2e       # Playwright E2E testləri (canlı stack üzərində)
 
 ---
 
+## 👥 Rollar və İcazələr (`RBAC`)
+
+| İmkan | `student` | `instructor` | `admin` |
+| :--- | :---: | :---: | :---: |
+| Dərslər, Quiz (serverdə qarışdırılan), Roadmap | ✅ | ✅ | ✅ |
+| İzolyasiyalı Docker Lab & `xterm.js` terminal | ✅ | ✅ | ✅ |
+| Dinamik HMAC CTF, İpucular, Komanda, Sertifikat | ✅ | ✅ | ✅ |
+| Writeup təsdiqi & Hesabat qiymətləndirmə (`/instructor`) | ❌ | ✅ | ✅ |
+| İstifadəçi/Rol idarəsi, Yarış, Məzmun importu (`/admin`) | ❌ | ❌ | ✅ |
+| Məcburi TOTP 2FA (replay qoruması + 8 recovery kod) | İsteğe bağlı | İsteğe bağlı | **Məcburi** |
+
+---
+
 ## ⚠️ Təhlükəsizlik Qeydi & Məlum Məhdudiyyətlər
 
 > [!NOTE]
 > - **VM / AD / Kernel Runtime:** Windows, AD, kernel/privesc və VM qeydli dərslərin defolt runtime-ı host təhlükəsizliyi üçün izolyasiyalı Docker simulyatorlarında saxlanılıb. KVM/QEMU dəstəkli ayrıca hostda VM işə salmaq üçün [`apps/orchestrator/app/vm_runtime.py`](apps/orchestrator/app/vm_runtime.py) və [`labs/vm-templates/`](labs/vm-templates/) (`Vagrantfile.example`, `qemu-launch.sh`) mövcuddur.
 > - **Lokal lab obrazları:** Yerli hostda build olunan `cyberlab/*:latest` obrazları lokal Docker registry olmadığı üçün tag ilə istifadə olunur (xarici baza obrazları `postgres`, `redis`, `docker-socket-proxy` `sha256` digest ilə pinlənib).
+
+---
+
+<details>
+<summary><b>❓ Tez-tez Verilən Suallar &amp; Troubleshooting</b></summary>
+
+- **Köhnə CSS/JS görünür?** Brauzerdə `Ctrl+Shift+R` ilə səhifəni yeniləyin.
+- **Parol bərpası e-poçtu hara gedir?** Lokal mühitdə bütün e-poçtlar **Mailpit**-ə düşür: http://127.0.0.1:8025
+- **`docker compose up` secret xətası verir?** Əvvəlcə `./scripts/init-env.sh` skriptini işə salın — avtomatik təsadüfi açarlar yaradacaq.
+- **Lab `verify` xətası və ya köhnə qalıq konteynerlər?** `scheduler` hər dəqiqə `labs:reap` ilə yetim və müddəti bitmiş resursları təmizləyir.
+
+</details>
 
 ---
 

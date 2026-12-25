@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 175" width="1200" height="175" role="img" aria-label="CyberLab AZ Lab Lifecycle Axını: Start-dan Dynamic HMAC Flag-a">
+  <defs>
+    <linearGradient id="lfbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070b11"/>
+      <stop offset="100%" stop-color="#0b1320"/>
+    </linearGradient>
+    <linearGradient id="lfline" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="175" rx="14" fill="url(#lfbg)" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="32" y="32" fill="#818cf8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" letter-spacing="1.6">LAB LIFECYCLE — START → SANDBOX → XTERM.JS → EXTERNAL VERIFY → HMAC FLAG</text>
+
+  <line x1="90" y1="98" x2="1110" y2="98" stroke="url(#lfline)" stroke-width="3" stroke-dasharray="6 5" stroke-opacity="0.65">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.8s" repeatCount="indefinite"/>
+  </line>
+
+  <g transform="translate(30,54)" font-family="ui-sans-serif, system-ui, sans-serif">
+    <rect width="166" height="92" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.6"/>
+    <text x="83" y="28" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11" font-weight="700">01 · START</text>
+    <text x="83" y="54" text-anchor="middle" fill="#f8fafc" font-size="13.5" font-weight="700">FOR UPDATE Lock</text>
+    <text x="83" y="74" text-anchor="middle" fill="#94a3b8" font-size="11">Limit &amp; təkrar qoruma</text>
+  </g>
+
+  <g transform="translate(225,54)" font-family="ui-sans-serif, system-ui, sans-serif">
+    <rect width="166" height="92" rx="10" fill="#0f172a" stroke="#60a5fa" stroke-opacity="0.6"/>
+    <text x="83" y="28" text-anchor="middle" fill="#60a5fa" font-family="ui-monospace, monospace" font-size="11" font-weight="700">02 · POLICY</text>
+    <text x="83" y="54" text-anchor="middle" fill="#f8fafc" font-size="13.5" font-weight="700">Allowlist Check</text>
+    <text x="83" y="74" text-anchor="middle" fill="#94a3b8" font-size="11">docker_policy.py</text>
+  </g>
+
+  <g transform="translate(420,54)" font-family="ui-sans-serif, system-ui, sans-serif">
+    <rect width="166" height="92" rx="10" fill="#0f172a" stroke="#818cf8" stroke-opacity="0.6"/>
+    <text x="83" y="28" text-anchor="middle" fill="#818cf8" font-family="ui-monospace, monospace" font-size="11" font-weight="700">03 · SANDBOX</text>
+    <text x="83" y="54" text-anchor="middle" fill="#f8fafc" font-size="13.5" font-weight="700">internal: true</text>
+    <text x="83" y="74" text-anchor="middle" fill="#94a3b8" font-size="11">cap_drop: ALL, non-root</text>
+  </g>
+
+  <g transform="translate(615,54)" font-family="ui-sans-serif, system-ui, sans-serif">
+    <rect width="166" height="92" rx="10" fill="#0f172a" stroke="#a78bfa" stroke-opacity="0.6"/>
+    <text x="83" y="28" text-anchor="middle" fill="#a78bfa" font-family="ui-monospace, monospace" font-size="11" font-weight="700">04 · TERMINAL</text>
+    <text x="83" y="54" text-anchor="middle" fill="#f8fafc" font-size="13.5" font-weight="700">xterm.js WS</text>
+    <text x="83" y="74" text-anchor="middle" fill="#94a3b8" font-size="11">1-dəfəlik bilet + Origin</text>
+  </g>
+
+  <g transform="translate(810,54)" font-family="ui-sans-serif, system-ui, sans-serif">
+    <rect width="166" height="92" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-opacity="0.6"/>
+    <text x="83" y="28" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="11" font-weight="700">05 · VERIFY</text>
+    <text x="83" y="54" text-anchor="middle" fill="#f8fafc" font-size="13.5" font-weight="700">External Check</text>
+    <text x="83" y="74" text-anchor="middle" fill="#94a3b8" font-size="11">safe_extract_tar (2 MiB)</text>
+  </g>
+
+  <g transform="translate(1004,54)" font-family="ui-sans-serif, system-ui, sans-serif">
+    <rect width="166" height="92" rx="10" fill="#0f172a" stroke="#34d399" stroke-opacity="0.7"/>
+    <text x="83" y="28" text-anchor="middle" fill="#34d399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">06 · REWARD</text>
+    <text x="83" y="54" text-anchor="middle" fill="#f8fafc" font-size="13.5" font-weight="700">HMAC Flag + XP</text>
+    <text x="83" y="74" text-anchor="middle" fill="#94a3b8" font-size="11">Unikal &amp; sabit-vaxt</text>
+  </g>
+</svg>
