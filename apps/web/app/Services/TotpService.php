@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use Illuminate\Support\Str;
+
 class TotpService
 {
     private const BASE32_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
@@ -15,6 +17,21 @@ class TotpService
         }
 
         return $secret;
+    }
+
+    /**
+     * Generates single-use human-readable recovery codes (e.g. A1B2-C3D4).
+     *
+     * @return list<string>
+     */
+    public function generateRecoveryCodes(int $count = 8): array
+    {
+        $codes = [];
+        for ($i = 0; $i < $count; $i++) {
+            $codes[] = strtoupper(Str::random(4).'-'.Str::random(4));
+        }
+
+        return $codes;
     }
 
     public function getProvisioningUri(string $email, string $secret, string $issuer = 'CyberLab AZ'): string
@@ -31,21 +48,30 @@ class TotpService
 
     public function verifyCode(string $secret, string $code, int $window = 1, ?int $timestamp = null): bool
     {
+        return $this->verifyCodeWithSlice($secret, $code, $window, $timestamp) !== null;
+    }
+
+    /**
+     * Returns matched 30s time slice on success, or null on failure (enables replay protection).
+     */
+    public function verifyCodeWithSlice(string $secret, string $code, int $window = 1, ?int $timestamp = null): ?int
+    {
         $normalized = preg_replace('/\s+/', '', $code) ?? '';
         if (! preg_match('/^\d{6}$/', $normalized)) {
-            return false;
+            return null;
         }
 
         $timeSlice = (int) floor(($timestamp ?? time()) / 30);
 
         for ($offset = -$window; $offset <= $window; $offset++) {
-            $expected = $this->generateCodeAt($secret, $timeSlice + $offset);
+            $candidateSlice = $timeSlice + $offset;
+            $expected = $this->generateCodeAt($secret, $candidateSlice);
             if (hash_equals($expected, $normalized)) {
-                return true;
+                return $candidateSlice;
             }
         }
 
-        return false;
+        return null;
     }
 
     public function generateCodeAt(string $secret, int $timeSlice): string

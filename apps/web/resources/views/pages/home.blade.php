@@ -36,7 +36,7 @@
                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
                 </div>
                 <span class="text-[11px] text-slate-400">student@cyberlab-m21-l02</span>
-                <span class="text-[10px] text-emerald-400">● LIVE</span>
+                <span class="text-[10px] text-slate-400">NÜMUNƏ (EXAMPLE)</span>
             </div>
             <div class="p-4 sm:p-5 space-y-2.5 leading-relaxed">
                 <p><span class="text-emerald-400">student@lab</span>:<span class="text-sky-400">~/workspace</span>$ curl -s http://127.0.0.1:8088/health</p>

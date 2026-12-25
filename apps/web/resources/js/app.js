@@ -110,25 +110,21 @@ document.addEventListener('DOMContentLoaded', () => {
         syncPreview();
     }
 
-    // 4. noVNC WebSocket proxy handshake button
-    const novncBtn = document.getElementById('novnc-connect-btn');
-    const novncStatus = document.getElementById('novnc-status');
-    if (novncBtn && novncStatus) {
-        novncBtn.addEventListener('click', async () => {
-            novncStatus.textContent = 'Bilet alınır...';
-            try {
-                const res = await fetch(novncBtn.dataset.ticketUrl, { headers: { Accept: 'application/json' } });
-                const data = await res.json();
-                const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-                const ws = new WebSocket(`${proto}//${window.location.host}/ws/lab-instances/${data.instance_id}/novnc?token=${encodeURIComponent(data.ticket)}`);
-                ws.onmessage = (ev) => {
-                    novncStatus.textContent = `Qoşuldu: ${ev.data}`;
-                    ws.close();
-                };
-                ws.onerror = () => { novncStatus.textContent = 'noVNC WebSocket xətası.'; };
-            } catch {
-                novncStatus.textContent = 'noVNC qoşulması uğursuz oldu.';
+    // 4. Print button (CSP-safe replacement for inline onclick="window.print()")
+    document.querySelectorAll('[data-print-page]').forEach((btn) => {
+        btn.addEventListener('click', () => window.print());
+    });
+
+    // 5. Ctrl+K / Cmd+K quick navigation palette
+    document.addEventListener('keydown', (ev) => {
+        if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') {
+            ev.preventDefault();
+            const searchInput = document.getElementById('ctf-search') || document.getElementById('mob-search');
+            if (searchInput) {
+                searchInput.focus();
+            } else {
+                window.location.href = '/roadmap';
             }
-        });
-    }
+        }
+    });
 });

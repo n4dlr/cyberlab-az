@@ -31,7 +31,7 @@ class ReapExpiredLabsCommand extends Command
         }
 
         $activeIds = LabInstance::query()
-            ->where('status', 'running')
+            ->whereIn('status', ['starting', 'running'])
             ->pluck('id')
             ->all();
 

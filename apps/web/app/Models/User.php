@@ -30,6 +30,8 @@ class User extends Authenticatable
         'password_hash',
         'role',
         'totp_secret',
+        'totp_last_used_slice',
+        'totp_recovery_codes',
         'locale',
         'theme',
         'ethics_accepted_at',
@@ -41,6 +43,7 @@ class User extends Authenticatable
     protected $hidden = [
         'password_hash',
         'totp_secret',
+        'totp_recovery_codes',
         'remember_token',
     ];
 
@@ -49,6 +52,8 @@ class User extends Authenticatable
         return [
             'password_hash' => 'hashed',
             'totp_secret' => 'encrypted',
+            'totp_last_used_slice' => 'integer',
+            'totp_recovery_codes' => 'array',
             'ethics_accepted_at' => 'datetime',
             'last_seen_at' => 'datetime',
             'disabled_at' => 'datetime',

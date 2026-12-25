@@ -4,9 +4,12 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 import io
+import os
 from pathlib import Path
 import re
+import subprocess
 import tarfile
+import tempfile
 from typing import Any, Protocol
 
 import docker
@@ -14,7 +17,42 @@ from docker.errors import APIError, NotFound
 
 from app.config import Settings
 
+MAX_WORKSPACE_BYTES = 2 * 1024 * 1024  # 2 MiB hard cap for extracted /lab/workspace
 LESSON_CODE_RE = re.compile(r"^M\d{2}-L\d{2}$")
+
+
+def safe_extract_tar(tar_stream: Any, dest_dir: Path, max_bytes: int = MAX_WORKSPACE_BYTES) -> None:
+    """Safely extracts a Docker archive stream with size cap, no symlinks, no path traversal."""
+    raw = bytearray()
+    for chunk in tar_stream:
+        raw.extend(chunk)
+        if len(raw) > max_bytes:
+            raise ValueError("Workspace ölçüsü icazə verilən limiti (2 MiB) aşır.")
+
+    dest_resolved = dest_dir.resolve()
+    with tarfile.open(fileobj=io.BytesIO(raw), mode="r:*") as tar:
+        total_written = 0
+        for member in tar.getmembers():
+            # Reject symlinks, hardlinks, FIFOs, and device files
+            if member.issym() or member.islnk() or member.isdev():
+                raise ValueError(f"Təhlükəli fayl növü aşkarlandı: {member.name}")
+            # Reject absolute paths or traversal
+            if member.name.startswith("/") or ".." in Path(member.name).parts:
+                raise ValueError(f"Path traversal cəhdi bloklandı: {member.name}")
+            target = (dest_resolved / member.name).resolve()
+            if not str(target).startswith(str(dest_resolved) + os.sep) and target != dest_resolved:
+                raise ValueError(f"Target path escaping workspace: {member.name}")
+            if member.isdir():
+                target.mkdir(parents=True, exist_ok=True)
+            elif member.isfile():
+                total_written += member.size
+                if total_written > max_bytes:
+                    raise ValueError("Extracted workspace ölçüsü limiti aşır.")
+                target.parent.mkdir(parents=True, exist_ok=True)
+                src = tar.extractfile(member)
+                if src is not None:
+                    with target.open("wb") as out:
+                        out.write(src.read(max_bytes + 1))
 
 
 class RuntimeDriver(Protocol):
@@ -76,22 +114,32 @@ class DockerLabDriver:
         if not lesson_dir.is_dir():
             return None
 
+        # CRITICAL (3.2): NEVER copy verify.py or solution.md into the student container!
         buf = io.BytesIO()
         with tarfile.open(fileobj=buf, mode="w") as tar:
-            verify_file = lesson_dir / "verify.py"
-            if verify_file.is_file():
-                tar.add(verify_file, arcname="verify.py")
-
             fixtures_dir = lesson_dir / "fixtures"
             if fixtures_dir.is_dir():
                 for item in fixtures_dir.rglob("*"):
                     if item.is_file():
                         rel = item.relative_to(fixtures_dir)
-                        tar.add(item, arcname=f"fixtures/{rel}")
+                        info = tar.gettarinfo(str(item), arcname=f"fixtures/{rel}")
+                        info.mode = 0o444  # Read-only fixtures
+                        with item.open("rb") as f:
+                            tar.addfile(info, f)
 
             setup_script = lesson_dir / "lab_setup.sh"
             if setup_script.is_file():
-                tar.add(setup_script, arcname="lab_setup.sh")
+                # Strip root-only chown lines so non-root student setup succeeds under cap_drop=ALL
+                raw_setup = setup_script.read_text(encoding="utf-8")
+                cleaned = "\n".join(
+                    line for line in raw_setup.splitlines()
+                    if not line.strip().startswith("chown ")
+                ) + "\n"
+                data = cleaned.encode("utf-8")
+                info = tarfile.TarInfo(name="lab_setup.sh")
+                info.size = len(data)
+                info.mode = 0o555
+                tar.addfile(info, io.BytesIO(data))
 
         buf.seek(0)
         return buf.getvalue()
@@ -167,7 +215,13 @@ class DockerLabDriver:
             container.put_archive("/lab", tar_bytes)
             lesson_dir = Path(self.settings.content_path) / lesson_code
             if (lesson_dir / "lab_setup.sh").is_file():
-                container.exec_run(["bash", "/lab/lab_setup.sh"], user="root")
+                # Run setup as non-root default container user (student) so cap_drop=ALL works!
+                res = container.exec_run(["bash", "/lab/lab_setup.sh"], demux=True)
+                if res.exit_code != 0:
+                    _, err_b = res.output if isinstance(res.output, tuple) else (b"", res.output)
+                    err_msg = (err_b or b"").decode("utf-8", errors="replace").strip()
+                    self.stop_instance(container.id, network_ref)
+                    raise RuntimeError(f"Lab setup failed (exit {res.exit_code}): {err_msg}")
 
         return {
             "container_ref": container.id,
@@ -221,17 +275,56 @@ class DockerLabDriver:
         )
 
     def verify_instance(self, container_ref: str) -> dict[str, Any]:
+        """External verification: extracts /lab/workspace safely (no symlinks/traversal/2MiB cap)
+        and executes trusted server-side verify.py in an isolated subprocess outside the container.
+        """
         container = self.client.containers.get(container_ref)
-        result = container.exec_run(["python3", "/lab/verify.py"], demux=True)
-        stdout_b, stderr_b = result.output if isinstance(result.output, tuple) else (result.output, b"")
-        stdout = (stdout_b or b"").decode("utf-8", errors="replace").strip()
-        stderr = (stderr_b or b"").decode("utf-8", errors="replace").strip()
-        return {
-            "passed": result.exit_code == 0,
-            "exit_code": int(result.exit_code),
-            "stdout": stdout,
-            "stderr": stderr,
-        }
+        lesson_code = (container.labels or {}).get("cyberlab.lesson_code", "")
+        if not LESSON_CODE_RE.match(lesson_code):
+            return {"passed": False, "exit_code": 1, "stdout": "", "stderr": "Etibarsız dərs kodu."}
+
+        verify_src_path = Path(self.settings.content_path) / lesson_code / "verify.py"
+        if not verify_src_path.is_file():
+            return {"passed": False, "exit_code": 1, "stdout": "", "stderr": "verify.py tapılmadı."}
+
+        with tempfile.TemporaryDirectory(prefix="cyberlab_verify_") as tmp:
+            tmp_path = Path(tmp)
+            try:
+                tar_stream, _ = container.get_archive("/lab/workspace")
+                safe_extract_tar(tar_stream, tmp_path)
+            except Exception as exc:
+                return {"passed": False, "exit_code": 1, "stdout": "", "stderr": f"Workspace oxunmadı: {exc}"}
+
+            ws_dir = tmp_path / "workspace"
+            if not ws_dir.is_dir():
+                ws_dir = tmp_path
+
+            # Rewrite absolute workspace references in trusted verify.py to temp dir for external check
+            verify_code = verify_src_path.read_text(encoding="utf-8")
+            verify_code = verify_code.replace("/lab/workspace", str(ws_dir))
+            verify_code = verify_code.replace('"/workspace/', f'"{ws_dir}/')
+            verify_code = verify_code.replace("'/workspace/", f"'{ws_dir}/")
+
+            runner_path = tmp_path / "_runner_verify.py"
+            runner_path.write_text(verify_code, encoding="utf-8")
+
+            try:
+                proc = subprocess.run(
+                    ["python3", str(runner_path)],
+                    cwd=str(ws_dir),
+                    capture_output=True,
+                    text=True,
+                    timeout=10,
+                )
+            except subprocess.TimeoutExpired:
+                return {"passed": False, "exit_code": 124, "stdout": "", "stderr": "Yoxlama vaxt limitini (10s) aşdı."}
+
+            return {
+                "passed": proc.returncode == 0,
+                "exit_code": int(proc.returncode),
+                "stdout": (proc.stdout or "").strip(),
+                "stderr": (proc.stderr or "").strip(),
+            }
 
     def reap_orphans(self, active_instance_ids: set[int]) -> dict[str, Any]:
         removed_containers: list[str] = []

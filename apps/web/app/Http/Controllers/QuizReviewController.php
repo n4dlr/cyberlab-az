@@ -29,6 +29,11 @@ class QuizReviewController extends Controller
             ->latest()
             ->get();
 
+        // Shuffle answers per question server-side so the correct option is never always first
+        foreach ($quiz->questions as $question) {
+            $question->setRelation('answers', $question->answers->shuffle()->values());
+        }
+
         return view('pages.quiz', [
             'quiz' => $quiz,
             'attempts' => $attempts,

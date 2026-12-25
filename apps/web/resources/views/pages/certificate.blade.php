@@ -5,7 +5,7 @@
 <div class="max-w-3xl mx-auto">
     <div class="flex flex-wrap items-center justify-between gap-3 mb-4 print:hidden">
         <h1 class="text-2xl font-bold">Tamamlama Sertifikatı (Certificate)</h1>
-        <button type="button" onclick="window.print()" class="btn-primary text-sm">PDF kimi çap et / Yüklə</button>
+        <button type="button" data-print-page="1" class="btn-primary text-sm">PDF kimi çap et / Yüklə</button>
     </div>
 
     <div class="surface rounded-2xl p-8 sm:p-12 text-center space-y-6 border-2" style="border-color: var(--accent);">

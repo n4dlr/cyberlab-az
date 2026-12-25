@@ -109,24 +109,10 @@
             </div>
 
             @if($instance)
-                @if($lab->runtime === 'novnc')
-                    <div class="elevated rounded-lg p-6 text-center text-sm flex-1 flex flex-col items-center justify-center gap-3">
-                        <p class="font-semibold">noVNC Qrafik Masaüstü Sessiyası (İnstansiya #{{ $instance->id }})</p>
-                        <p class="text-xs text-muted">Obraz: <code>cyberlab/novnc-desktop:latest</code> • Proxy: <code>/ws/lab-instances/{{ $instance->id }}/novnc</code></p>
-                        <div class="flex flex-wrap gap-2 justify-center">
-                            <button id="novnc-connect-btn" type="button" class="btn-primary text-xs"
-                                    data-ticket-url="{{ route('lab_instances.terminal', $instance->id) }}">
-                                noVNC Proxy Yoxla / Qoşul
-                            </button>
-                        </div>
-                        <p id="novnc-status" class="text-xs text-muted">Qoşulmaq üçün düyməni sıxın.</p>
-                    </div>
-                @else
-                    <div id="xterm-container"
-                         data-ticket-url="{{ route('lab_instances.terminal', $instance->id) }}"
-                         aria-label="İnteraktiv lab terminalı"
-                         class="rounded-lg overflow-hidden bg-slate-950 p-2 min-h-[380px] flex-1"></div>
-                @endif
+                <div id="xterm-container"
+                     data-ticket-url="{{ route('lab_instances.terminal', $instance->id) }}"
+                     aria-label="İnteraktiv lab terminalı"
+                     class="rounded-none overflow-hidden bg-slate-950 p-2 min-h-[380px] flex-1"></div>
             @else
                 <div class="elevated rounded-lg p-8 text-center text-sm text-muted min-h-[380px] flex items-center justify-center">
                     Soldakı "Labı Başlat (Start)" düyməsini sıxaraq izolyasiyalı konteynerinizi işə salın.

@@ -88,7 +88,7 @@ class LabController extends Controller
 
         $activeCount = LabInstance::query()
             ->where('user_id', $user->id)
-            ->where('status', 'running')
+            ->whereIn('status', ['starting', 'running'])
             ->count();
 
         if ($activeCount >= config('cyberlab.max_active_labs_per_user', 2)) {

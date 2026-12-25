@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
@@ -49,6 +50,10 @@ class AuthController extends Controller
     public function showTwoFactorSetup(Request $request): View
     {
         $user = $request->user();
+        if ($user->hasTwoFactorEnabled() && ! $request->session()->get('2fa_verified', false)) {
+            abort(403, '2FA artıq aktivdir. Dəyişmək üçün əvvəlcə 2FA təsdiqləməlisiniz.');
+        }
+
         $secret = $request->session()->get('pending_totp_secret');
         if (! $secret) {
             $secret = $this->totp->generateSecret();
@@ -270,6 +275,19 @@ class AuthController extends Controller
                 ['email' => $email],
                 ['token' => Hash::make($plainResetToken), 'created_at' => now()]
             );
+
+            $resetUrl = url('/password/reset?email='.urlencode($email).'&token='.urlencode($plainResetToken));
+            try {
+                Mail::raw(
+                    "CyberLab AZ parol bərpası:\n\nBu birdəfəlik link 60 dəqiqə ərzində etibarlıdır:\n{$resetUrl}\n\nKod: {$plainResetToken}\n",
+                    function ($message) use ($email) {
+                        $message->to($email)->subject('CyberLab AZ — Parol Bərpası');
+                    }
+                );
+            } catch (\Throwable) {
+                // Mail xətası istifadəçiyə sızdırılmır (user enumeration qoruması)
+            }
+
             $this->audit->record($user->id, 'auth.password_reset_requested', User::class, $user->id, $request);
         }
 
@@ -285,6 +303,33 @@ class AuthController extends Controller
     public function enableTwoFactor(Request $request): JsonResponse|RedirectResponse
     {
         $user = $request->user();
+        $isBearer = $request->attributes->has('api_session');
+
+        // CRITICAL: Block 2FA setup/overwrite when 2FA is already enabled and session is unverified.
+        if ($user->hasTwoFactorEnabled() && ! $isBearer && ! $request->session()->get('2fa_verified', false)) {
+            $this->audit->record($user->id, 'auth.2fa_bypass_blocked', User::class, $user->id, $request);
+
+            return response()->json([
+                'message' => '2FA artıq aktivdir. Dəyişmək üçün əvvəlcə cari 2FA təsdiqləməlisiniz.',
+            ], 403);
+        }
+
+        // If user already has 2FA enabled and wants to rotate/change it, require password + current TOTP.
+        if ($user->hasTwoFactorEnabled() && $request->filled('code')) {
+            $reauth = $request->validate([
+                'current_password' => ['required', 'string'],
+                'current_code' => ['required', 'string', 'regex:/^\d{6}$/'],
+            ]);
+
+            if (! Hash::check($reauth['current_password'], $user->password_hash)) {
+                return response()->json(['message' => 'Cari parol yanlışdır.'], 403);
+            }
+
+            $curSlice = $this->totp->verifyCodeWithSlice($user->totp_secret, $reauth['current_code']);
+            if ($curSlice === null || ($user->totp_last_used_slice !== null && $curSlice <= $user->totp_last_used_slice)) {
+                return response()->json(['message' => 'Cari 2FA kodu yanlışdır və ya artıq istifadə edilib.'], 422);
+            }
+        }
 
         if (! $request->filled('code')) {
             $secret = $this->totp->generateSecret();
@@ -300,16 +345,16 @@ class AuthController extends Controller
             ]);
         }
 
+        // Never accept client-supplied `secret` — only use server-stored pending secret.
         $validated = $request->validate([
             'code' => ['required', 'string', 'regex:/^\d{6}$/'],
-            'secret' => ['sometimes', 'string'],
         ]);
 
-        $secret = $validated['secret']
-            ?? ($request->hasSession() ? $request->session()->get('pending_totp_secret') : null)
+        $secret = ($request->hasSession() ? $request->session()->get('pending_totp_secret') : null)
             ?? cache()->get('pending_totp_'.$user->id);
 
-        if (! $secret || ! $this->totp->verifyCode($secret, $validated['code'])) {
+        $matchedSlice = $secret ? $this->totp->verifyCodeWithSlice($secret, $validated['code']) : null;
+        if (! $secret || $matchedSlice === null) {
             $this->audit->record($user->id, 'auth.2fa_enable_failed', User::class, $user->id, $request);
 
             if ($request->expectsJson()) {
@@ -319,11 +364,19 @@ class AuthController extends Controller
             return back()->withErrors(['code' => 'TOTP kodu yanlışdır.']);
         }
 
-        $user->forceFill(['totp_secret' => $secret])->save();
+        $plainRecovery = $this->totp->generateRecoveryCodes(8);
+        $hashedRecovery = array_map(fn (string $c) => Hash::make($c), $plainRecovery);
+
+        $user->forceFill([
+            'totp_secret' => $secret,
+            'totp_last_used_slice' => $matchedSlice,
+            'totp_recovery_codes' => $hashedRecovery,
+        ])->save();
 
         if ($request->hasSession()) {
             $request->session()->forget('pending_totp_secret');
             $request->session()->put('2fa_verified', true);
+            $request->session()->flash('recovery_codes', $plainRecovery);
         }
         cache()->forget('pending_totp_'.$user->id);
 
@@ -334,27 +387,56 @@ class AuthController extends Controller
             return response()->json([
                 'message' => '2FA uğurla aktivləşdirildi.',
                 'token' => $token,
+                'recovery_codes' => $plainRecovery,
             ]);
         }
 
-        return redirect()->route('dashboard')->with('status', '2FA uğurla aktivləşdirildi.');
+        return redirect()->route('dashboard')->with('status', '2FA uğurla aktivləşdirildi. Bərpa kodlarınızı təhlükəsiz yerdə saxlayın.');
     }
 
     public function verifyTwoFactor(Request $request): JsonResponse|RedirectResponse
     {
         $user = $request->user();
         $validated = $request->validate([
-            'code' => ['required', 'string', 'regex:/^\d{6}$/'],
+            'code' => ['required', 'string', 'min:6', 'max:16'],
         ]);
 
-        if (! $user->totp_secret || ! $this->totp->verifyCode($user->totp_secret, $validated['code'])) {
+        if (! $user->totp_secret) {
+            return response()->json(['message' => '2FA aktiv deyil.'], 422);
+        }
+
+        $rawCode = strtoupper(trim($validated['code']));
+        $verified = false;
+        $usedRecovery = false;
+
+        if (preg_match('/^\d{6}$/', $rawCode)) {
+            $matchedSlice = $this->totp->verifyCodeWithSlice($user->totp_secret, $rawCode);
+            if ($matchedSlice !== null && ($user->totp_last_used_slice === null || $matchedSlice > $user->totp_last_used_slice)) {
+                $user->forceFill(['totp_last_used_slice' => $matchedSlice])->save();
+                $verified = true;
+            }
+        } else {
+            // Single-use recovery code check
+            $codes = $user->totp_recovery_codes ?? [];
+            foreach ($codes as $idx => $hashed) {
+                if (Hash::check($rawCode, $hashed)) {
+                    unset($codes[$idx]);
+                    $user->forceFill(['totp_recovery_codes' => array_values($codes)])->save();
+                    $verified = true;
+                    $usedRecovery = true;
+                    break;
+                }
+            }
+        }
+
+        if (! $verified) {
             $this->audit->record($user->id, 'auth.2fa_verify_failed', User::class, $user->id, $request);
 
             if ($request->expectsJson()) {
-                return response()->json(['message' => '2FA kodu yanlışdır.'], 422);
+                return response()->json(['message' => '2FA kodu yanlışdır və ya artıq istifadə edilib.'], 422);
             }
 
-            return back()->withErrors(['code' => '2FA kodu yanlışdır.']);
+            return back()->withErrors(['code' => '2FA kodu yanlışdır və ya artıq istifadə edilib.']);
         }
 
         if ($request->hasSession()) {
@@ -362,11 +444,11 @@ class AuthController extends Controller
         }
 
         $token = $this->createDeviceSession($user, $request);
-        $this->audit->record($user->id, 'auth.2fa_verified', User::class, $user->id, $request);
+        $this->audit->record($user->id, $usedRecovery ? 'auth.2fa_recovery_used' : 'auth.2fa_verified', User::class, $user->id, $request);
 
         if ($request->expectsJson()) {
             return response()->json([
-                'message' => '2FA təsdiqləndi.',
+                'message' => $usedRecovery ? 'Bərpa kodu ilə 2FA təsdiqləndi.' : '2FA təsdiqləndi.',
                 'token' => $token,
             ]);
         }
