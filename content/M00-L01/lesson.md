@@ -32,20 +32,9 @@ Kompüteri bir **mətbəxə** bənzədin:
 
 ### Sistem Arxitekturası Diaqramı
 
-```text
-+------------------+       Sistem Şini (Bus)       +---------------------+
-|   Giriş-Çıxış    | <---------------------------> |   Mərkəzi Prosessor |
-| (I/O: Klaviatura,|                               |        (CPU)        |
-|  Şəbəkə, Ekran)  |                               | [Registrlər] [ALU]  |
-+------------------+                               +---------------------+
-                                                              ^
-                                                              | Yaddaş Şini
-                                                              v
-+------------------+     DMA / Kontroller          +---------------------+
-|  Daimi Yaddaş    | <---------------------------> |    Əməli Yaddaş     |
-|  (HDD / NVMe SSD)|                               |        (RAM)        |
-+------------------+                               +---------------------+
-```
+![Kompüterin Sistem Arxitekturası: I/O, CPU, NVMe SSD və RAM](/images/lessons/m00-l01-architecture.jpg)
+
+*CPU, RAM, NVMe SSD və Giriş-Çıxış (I/O) qurğularının sistem şinləri (bus) vasitəsilə qarşılıqlı əlaqəsi.*
 
 <!-- section:subtopic-cpu -->
 ## 1. CPU (Mərkəzi Prosessor)

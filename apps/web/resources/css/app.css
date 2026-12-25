@@ -382,6 +382,15 @@
         border: 1px solid var(--border-color);
     }
 
+    .prose-cyber img {
+        width: 100%;
+        height: auto;
+        border-radius: var(--radius-card);
+        border: 1px solid var(--border-color);
+        margin: 16px 0 8px;
+        display: block;
+    }
+
     .prose-cyber code {
         font-family: var(--font-mono);
         font-size: 0.88em;
