@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="description" content="CyberLab AZ — Azərbaycan dilində 0-dan peşəkar səviyyəyə kibertəhlükəsizlik təlimi, izolyasiyalı Docker laboratoriyaları və dinamik HMAC CTF platforması.">
     <title>@yield('title', 'CyberLab AZ — Kibertəhlükəsizlik Öyrənmə və CTF Platforması')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -52,7 +53,7 @@
 
             <div class="flex items-center gap-2 shrink-0">
                 <button id="theme-toggle" type="button" class="btn-secondary text-xs px-3"
-                        aria-label="Açıq və qaranlıq temanı dəyiş"
+                        aria-label="Tema — açıq və qaranlıq temanı dəyiş"
                         aria-pressed="{{ (auth()->user()?->theme ?? 'dark') === 'dark' ? 'true' : 'false' }}">
                     Tema
                 </button>
@@ -68,7 +69,7 @@
                 @endauth
 
                 <button id="mobile-menu-toggle" type="button" class="md:hidden btn-secondary text-xs px-3"
-                        aria-expanded="false" aria-controls="mobile-nav" aria-label="Mobil menyunu aç">
+                        aria-expanded="false" aria-controls="mobile-nav" aria-label="Menyu — mobil menyunu aç">
                     Menyu
                 </button>
             </div>

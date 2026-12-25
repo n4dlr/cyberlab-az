@@ -181,6 +181,7 @@ make test-e2e       # Playwright E2E testləri (canlı Docker stack üzərində)
 | `cd apps/web && php artisan test` | **24/24 passed** (`462 assertions`, o cümlədən `TwoFactorSecurityTest`, `LabStartConcurrencyTest`) |
 | `orchestrator` pytest | **29/29 passed** (`docker_policy`, `validate_runtime_secrets`, allowlist, lifecycle, single-use WS ticket, `safe_extract_tar`, VM runtime) |
 | **91 lab real Docker external-verify sweep** | **91/91 passed** (`0` sızdırılmış `verify.py`/`solution.md`, `0` həllsiz keçən lab, `0` qalıq konteyner; `m00–m05` base obrazlarında `/lab/fixtures` icazə xətası kök səbəbindən düzəldildi) |
+| Lighthouse Mobil Auditi (`http://127.0.0.1:8080/`) | **Performance: 98**, **Accessibility: 100**, **Best Practices: 100**, **SEO: 100** (`meta-description` və `label-content-name-mismatch`: `1.0`) |
 | `tests/e2e/` (PHASE 1–5, Playwright) | **5/5 passed** (`35.93s`, sonda artıq `cyberlab-inst-*` konteyneri yoxdur) |
 | Mailpit & Strict CSP yoxlaması | `MAILPIT_HTTP=200` (`127.0.0.1:8025`), `MAIL_HOST=mailpit:1025`, `script-src 'self'` (`'unsafe-inline'` yoxdur) |
 | Responsiv üfüqi overflow (`360px / 768px / 1440px`) | Hamısı `False` (ekran şəkilləri vizual yoxlanılıb) |
@@ -199,7 +200,7 @@ API OpenAPI spesifikasiyası canlı stack-də mövcuddur: `http://127.0.0.1:8080
 
 - Windows, AD, kernel/privesc və VM qeydli dərslərin defolt runtime-ı host təhlükəsizliyi üçün izolyasiyalı Docker simulyatorlarında saxlanılıb. KVM/QEMU dəstəkli ayrıca hostda VM işə salmaq üçün [`apps/orchestrator/app/vm_runtime.py`](apps/orchestrator/app/vm_runtime.py) və [`labs/vm-templates/`](labs/vm-templates/) (`Vagrantfile.example`, `qemu-launch.sh`) mövcuddur.
 - İstehsalatda rootless Docker daemon üçün [`infra/compose/docker-compose.rootless.yml`](infra/compose/docker-compose.rootless.yml) overlay-ı və `docker_policy.py` avtorizasiya qatı əlavə edilib; yerli hostda build olunan `cyberlab/*:latest` obrazları lokal Docker registry olmadığı üçün tag ilə istifadə olunur (xarici baza obrazları `postgres`, `redis`, `docker-socket-proxy` `sha256` digest ilə pinlənib).
-- Əlavə edilmiş UI/UX yeniləmələri: `360px` terminal önizləmə başlığında `truncate`/`whitespace-nowrap` düzəlişi, yığılan desktop sidebar (`#sidebar-toggle`), ölçüsü dəyişən lab split-screen (`#lab-split-handle`), mobil terminal klaviatura paneli (`Tab`, `Ctrl`, `Esc`, oxlar, `|`, `/`) və bir ekranda bir sual quiz stepper-i. Rəsmi Lighthouse CLI auditi bu mühitdə hələ icra olunmayıb.
+- Əlavə edilmiş UI/UX yeniləmələri: `360px` terminal önizləmə başlığında `truncate`/`whitespace-nowrap` düzəlişi, yığılan desktop sidebar (`#sidebar-toggle`), ölçüsü dəyişən lab split-screen (`#lab-split-handle`), mobil terminal klaviatura paneli (`Tab`, `Ctrl`, `Esc`, oxlar, `|`, `/`) və bir ekranda bir sual quiz stepper-i. Rəsmi Lighthouse CLI mobil auditi icra olundu (**Performance 98 / Accessibility 100 / Best Practices 100 / SEO 100**).
 
 ## Lisenziya
 
